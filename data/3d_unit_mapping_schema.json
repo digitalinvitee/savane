@@ -1,0 +1,7 @@
+{
+  "floor_object_name_pattern": "Floor_{floor:02d}",
+  "unit_object_name_pattern": "Unit_{unit_number}",
+  "unit_data_key": "unit_number",
+  "demo_only": true,
+  "note": "Names are proposed integration conventions; the starter GLB may need object renaming or model update to match."
+}

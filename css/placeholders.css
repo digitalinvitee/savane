@@ -1,0 +1,227 @@
+/* ==========================================================================
+   SAVANE — Visual placeholder system
+   --------------------------------------------------------------------------
+   Every image location in the site is a `.visual-placeholder`.
+
+   USAGE
+     <div class="visual-placeholder visual-placeholder--hero" data-ratio="4:5">
+       <span>HERO_ARCHITECTURE_IMAGE</span>
+     </div>
+
+   TO INSERT A REAL IMAGE
+     Drop an <img> (or <picture>/<video>) inside the same element:
+       <div class="visual-placeholder visual-placeholder--hero" data-ratio="4:5">
+         <span>HERO_ARCHITECTURE_IMAGE</span>
+         <img src="assets/images/hero.jpg" alt="SAVANE garden façade at dusk">
+       </div>
+     The media fills the frame (object-fit: cover), covers the label and
+     crop marks, and inherits the reveal animation. Nothing else changes.
+
+   SIZE MODIFIERS (aspect ratio)
+     --hero 4:5 · --portrait 3:4 · --tall 2:3 · --square 1:1
+     --landscape 3:2 · --cinema 16:9 · --wide 21:9 · --map 4:5 · --plan 4:3
+     Or set any ratio inline:  style="--vp-ratio: 5 / 4"
+     --fill  → ignore ratio and fill the parent's height
+
+   TONE MODIFIERS
+     --dark       for forest-green backgrounds
+     --tone       uses an inline --vp-bg colour (material swatches)
+     --tone-dark  light ink for dark tone swatches
+     --compact    smaller label for small frames
+   ========================================================================== */
+
+.visual-placeholder {
+  --vp-bg: #E7E1D4;
+  --vp-ink: rgba(38, 55, 47, 0.62);
+  --vp-line: rgba(38, 55, 47, 0.16);
+  --vp-grid: rgba(38, 55, 47, 0.045);
+  --vp-mark: rgba(38, 55, 47, 0.38);
+  --vp-ratio: 4 / 3;
+  --vp-inset: clamp(10px, 1.4vw, 18px);
+  --vp-delay: 0s;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: var(--vp-ratio);
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--vp-ink);
+  background-color: var(--vp-bg);
+  /* Faint drawing-sheet grid — reads as intentional, like an architect's board */
+  background-image:
+    linear-gradient(var(--vp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--vp-grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center center;
+}
+
+/* Corner crop marks */
+.visual-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: var(--vp-inset);
+  z-index: 1;
+  pointer-events: none;
+  --m: 14px;
+  background:
+    linear-gradient(var(--vp-mark), var(--vp-mark)) top left / var(--m) 1px,
+    linear-gradient(var(--vp-mark), var(--vp-mark)) top left / 1px var(--m),
+    linear-gradient(var(--vp-mark), var(--vp-mark)) top right / var(--m) 1px,
+    linear-gradient(var(--vp-mark), var(--vp-mark)) top right / 1px var(--m),
+    linear-gradient(var(--vp-mark), var(--vp-mark)) bottom left / var(--m) 1px,
+    linear-gradient(var(--vp-mark), var(--vp-mark)) bottom left / 1px var(--m),
+    linear-gradient(var(--vp-mark), var(--vp-mark)) bottom right / var(--m) 1px,
+    linear-gradient(var(--vp-mark), var(--vp-mark)) bottom right / 1px var(--m);
+  background-repeat: no-repeat;
+}
+
+/* Aspect-ratio tag, bottom left */
+.visual-placeholder::after {
+  content: attr(data-ratio);
+  position: absolute;
+  left: calc(var(--vp-inset) + 22px);
+  bottom: calc(var(--vp-inset) - 4px);
+  z-index: 1;
+  font: 500 9.5px/1 ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.14em;
+  color: var(--vp-ink);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* Asset label */
+.visual-placeholder > span,
+.visual-placeholder__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 2 * var(--vp-inset) - 24px);
+  padding: 9px 13px 9px 11px;
+  font: 500 10.5px/1.25 ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vp-ink);
+  border: 1px solid var(--vp-line);
+  background: color-mix(in srgb, var(--vp-bg) 70%, white 30%);
+  overflow-wrap: break-word;
+  text-align: left;
+}
+
+/* Small frame glyph before the label */
+.visual-placeholder > span::before,
+.visual-placeholder__label::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: 1px solid currentColor;
+  background:
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat,
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  opacity: 0.7;
+}
+
+/* Real media replaces the placeholder visually */
+.visual-placeholder > img,
+.visual-placeholder > picture,
+.visual-placeholder > picture > img,
+.visual-placeholder > video {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- Ratio modifiers --------------------------------------------------- */
+.visual-placeholder--hero      { --vp-ratio: 4 / 5; }
+.visual-placeholder--portrait  { --vp-ratio: 3 / 4; }
+.visual-placeholder--tall      { --vp-ratio: 2 / 3; }
+.visual-placeholder--square    { --vp-ratio: 1 / 1; }
+.visual-placeholder--landscape { --vp-ratio: 3 / 2; }
+.visual-placeholder--cinema    { --vp-ratio: 16 / 9; }
+.visual-placeholder--wide      { --vp-ratio: 21 / 9; }
+.visual-placeholder--map       { --vp-ratio: 4 / 5; }
+.visual-placeholder--plan      { --vp-ratio: 4 / 3; }
+.visual-placeholder--fill      { aspect-ratio: auto; height: 100%; }
+
+/* --- Size / tone modifiers -------------------------------------------- */
+.visual-placeholder--compact > span,
+.visual-placeholder--compact .visual-placeholder__label {
+  font-size: 9px;
+  padding: 7px 9px;
+  gap: 7px;
+  letter-spacing: 0.1em;
+}
+.visual-placeholder--compact::before { --m: 10px; }
+.visual-placeholder--compact::after { left: calc(var(--vp-inset) + 16px); font-size: 8.5px; }
+
+.visual-placeholder--dark {
+  --vp-bg: #2E4238;
+  --vp-ink: rgba(243, 240, 232, 0.7);
+  --vp-line: rgba(243, 240, 232, 0.18);
+  --vp-grid: rgba(243, 240, 232, 0.05);
+  --vp-mark: rgba(243, 240, 232, 0.45);
+}
+.visual-placeholder--dark > span { background: rgba(38, 55, 47, 0.55); }
+
+.visual-placeholder--tone { background-image: none; }
+.visual-placeholder--tone > span { background: color-mix(in srgb, var(--vp-bg) 82%, white 18%); }
+.visual-placeholder--tone-dark {
+  --vp-ink: rgba(243, 240, 232, 0.82);
+  --vp-line: rgba(243, 240, 232, 0.25);
+  --vp-mark: rgba(243, 240, 232, 0.5);
+}
+.visual-placeholder--tone-dark > span { background: color-mix(in srgb, var(--vp-bg) 85%, black 15%); }
+
+.visual-placeholder--plan {
+  --vp-bg: #FBFAF6;
+  --vp-grid: rgba(38, 55, 47, 0.06);
+  background-size: 24px 24px;
+}
+
+/* --- Reveal effect (JS adds .is-revealed when in view) ----------------- */
+.js .visual-placeholder[data-reveal] {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.25s cubic-bezier(0.7, 0, 0.2, 1) var(--vp-delay);
+}
+.js .visual-placeholder[data-reveal] > span,
+.js .visual-placeholder[data-reveal]::after {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.8s ease calc(var(--vp-delay) + 0.65s), transform 0.8s ease calc(var(--vp-delay) + 0.65s);
+}
+.js .visual-placeholder[data-reveal] > img,
+.js .visual-placeholder[data-reveal] > picture,
+.js .visual-placeholder[data-reveal] > video {
+  transform: scale(1.08);
+  transition: transform 1.8s cubic-bezier(0.2, 0.6, 0.2, 1) var(--vp-delay);
+}
+.js .visual-placeholder[data-reveal].is-revealed { clip-path: inset(0 0 0 0); }
+.js .visual-placeholder[data-reveal].is-revealed > span { opacity: 1; transform: none; }
+.js .visual-placeholder[data-reveal].is-revealed::after { opacity: 0.75; transform: none; }
+.js .visual-placeholder[data-reveal].is-revealed > img,
+.js .visual-placeholder[data-reveal].is-revealed > picture,
+.js .visual-placeholder[data-reveal].is-revealed > video { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .visual-placeholder[data-reveal],
+  .js .visual-placeholder[data-reveal] > span,
+  .js .visual-placeholder[data-reveal]::after,
+  .js .visual-placeholder[data-reveal] > img {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .visual-placeholder > span { font-size: 9.5px; padding: 8px 10px; }
+}
