@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAVANE | New apartments in Tbilisi with interest free payments</title>
+<meta name="description" content="Pay 20% now and spread the rest over 30 months, with no bank and no interest. Choose an apartment and see its price, floor plan and monthly payment.">
+<meta name="theme-color" content="#1B2238">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SAVANE | New apartments in Tbilisi with interest free payments">
+<meta property="og:description" content="Pay 20% now and spread the rest over 30 months, with no bank and no interest. Choose an apartment and see its price, floor plan and monthly payment.">
+<meta property="og:image" content="https://digitalinvitee.github.io/savane/assets/img/share.jpg">
+<meta property="og:locale" content="en_GB">
+<link rel="alternate" hreflang="ka" href="https://digitalinvitee.github.io/savane/index.html">
+<link rel="alternate" hreflang="en" href="https://digitalinvitee.github.io/savane/en/index.html">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/noto-serif-georgian.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/firago-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="preload" as="image" href="../assets/img/view-phone.webp" media="(max-width:699px)">
+<link rel="preload" as="image" href="../assets/img/view-1670.webp" media="(min-width:700px)">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+  <div class="wrap head__in">
+    <a class="logo" href="index.html" aria-label="SAVANE, home page"><svg class="logo__m" viewBox="0 0 44 48" aria-hidden="true"><path fill="currentColor" d="M4 0h40v7H11v13h29v28H0v-7h33V27H4z"/><path fill="#FFB950" d="M18 10h15v10H18z"/></svg><svg class="logo__w" viewBox="0 0 137 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M14.5 4.6C13 2.4 10.700 1.250 8 1.250 4.400 1.250 1.900 3.200 1.900 6.100c0 3.300 2.800 4.500 6.400 5.500 3.900 1.100 6.900 2.500 6.900 6 0 3.100-2.800 5.150-6.700 5.150-3.100 0-5.700-1.300-7.300-3.750M22.500 24 32 1.500 41.500 24M25.800 16.500h12.400M46 0l9.500 22.500L65 0M69.500 24 79 1.500 88.500 24M72.800 16.500h12.400M97 24V2l16.500 20V0M136 1.250h-13.500v21.500H136M122.500 11.700h11.800"/></svg></a>
+    <nav id="nav" class="nav" aria-label="Main menu">
+      <a href="index.html#binebi">Apartments</a>
+      <a href="index.html#gegmebi">Floor plans</a>
+      <a href="index.html#gadaxda">Payment</a>
+      <a href="index.html#sivrceebi">Garden and terrace</a>
+    </nav>
+    <div class="seg seg--cur" role="group" aria-label="Currency"><button type="button" data-cur="usd" aria-pressed="true" aria-label="US dollar">$</button><button type="button" data-cur="gel" aria-pressed="false" aria-label="Georgian lari">₾</button></div>
+    <a class="btn btn--night head__cta" href="#viziti">Book a visit</a>
+    <a class="lang" data-lang href="../index.html" hreflang="ka" lang="ka" aria-label="ქართული ვერსია">ქარ</a>
+    <button type="button" class="menu" data-menu aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+<section class="hero" data-bar-after>
+  <picture class="hero__pic"><source media="(max-width:699px)" srcset="../assets/img/view-phone.webp"><img src="../assets/img/view-1670.webp" width="1670" height="941" alt="Evening view of Tbilisi from a balcony: Narikala fortress, the Mtkvari river and Mtatsminda" fetchpriority="high"></picture>
+  <div class="wrap hero__in">
+    <h1>A new home with a view of Tbilisi</h1>
+    <div class="offer">
+      <p class="offer__t">Pay 20% now and spread the rest over 30 months, with no bank and no interest.</p>
+      <p class="offer__p"><span>Prices from</span><b data-usd="0" data-from></b></p>
+    </div>
+    <div class="finder">
+      <div class="finder__f"><span class="finder__l" id="l-beds">Bedrooms</span><div class="seg" role="group" aria-labelledby="l-beds"><button type="button" data-beds="0" aria-pressed="true">All</button><button type="button" data-beds="1" aria-pressed="false">1</button><button type="button" data-beds="2" aria-pressed="false">2</button><button type="button" data-beds="3" aria-pressed="false">3</button></div></div>
+      <div class="finder__f"><label class="finder__l" for="b1">Budget</label><select id="b1" data-budget></select></div>
+      <button type="button" class="btn btn--night" data-go>See apartments</button>
+    </div>
+  </div>
+</section>
+
+<section class="night" id="binebi">
+  <div class="wrap night__in">
+    <h2>Choose your window</h2>
+    <p class="lead">If the light is on, the apartment is available. Tap a window to see its price and your monthly payment.</p>
+    <div class="tools">
+      <div class="seg seg--dark" role="group" aria-label="Number of bedrooms"><button type="button" data-beds="0" aria-pressed="true">All</button><button type="button" data-beds="1" aria-pressed="false">1<span class="wide"> bed</span></button><button type="button" data-beds="2" aria-pressed="false">2<span class="wide"> bed</span></button><button type="button" data-beds="3" aria-pressed="false">3<span class="wide"> bed</span></button></div>
+      <label class="tools__b">Budget <select data-budget></select></label>
+      <div class="seg seg--dark tools__m" role="group" aria-label="View as"><button type="button" data-mode="facade" aria-pressed="true">Façade</button><button type="button" data-mode="3d" aria-pressed="false">3D</button><button type="button" data-mode="list" aria-pressed="false">List</button></div>
+    </div>
+    <p class="count" data-count role="status"></p>
+  </div>
+  <div class="stage" data-stage>
+    <div data-pane="facade" class="scene"><div class="tower" data-tower></div></div>
+    <div data-pane="3d" class="viewer" hidden><div class="viewer__c" data-viewer-canvas></div><div class="viewer__l" data-viewer-labels></div><p class="viewer__n" data-viewer-note>Loading the building</p><p class="viewer__h">Turn the building and tap a window</p></div>
+    <div data-pane="list" class="wrap listing" hidden><ul class="rows rows--dark" data-list></ul></div>
+    <div class="wrap stage__c"><aside class="card" data-card aria-live="polite"></aside></div>
+  </div>
+  <div class="wrap night__foot">
+    <ul class="legend" data-legend><li><button type="button" class="is-available" data-glow="available" aria-pressed="false">Available</button></li><li><button type="button" class="is-reserved" data-glow="reserved" aria-pressed="false">Reserved</button></li><li><button type="button" class="is-sold" data-glow="sold" aria-pressed="false">Sold</button></li></ul>
+    <p class="demo">Concept project. Prices and availability are for demonstration.</p>
+  </div>
+</section>
+
+<section class="types" id="gegmebi"><div class="wrap">
+  <h2>Which home suits you?</h2>
+  <div class="types__g">
+    <article class="type" data-type="1">
+      <div class="type__plan" data-type-plan></div>
+      <div class="type__b">
+        <h3>One bedroom</h3>
+        <p>A great first home of your own. The living room and the bedroom both open onto the balcony, so both are full of light.</p>
+        <dl class="type__n"><div><dt>Area</dt><dd data-type-area></dd></div><div><dt>Prices from</dt><dd data-usd="0" data-type-price></dd></div></dl>
+        <button type="button" class="btn btn--line" data-type-go>See apartments</button>
+      </div>
+    </article>
+    <article class="type" data-type="2">
+      <div class="type__plan" data-type-plan></div>
+      <div class="type__b">
+        <h3>Two bedrooms</h3>
+        <p>Give the second room to a child or turn it into a study. The living room has space for a big table, so dinner with friends can be at your place.</p>
+        <dl class="type__n"><div><dt>Area</dt><dd data-type-area></dd></div><div><dt>Prices from</dt><dd data-usd="0" data-type-price></dd></div></dl>
+        <button type="button" class="btn btn--line" data-type-go>See apartments</button>
+      </div>
+    </article>
+    <article class="type" data-type="3">
+      <div class="type__plan" data-type-plan></div>
+      <div class="type__b">
+        <h3>Three bedrooms</h3>
+        <p>The main bedroom has its own bathroom and dressing room, and two children each get a room. The whole family fits around a table on the terrace.</p>
+        <dl class="type__n"><div><dt>Area</dt><dd data-type-area></dd></div><div><dt>Prices from</dt><dd data-usd="0" data-type-price></dd></div></dl>
+        <button type="button" class="btn btn--line" data-type-go>See apartments</button>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="pay" id="gadaxda"><div class="wrap pay__in">
+  <div>
+    <h2>Buy with no bank and no interest</h2>
+    <ol class="steps">
+      <li><h3>Choose an apartment</h3><p>We hold it for 7 days free of charge, so you have time to think it over and talk to your family.</p></li>
+      <li><h3>Pay 20%</h3><p>You can pay more if you like. The bigger the first payment, the smaller each monthly one.</p></li>
+      <li><h3>Spread the rest over 30 months</h3><p>The amount is the same every month and will not go up. If you prefer a longer term, you can also buy with a mortgage.</p></li>
+    </ol>
+  </div>
+  <div class="bill">
+    <p class="bill__t">For example, <a data-ex-unit href="index.html#binebi"></a></p>
+    <dl><div><dt>Apartment price</dt><dd data-ex-price></dd></div><div><dt>You pay 20% now</dt><dd data-ex-down></dd></div><div class="bill__big"><dt>Then for 30 months</dt><dd data-ex-month></dd></div></dl>
+    <p>Prefer a different amount? Open any available apartment and set the first payment and the term to suit your budget.</p>
+  </div>
+</div></section>
+
+<section class="incl"><div class="wrap">
+  <div class="incl__pic"><img src="../assets/img/living-900.webp" srcset="../assets/img/living-900.webp 900w, ../assets/img/living-1600.webp 1600w" sizes="100vw" alt="Living room with floor to ceiling windows and a view of Mtatsminda" loading="lazy"></div>
+  <div class="incl__b">
+    <h2>Finished and ready to live in</h2>
+    <ul class="mats">
+      <li><img src="../assets/img/m-glass-500.webp" width="500" height="500" alt="" loading="lazy"><h3>Floor to ceiling windows</h3><p>You will not need to switch on a light during the day.</p></li>
+      <li><img src="../assets/img/m-oak-500.webp" width="500" height="500" alt="" loading="lazy"><h3>Oak floors and doors</h3><p>One wood and one tone in every room. No need to look for a builder.</p></li>
+      <li><img src="../assets/img/m-marble-500.webp" width="500" height="500" alt="" loading="lazy"><h3>Natural marble</h3><p>Every slab has its own pattern, so your kitchen will look like nobody else's.</p></li>
+      <li><img src="../assets/img/m-travertine-500.webp" width="500" height="500" alt="" loading="lazy"><h3>Stone façade</h3><p>Travertine grows more beautiful with age and never needs repainting.</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="life" id="sivrceebi"><div class="wrap">
+  <h2>What comes with your apartment</h2>
+  <div class="life__g">
+    <figure class="life__a"><img src="../assets/img/garden-1100.webp" srcset="../assets/img/garden-1100.webp 1100w, ../assets/img/garden-1671.webp 1671w, ../assets/img/garden-2400.webp 2400w" sizes="(min-width:1280px) 1240px, (min-width:900px) 98vw, 120vw" alt="Garden at dusk with lit paths and seating" loading="lazy"><figcaption><h3>A garden without cars</h3><p>Parking is underground. The children play outside and you can relax.</p></figcaption></figure>
+    <figure><img src="../assets/img/terrace-800.webp" srcset="../assets/img/terrace-800.webp 800w, ../assets/img/terrace-1400.webp 1400w" sizes="(min-width:900px) 46vw, 120vw" alt="Rooftop terrace with sofas and a city view" loading="lazy"><figcaption><h3>A rooftop terrace</h3><p>Invite your friends and set the table above the city.</p></figcaption></figure>
+    <figure><img src="../assets/img/lounge-700.webp" srcset="../assets/img/lounge-700.webp 700w, ../assets/img/lounge-1200.webp 1200w" sizes="(min-width:900px) 46vw, 120vw" alt="Lounge with a library and a fireplace" loading="lazy"><figcaption><h3>A lounge and library</h3><p>Work by the fireplace when home gets noisy.</p></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="visit" id="viziti">
+  <div class="wrap visit__in">
+    <div class="visit__copy">
+      <h2>Come and see it for yourself</h2>
+      <p class="lead">Leave your number. We will call you, agree on a time and show you only the apartments that fit your budget.</p>
+      <div class="visit__contacts" data-contacts></div>
+    </div>
+    <form class="form" data-form>
+      
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-e"><p class="err" id="f-name-e"></p></div>
+      <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="f-phone-e"><p class="err" id="f-phone-e"></p></div>
+      <div class="field"><label for="f-when">When should we call?</label><select id="f-when" name="when"><option>Today</option><option>Tomorrow morning</option><option>Tomorrow evening</option><option>At the weekend</option></select></div>
+      <button class="btn btn--lit" type="submit">Book a visit</button>
+      <p class="form__n">The visit is free and does not oblige you to buy.</p>
+      <p class="form__out" data-out role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap foot__in">
+  <div class="foot__top"><a class="logo" href="index.html" aria-label="SAVANE, home page"><svg class="logo__m" viewBox="0 0 44 48" aria-hidden="true"><path fill="currentColor" d="M4 0h40v7H11v13h29v28H0v-7h33V27H4z"/><path fill="#FFB950" d="M18 10h15v10H18z"/></svg><svg class="logo__w" viewBox="0 0 137 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M14.5 4.6C13 2.4 10.700 1.250 8 1.250 4.400 1.250 1.900 3.200 1.900 6.100c0 3.300 2.800 4.500 6.400 5.500 3.900 1.100 6.900 2.500 6.900 6 0 3.100-2.800 5.150-6.700 5.150-3.100 0-5.700-1.300-7.300-3.750M22.500 24 32 1.500 41.500 24M25.800 16.500h12.400M46 0l9.500 22.500L65 0M69.500 24 79 1.500 88.500 24M72.800 16.500h12.400M97 24V2l16.500 20V0M136 1.250h-13.500v21.500H136M122.500 11.700h11.800"/></svg></a><div class="social"><a data-social="INSTAGRAM_URL" aria-label="SAVANE Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.200" fill="none" stroke="currentColor" stroke-width="1.800"/><circle cx="12" cy="12" r="4.200" fill="none" stroke="currentColor" stroke-width="1.800"/><circle cx="17.200" cy="6.800" r="1.250" fill="currentColor"/></svg></a><a data-social="FACEBOOK_URL" aria-label="SAVANE Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.700 21.500v-8.300h2.800l.450-3.300H13.700V7.800c0-.950.270-1.600 1.630-1.600h1.720V3.250A23 23 0 0 0 14.500 3.100c-2.500 0-4.220 1.530-4.220 4.340V9.900H7.450v3.300h2.830v8.300z"/></svg></a></div></div>
+  <p>SAVANE is a concept project. The building, prices and payment terms are for demonstration, and the images are illustrative.</p>
+  <p><a href="https://invitee.ge/">Website by INVITÉ</a></p>
+</div></footer>
+<div class="bar" data-bar><a class="btn btn--line-l" href="#binebi">Apartments</a><a class="btn btn--lit" href="#viziti">Book a visit</a></div>
+<script src="../js/config.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

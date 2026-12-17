@@ -1,34 +1,23 @@
-/* ==========================================================================
-   SAVANE Residences · Site configuration
-   ========================================================================== */
-
+/* SAVANE: ყველაფერი, რასაც გაყიდვების გუნდი ცვლის, ერთ ფაილშია. */
 window.SAVANE_CONFIG = {
-  /* WhatsApp number for every WhatsApp button and enquiry follow-up.
-     International format, digits only: no "+", spaces or dashes.
-     Example for a Georgian mobile: "995555123456".
+  /* კონტაქტი. ცარიელი ველი საიტზე არ ჩანს. */
+  WHATSAPP_NUMBER: "",          // მხოლოდ ციფრები, მაგალითად 995555123456
+  SALES_PHONE: "",              // მაგალითად +995 32 2 00 00 00
+  SALES_EMAIL: "",
 
-     PLACEHOLDER: replace before publishing. While it stays a placeholder,
-     WhatsApp opens with the prefilled message and lets the visitor choose
-     the recipient, instead of failing on an invalid number. */
-  WHATSAPP_NUMBER: "995XXXXXXXXX",
+  /* სოციალური ქსელები: ჩასვით სრული მისამართი და ბოლოში იკონი ბმულად იქცევა. */
+  INSTAGRAM_URL: "",            // https://www.instagram.com/...
+  FACEBOOK_URL: "",             // https://www.facebook.com/...
 
-  /* Sales contact details shown on the page. Placeholders: replace with the
-     real sales office details. They are displayed only, never submitted. */
-  SALES_EMAIL: "sales@savane-residences.example",
-  SALES_PHONE_DISPLAY: "+995 (000) 00 00 00",
+  /* მისამართი, სადაც ფორმა მოთხოვნას გზავნის (JSON, POST).
+     სანამ ცარიელია, საიტი ვიზიტორს პირდაპირ ეუბნება, რომ ეს დემოა. */
+  ENQUIRY_ENDPOINT: "",
 
-  /* Language shown on first visit: "en" (English) or "ge" (Georgian).
-     A visitor's own choice is remembered in their browser after that. */
-  DEFAULT_LANGUAGE: "en",
+  /* სადემონსტრაციო ფასები: კვ.მ = BASE + სართული × PER_FLOOR + ხედის დანამატი */
+  PRICE: { BASE: 1500, PER_FLOOR: 40, VIEW: { North: 60, West: 120 } },
+  GEL_RATE: 2.7,                // სადემონსტრაციო კურსი
 
-  /* 360° tour. Leave src empty until a real asset exists; the section then
-     shows a clearly labelled placeholder.
-     - type "panorama": a 2:1 equirectangular image, e.g. assets/tour/living.jpg
-     The viewer needs the site to be served over http (node serve.js). */
-  TOUR_360: {
-    type: "panorama",
-    src: "",
-    captionEn: "",
-    captionGe: ""
-  }
+  /* გადახდის პირობები (სადემონსტრაციო) */
+  PLAN: { MIN_DOWN: 20, MAX_DOWN: 70, MIN_MONTHS: 6, MAX_MONTHS: 30 },
+  MORTGAGE: { RATE: 11, MIN_YEARS: 5, MAX_YEARS: 20 }
 };

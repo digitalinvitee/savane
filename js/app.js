@@ -1,0 +1,332 @@
+/* SAVANE: საერთო ლოგიკა ორივე გვერდისთვის. მონაცემები: js/data.js, პირობები: js/config.js */
+(function () {
+  "use strict";
+  var C = window.SAVANE_CONFIG, D = window.SAVANE_DATA;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var EN = document.documentElement.lang === "en", ROOT = document.documentElement.getAttribute("data-root") || "", IMG = ROOT + "assets/img/";
+  var t = function (ka, en) { return EN ? en : ka; };
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var VIEW = { East: t("ქალაქის ხედი", "city view"), South: t("ეზოს ხედი", "courtyard view"), West: t("პანორამული ხედი", "panoramic view"), North: t("ბაღის ხედი", "garden view") };
+  var STATUS = { available: t("თავისუფალია", "Available"), reserved: t("დაჯავშნილია", "Reserved"), sold: t("გაყიდულია", "Sold") };
+  var ROOMS = { 1: t("ერთსაძინებლიანი", "One bedroom"), 2: t("ორსაძინებლიანი", "Two bedrooms"), 3: t("სამსაძინებლიანი", "Three bedrooms") };
+  var PLANS = {
+    1: { src: IMG + "plan-1br.webp", w: 819, h: 928, rooms: [[t("აივანი", "Balcony"), 46.6, 13.1], [t("მისაღები", "Living room"), 32.2, 59.3], [t("სამზარეულო", "Kitchen"), 27.5, 82.8], [t("საძინებელი", "Bedroom"), 72.3, 60.8], [t("აბაზანა", "Bathroom"), 75.2, 84]] },
+    2: { src: IMG + "plan-2br.webp", w: 1024, h: 873, rooms: [[t("აივანი", "Balcony"), 51.4, 13.5], [t("მისაღები", "Living room"), 24.8, 62], [t("საძინებელი", "Bedroom"), 54.6, 57.6], [t("საძინებელი", "Bedroom"), 80.6, 60.7], [t("სამზარეულო", "Kitchen"), 20.4, 83.8], [t("აბაზანა", "Bathroom"), 56.1, 84.6], [t("აბაზანა", "Bathroom"), 79.1, 83.7]] },
+    3: { src: IMG + "plan-3br.webp", w: 1075, h: 751, rooms: [[t("ტერასა", "Terrace"), 69.8, 12.4], [t("მთავარი<br>საძინებელი", "Main<br>bedroom"), 17.5, 51.5], [t("საძ<s>ინებელი</s><u>.</u>", "Bedroom"), 34.8, 47.1], [t("საძ<s>ინებელი</s><u>.</u>", "Bedroom"), 52.4, 47.1], [t("მისაღები", "Living room"), 72, 57.5], [t("აბაზანა", "Bathroom"), 10.4, 68.2, 1], [t("გარდერობი", "Dressing"), 22, 73.1, 1], [t("აბაზანა", "Bathroom"), 37, 74.2, 1], [t("სამზარეულო", "Kitchen"), 81.2, 85.9], [t("შესასვლელი", "Hallway"), 42.3, 89.1, 1]] }
+  };
+  var INSIDE = { 1: ["bedroom", 1600, 900], 2: ["living", 1600, 900], 3: ["living-3", 1100, 700] };
+
+  var units = D.UNITS;
+  units.forEach(function (u) {
+    if (u.availability === "on_request") u.availability = "sold";
+    var m2 = C.PRICE.BASE + u.floor * C.PRICE.PER_FLOOR + (C.PRICE.VIEW[u.orientation] || 0);
+    if (u.price == null) u.price = Math.round(u.area * m2 / 100) * 100;
+  });
+  var byId = function (id) { return units.filter(function (u) { return u.id === id; })[0]; };
+  var free = function (u) { return u.availability === "available"; };
+  var cheapest = function (list) { return list.slice().sort(function (a, b) { return a.price - b.price; })[0]; };
+
+  /* ---- ფული და რიცხვები ---- */
+  var cur = "usd";
+  try { cur = localStorage.getItem("savane.cur") || "usd"; } catch (e) {}
+  var spaced = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, EN ? "," : " "); };
+  function money(usd) {
+    var gel = spaced(Math.round(usd * C.GEL_RATE / 10) * 10);
+    return cur !== "gel" ? "$" + spaced(usd) : EN ? "₾" + gel : gel + " ₾";
+  }
+  var area = function (a) { return EN ? a + " m²" : String(a).replace(".", ",") + " მ²"; };
+  var FLOOR = EN ? ["", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth"]
+    : ["", "პირველი", "მეორე", "მესამე", "მეოთხე", "მეხუთე", "მეექვსე", "მეშვიდე", "მერვე"];
+  var flat = function (u) { return t("ბინა ", "Apartment ") + u.id; };
+  var homes = function (n) { return n + (n === 1 ? " apartment" : " apartments"); };
+  var floorName = function (f) { return FLOOR[f] + t(" სართული", " floor"); };
+  var link = function (u) { return "bina.html?n=" + u.id; };
+  var listeners = [];
+  function paintMoney() {
+    $$("[data-usd]").forEach(function (el) { el.textContent = money(+el.getAttribute("data-usd")); });
+    $$("[data-cur]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-cur") === cur)); });
+    listeners.forEach(function (f) { f(); });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cur]");
+    if (!b) return;
+    cur = b.getAttribute("data-cur");
+    try { localStorage.setItem("savane.cur", cur); } catch (err) {}
+    paintMoney();
+  });
+
+  /* ---- გეგმა ქართული წარწერებით ---- */
+  function planHTML(beds, eager) {
+    var p = PLANS[beds];
+    return '<div class="plan plan--' + beds + '"><img src="' + p.src + '" width="' + p.w + '" height="' + p.h + '" alt="' + ROOMS[beds] + t(" ბინის გეგმა", " apartment floor plan") + '"' + (eager ? "" : ' loading="lazy"') + ">" +
+      p.rooms.map(function (r) { return '<span class="plan__room' + (r[3] ? " plan__room--minor" : "") + '" style="left:' + r[1] + "%;top:" + r[2] + '%">' + r[0] + "</span>"; }).join("") + "</div>";
+  }
+
+  /* ---- ფასადი: ფოტოზე თითო ღიობი ერთი ბინაა ----
+     ქვედა ფენა ჩამქრალი შენობაა (tower-off), თითო ღილაკზე კი ანთებული ფოტოს იგივე ნაჭერი დევს (tower-on).
+     რიცხვები ფოტოს პიქსელებია, ფოტო 1536 x 1132. */
+  var PHOTO = [1536, 1132], BAYS = [[221, 352], [411, 667], [727, 1041], [1100, 1315]];
+  var SLABS = [970, 862, 754, 647, 539, 431, 322, 213, 99];
+  function facade(host, opts) {
+    var pc = function (v, all) { return (v / all * 100).toFixed(3) + "%"; };
+    var html = '<div class="photo"><img src="' + IMG + 'tower-off-1000.webp" srcset="' + IMG + 'tower-off-1000.webp 1000w, ' + IMG + 'tower-off-1536.webp 1536w" sizes="(min-width:700px) 1100px, 125vw" width="1536" height="1132" alt=""' + (opts.mini ? ' loading="lazy"' : "") + ">";
+    D.FLOORS.slice().reverse().forEach(function (f) {
+      var top = SLABS[f.floor], h = SLABS[f.floor - 1] - top;
+      html += '<div role="group" aria-label="' + floorName(f.floor) + '"><span class="photo__n" aria-hidden="true" style="top:' + pc(top + h / 2, PHOTO[1]) + '">' + f.floor + "</span>" + f.units.map(function (u, i) {
+        var x = BAYS[i][0], w = BAYS[i][1] - x;
+        var box = "left:" + pc(x, PHOTO[0]) + ";top:" + pc(top, PHOTO[1]) + ";width:" + pc(w, PHOTO[0]) + ";height:" + pc(h, PHOTO[1]);
+        var lit = '<i class="win__l" style="background-size:' + pc(PHOTO[0], w) + " " + pc(PHOTO[1], h) + ";background-position:" + pc(x, PHOTO[0] - w) + " " + pc(top, PHOTO[1] - h) + '"></i>';
+        var cls = "win is-" + u.availability;
+        if (opts.mini) return '<span class="' + (u.id === opts.mini ? "win is-available is-picked" : "win") + '" style="' + box + '">' + lit + "</span>";
+        return '<button type="button" class="' + cls + '" style="' + box + '" data-unit="' + u.id + '" aria-label="' + flat(u) + ", " + ROOMS[u.bedrooms] + ", " + area(u.area) + ", " + STATUS[u.availability] + '" aria-pressed="false">' + lit + '<span class="win__t" aria-hidden="true">' + u.id + "<b>" + area(u.area) + "</b></span></button>";
+      }).join("") + "</div>";
+    });
+    host.innerHTML = html + "</div>";
+    if (opts.mini) { host.classList.add("is-lit"); return; }
+    $$(".win", host).forEach(function (w) { w.style.setProperty("--d", (Math.random() * 1.3).toFixed(2) + "s"); });
+    if (calm || !("IntersectionObserver" in window)) { host.classList.add("is-lit"); return; }
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      host.classList.add("is-lit"); io.disconnect();
+      setTimeout(function () { host.classList.add("is-done"); }, 2200);
+    }, { threshold: 0.25 });
+    io.observe(host);
+  }
+
+  function rowHTML(u) {
+    return '<li><a class="row" href="' + link(u) + '"><span class="row__n">' + u.id + '</span><span class="row__m">' + ROOMS[u.bedrooms] + "<small>" + floorName(u.floor) + ", " + VIEW[u.orientation] + '</small></span><span class="row__a">' + area(u.area) + '</span><span class="row__p" data-usd="' + u.price + '">' + money(u.price) + "</span></a></li>";
+  }
+
+  /* ---- მთავარი გვერდი ---- */
+  function home() {
+    var st = { beds: 0, max: 0, unit: null, mode: "facade" };
+    var match = function (u) { return (!st.beds || u.bedrooms === st.beds) && (!st.max || u.price <= st.max); };
+    var found = function () { return units.filter(function (u) { return free(u) && match(u); }); };
+    var tower = $("[data-tower]"), card = $("[data-card]"), api3d = null, requested = false;
+
+    facade(tower, {});
+    $$("[data-type]").forEach(function (box) {
+      var b = +box.getAttribute("data-type"), all = units.filter(function (u) { return u.bedrooms === b; }), f = all.filter(free);
+      var sizes = all.map(function (u) { return u.area; });
+      $("[data-type-plan]", box).innerHTML = planHTML(b);
+      $("[data-type-area]", box).textContent = t("", "From ") + area(Math.min.apply(0, sizes)) + t(" და მეტი", "");
+      $("[data-type-price]", box).setAttribute("data-usd", cheapest(f).price);
+      $("[data-type-go]", box).textContent = t("ნახეთ " + f.length + " თავისუფალი ბინა", "See " + f.length + " available " + (f.length === 1 ? "home" : "homes"));
+      $("[data-type-go]", box).addEventListener("click", function () { st.beds = b; st.max = 0; apply(true); });
+    });
+    var low = cheapest(units.filter(free));
+    $$("[data-from]").forEach(function (el) { el.setAttribute("data-usd", low.price); });
+    var down = low.price * C.PLAN.MIN_DOWN / 100;
+    $("[data-ex-unit]").textContent = flat(low) + ", " + area(low.area);
+    $("[data-ex-unit]").href = link(low);
+    $("[data-ex-price]").setAttribute("data-usd", low.price);
+    $("[data-ex-down]").setAttribute("data-usd", down);
+    $("[data-ex-month]").setAttribute("data-usd", (low.price - down) / C.PLAN.MAX_MONTHS);
+
+    function cardHTML(u) {
+      var head = '<p class="card__s is-' + u.availability + '">' + STATUS[u.availability] + '</p><h3 class="card__t">' + flat(u) + "</h3><p>" + ROOMS[u.bedrooms] + ", " + area(u.area) + "<br>" + floorName(u.floor) + ", " + VIEW[u.orientation] + "</p>";
+      if (!free(u)) {
+        var alt = cheapest(units.filter(function (x) { return free(x) && x.bedrooms === u.bedrooms; }));
+        return head + '<p class="card__alt">' + t("მსგავსი თავისუფალი ბინა: ", "A similar apartment is available: ") + '<button type="button" class="link" data-pick="' + alt.id + '">' + alt.id + ", " + area(alt.area) + "</button></p>";
+      }
+      var d = u.price * C.PLAN.MIN_DOWN / 100;
+      return head + '<p class="card__p" data-usd="' + u.price + '">' + money(u.price) + '</p><p class="card__m">' + t("ან ", "or ") + '<b data-usd="' + (u.price - d) / C.PLAN.MAX_MONTHS + '">' + money((u.price - d) / C.PLAN.MAX_MONTHS) + "</b>" + t(" თვეში, " + C.PLAN.MIN_DOWN + "% შენატანით", " a month with " + C.PLAN.MIN_DOWN + "% down") + '</p><a class="btn btn--lit" href="' + link(u) + '">' + t("ნახეთ ეს ბინა", "See this apartment") + '</a>';
+    }
+    function pick(id, user) {
+      st.unit = id;
+      $$("[data-unit]", tower).forEach(function (w) { var on = w.getAttribute("data-unit") === id; w.classList.toggle("is-picked", on); w.setAttribute("aria-pressed", String(on)); });
+      card.innerHTML = cardHTML(byId(id));
+      if (api3d) api3d.update(state3d());
+      if (user && innerWidth < 900) {
+        var r = card.getBoundingClientRect();
+        if (r.bottom > innerHeight - 70) window.scrollBy({ top: r.bottom - innerHeight + 90, behavior: calm ? "auto" : "smooth" });
+      }
+    }
+    function apply(scroll) {
+      var list = found(), n = list.length;
+      $$("[data-beds]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-beds") === st.beds)); });
+      $$("[data-budget]").forEach(function (s) { s.value = String(st.max); });
+      $$("[data-unit]", tower).forEach(function (w) { w.classList.toggle("is-out", !match(byId(w.getAttribute("data-unit")))); });
+      $("[data-go]").textContent = n ? t("ნახეთ " + n + " ბინა", "See " + homes(n)) : t("ნახეთ ყველა ბინა", "See all apartments");
+      $("[data-count]").textContent = n ? t("თქვენთვის " + n + " თავისუფალი ბინა გვაქვს", "We have " + homes(n) + " available for you")
+        : t("ამ ბიუჯეტში თავისუფალი ბინა ვერ მოიძებნა. სცადეთ მეტი ბიუჯეტი ან ნაკლები საძინებელი.", "No available apartment fits this budget. Try a higher budget or fewer bedrooms.");
+      $("[data-list]").innerHTML = list.sort(function (a, b) { return a.price - b.price; }).map(rowHTML).join("");
+      var cur_ = st.unit && byId(st.unit);
+      if (api3d) api3d.update(state3d());
+      if (n && (!cur_ || !free(cur_) || !match(cur_))) pick(list[0].id);
+      if (scroll) $("#binebi").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+    }
+    $$("[data-budget]").forEach(function (s) {
+      function fill() {
+        s.innerHTML = '<option value="0">' + t("ნებისმიერი", "Any") + '</option>' + [100000, 140000, 170000, 200000].map(function (v) { return '<option value="' + v + '">' + t("მაქსიმუმ ", "Up to ") + money(v) + "</option>"; }).join("");
+        s.value = String(st.max);
+      }
+      fill(); listeners.push(fill);
+      s.addEventListener("change", function () { st.max = +s.value; apply(); });
+    });
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-beds]"), w = e.target.closest("[data-unit],[data-pick]"), m = e.target.closest("[data-mode]");
+      if (b) { st.beds = +b.getAttribute("data-beds"); apply(); }
+      if (w) pick(w.getAttribute("data-unit") || w.getAttribute("data-pick"), true);
+      if (m) mode(m.getAttribute("data-mode"));
+    });
+    /* ჩამონათვალი: კურსორის მიტანისას ყველა ასეთი ბინა თავის ფერად ინთება, დაჭერით კი ანთებული რჩება */
+    var pinned = null, keys = $$("[data-glow]", $("[data-legend]"));
+    function glow(s) {
+      st.glow = s;
+      if (s) tower.setAttribute("data-glow", s); else tower.removeAttribute("data-glow");
+      if (api3d) api3d.update(state3d());
+    }
+    keys.forEach(function (b) {
+      var s = b.getAttribute("data-glow");
+      b.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") glow(s); });
+      b.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") glow(pinned); });
+      b.addEventListener("click", function () {
+        pinned = pinned === s ? null : s; glow(pinned);
+        if (pinned && innerWidth < 900) $("[data-stage]").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+        keys.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b && !!pinned)); });
+      });
+    });
+    $("[data-go]").addEventListener("click", function () { if (!found().length) { st.beds = 0; st.max = 0; } apply(true); });
+
+    /* 3D იტვირთება მხოლოდ მაშინ, როცა ვიზიტორი მოითხოვს */
+    function state3d() { var u = byId(st.unit); return { unit: u ? u.id : null, glow: st.glow || null, out: units.filter(function (x) { return !match(x); }).map(function (x) { return x.id; }) }; }
+    function mode(m) {
+      st.mode = m;
+      $$("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === m)); });
+      $$("[data-pane]").forEach(function (p) { p.hidden = p.getAttribute("data-pane") !== m; });
+      $("[data-stage]").classList.toggle("is-list", m === "list"); $("[data-legend]").hidden = m === "list";
+      if (m !== "3d" || requested) return;
+      requested = true;
+      var note = $("[data-viewer-note]");
+      window.SAVANE_BRIDGE = {
+        img: IMG,
+        getState: state3d,
+        viewerStatus: function (s, v) {
+          note.hidden = s === "ready";
+          if (s === "loading") note.textContent = t("შენობა იტვირთება", "Loading the building") + (v ? " " + v + "%" : "");
+          if (s === "error") note.textContent = t("3D ხედი ამ მოწყობილობაზე ვერ გაიხსნა. აირჩიეთ ბინა ფასადზე ან სიაში.", "The 3D view could not open on this device. Choose an apartment on the façade or in the list.");
+        },
+        register3D: function (a) { api3d = a; },
+        selectUnit: function (id) { pick(id, true); }
+      };
+      var s = document.createElement("script");
+      s.type = "module"; s.src = ROOT + "js/tower3d.js";
+      s.onerror = function () { window.SAVANE_BRIDGE.viewerStatus("error"); };
+      document.body.appendChild(s);
+    }
+    apply();
+  }
+
+  /* ---- ბინის გვერდი ---- */
+  function unitPage() {
+    var id = new URLSearchParams(location.search).get("n"), u = byId(id);
+    if (!u) { $("[data-unit-page]").hidden = true; $("[data-missing]").hidden = false; $("[data-bar]").hidden = true; return; }
+    var set = function (k, v) { $$("[data-u-" + k + "]").forEach(function (el) { el.textContent = v; }); };
+    document.title = flat(u) + ", " + area(u.area) + " | SAVANE";
+    set("name", flat(u)); set("lead", ROOMS[u.bedrooms] + ", " + (EN ? floorName(u.floor).toLowerCase() : floorName(u.floor)) + ", " + VIEW[u.orientation]);
+    set("status", STATUS[u.availability]); set("area", area(u.area)); set("floor", u.floor + " / 8");
+    set("beds", u.bedrooms); set("baths", u.bathrooms);
+    $("[data-u-status]").classList.add("is-" + u.availability);
+    $$("[data-u-price]").forEach(function (el) { el.setAttribute("data-usd", u.price); });
+    $("[data-u-m2]").setAttribute("data-usd", u.price / u.area);
+    $("[data-u-plan]").innerHTML = planHTML(u.bedrooms, true);
+    facade($("[data-u-tower]"), { mini: u.id });
+    var im = INSIDE[u.bedrooms], img = $("[data-u-inside]");
+    img.srcset = IMG + im[0] + "-" + im[2] + ".webp " + im[2] + "w, " + IMG + im[0] + "-" + im[1] + ".webp " + im[1] + "w";
+    img.src = IMG + im[0] + "-" + im[2] + ".webp";
+    $$("[name=unit]").forEach(function (i) { i.value = u.id; });
+    if (!free(u)) {
+      $$("[data-u-cta]").forEach(function (b) { b.textContent = t("შემატყობინეთ, თუ გათავისუფლდა", "Tell me if it becomes available"); });
+      $("[data-u-form-title]").textContent = flat(u) + t(" ახლა ", " is ") + (u.availability === "sold" ? t("გაყიდულია", "sold") : t("დაჯავშნილია", "reserved right now"));
+      $("[data-u-form-text]").textContent = t("დაგვიტოვეთ ნომერი. თუ ბინა გათავისუფლდება, პირველს თქვენ დაგირეკავთ.", "Leave your number. If the apartment becomes available, you will be the first we call.");
+      $("[data-calc-section]").hidden = true;
+    } else $("[data-u-form-title]").textContent = t("ბინა " + u.id + " თქვენთვის შევინახოთ?", "Shall we hold apartment " + u.id + " for you?");
+    var near = units.filter(function (x) { return x.id !== u.id && free(x); }).sort(function (a, b) {
+      var s = function (x) { return (x.bedrooms === u.bedrooms ? 0 : 1e6) + Math.abs(x.price - u.price); }; return s(a) - s(b);
+    }).slice(0, 3);
+    $("[data-u-near]").innerHTML = near.map(rowHTML).join("");
+
+    $("[data-share]").addEventListener("click", function () {
+      var b = this, data = { title: document.title, text: flat(u) + ", " + area(u.area) + ", " + money(u.price), url: location.href };
+      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+      var done = function (msg) { b.textContent = msg; setTimeout(function () { b.textContent = t("გაუგზავნეთ ოჯახს", "Share with family"); }, 2500); };
+      (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(function () { done(t("ბმული დაკოპირდა", "Link copied")); }, function () { done(t("დააკოპირეთ ბმული მისამართის ველიდან", "Copy the link from the address bar")); });
+    });
+
+    /* კალკულატორი */
+    var f = $("[data-calc]"), way = "plan", P = C.PLAN, M = C.MORTGAGE;
+    var downEl = f.elements.down, termEl = f.elements.term;
+    downEl.min = P.MIN_DOWN; downEl.max = P.MAX_DOWN; downEl.value = 30;
+    function setWay(w) {
+      way = w;
+      $$("[data-way]", f).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-way") === w)); });
+      termEl.min = w === "plan" ? P.MIN_MONTHS : M.MIN_YEARS; termEl.max = w === "plan" ? P.MAX_MONTHS : M.MAX_YEARS;
+      termEl.step = w === "plan" ? 6 : 1; termEl.value = w === "plan" ? 24 : 15;
+      $("[data-term-label]", f).textContent = w === "plan" ? t("რამდენ თვეში", "Over how many months") : t("რამდენ წელში", "Over how many years");
+      calc();
+    }
+    function calc() {
+      var d = u.price * downEl.value / 100, rest = u.price - d, term = +termEl.value, month, total = u.price;
+      if (way === "plan") month = rest / term;
+      else { var r = M.RATE / 1200, n = term * 12; month = rest * r / (1 - Math.pow(1 + r, -n)); total = d + month * n; }
+      $("[data-down]", f).textContent = downEl.value + "%, " + money(d);
+      $("[data-term]", f).textContent = term + (way === "plan" ? t(" თვე", " months") : t(" წელი", " years"));
+      $("[data-month]").textContent = money(month);
+      $("[data-total]").textContent = way === "plan" ? t("სულ გადაიხდით " + money(total) + ", ზუსტად იმდენს, რამდენიც ბინა ღირს.", "You pay " + money(total) + " in total, exactly what the apartment costs.")
+        : t("სულ გადაიხდით " + money(total) + ", თუ წლიური განაკვეთი " + M.RATE + "% იქნება. ზუსტ პირობას ბანკი გეტყვით.", "You pay " + money(total) + " in total if the annual rate is " + M.RATE + "%. Your bank will confirm the exact terms.");
+      [downEl, termEl].forEach(function (i) { i.style.setProperty("--p", (i.value - i.min) / (i.max - i.min) * 100 + "%"); });
+    }
+    f.addEventListener("input", calc);
+    f.addEventListener("submit", function (e) { e.preventDefault(); });
+    f.addEventListener("click", function (e) { var b = e.target.closest("[data-way]"); if (b) setWay(b.getAttribute("data-way")); });
+    listeners.push(calc);
+    setWay("plan");
+  }
+
+  /* ---- ფორმა ---- */
+  $$("[data-form]").forEach(function (f) {
+    var out = $("[data-out]", f);
+    f.noValidate = true;
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var bad = null;
+      [["name", f.elements.name.value.trim().length > 1, t("ჩაწერეთ თქვენი სახელი", "Enter your name")], ["phone", f.elements.phone.value.replace(/\D/g, "").length >= 9, t("ჩაწერეთ ნომერი სრულად, მაგალითად 555 12 34 56", "Enter the full number, for example 555 12 34 56")]].forEach(function (c) {
+        var i = f.elements[c[0]], er = $("#" + i.getAttribute("aria-describedby"));
+        er.textContent = c[1] ? "" : c[2]; i.setAttribute("aria-invalid", String(!c[1]));
+        if (!c[1] && !bad) bad = i;
+      });
+      if (bad) { bad.focus(); return; }
+      if (!C.ENQUIRY_ENDPOINT) { out.textContent = t("ფორმა სწორად არის შევსებული. SAVANE საკონცეფციო პროექტია, ამიტომ მოთხოვნა არსად გაგზავნილა.", "The form is filled in correctly. SAVANE is a concept project, so nothing has been sent."); return; }
+      var btn = $("button[type=submit]", f); btn.disabled = true; out.textContent = t("იგზავნება", "Sending");
+      fetch(C.ENQUIRY_ENDPOINT, { method: "POST", body: JSON.stringify({ name: f.elements.name.value, phone: f.elements.phone.value, when: f.elements.when.value, unit: f.elements.unit ? f.elements.unit.value : "" }) })
+        .then(function (r) { if (!r.ok) throw 0; out.textContent = t("მივიღეთ. დაგირეკავთ არჩეულ დროს.", "Received. We will call you at the time you chose."); f.reset(); })
+        .catch(function () { out.textContent = t("მოთხოვნა ვერ გაიგზავნა. შეამოწმეთ ინტერნეტი და სცადეთ კიდევ ერთხელ.", "The request was not sent. Check your connection and try again."); })
+        .then(function () { btn.disabled = false; });
+    });
+  });
+
+  /* ---- კონტაქტი კონფიგურაციიდან, მენიუ, ქვედა ღილაკი ---- */
+  var contacts = [C.SALES_PHONE && ["tel:" + C.SALES_PHONE.replace(/[^\d+]/g, ""), C.SALES_PHONE], C.WHATSAPP_NUMBER && ["https://wa.me/" + C.WHATSAPP_NUMBER, "WhatsApp"], C.SALES_EMAIL && ["mailto:" + C.SALES_EMAIL, C.SALES_EMAIL]].filter(Boolean);
+  $$("[data-contacts]").forEach(function (el) { el.innerHTML = contacts.map(function (c) { return '<a href="' + c[0] + '">' + c[1] + "</a>"; }).join(""); });
+  $$("[data-social]").forEach(function (a) { var url = C[a.getAttribute("data-social")]; if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } else a.setAttribute("role", "img"); });
+  var menu = $("[data-menu]"), nav = $("#nav");
+  function toggle(open) { menu.setAttribute("aria-expanded", String(open)); menu.textContent = open ? t("დახურვა", "Close") : t("მენიუ", "Menu"); nav.classList.toggle("is-open", open); }
+  menu.addEventListener("click", function () { toggle(menu.getAttribute("aria-expanded") !== "true"); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) toggle(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("is-open")) { toggle(false); menu.focus(); } });
+  var bar = $("[data-bar]"), form = $("#viziti"), top = $("[data-bar-after]");
+  if (bar && "IntersectionObserver" in window) {
+    var seen = { f: false, t: true };
+    var sync = function () { bar.classList.toggle("is-on", !seen.f && !seen.t); };
+    new IntersectionObserver(function (e) { seen.f = e[0].isIntersecting; sync(); }).observe(form);
+    new IntersectionObserver(function (e) { seen.t = e[0].isIntersecting; sync(); }).observe(top);
+  }
+
+  $$("[data-lang]").forEach(function (l) { l.href = l.getAttribute("href") + location.search; });
+  if ($("[data-tower]")) home();
+  if ($("[data-unit-page]")) unitPage();
+  paintMoney();
+})();
