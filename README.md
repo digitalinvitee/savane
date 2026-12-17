@@ -25,7 +25,8 @@ The 3D explorer must be served over http. If you open `index.html` straight from
 7. Interiors: gallery and 360° tour placeholder
 8. Amenities: intro and the interactive amenities list
 9. Location
-10. Contact: compact band with direct contacts beside the enquiry form
+10. Developer: company name, four key figures, completed projects, permits and guarantees, leadership team, company profile download
+11. Contact: compact band with direct contacts beside the enquiry form
 
 Header navigation: Residences, Explorer, Interiors, Amenities, Location, Contact.
 
@@ -34,6 +35,7 @@ Header navigation: Residences, Explorer, Interiors, Amenities, Location, Contact
 | What | File |
 |---|---|
 | WhatsApp number, sales email, sales phone | `js/config.js` |
+| Developer name, key figures, company profile PDF | `js/config.js` → `COMPANY` (empty values show labelled placeholders) |
 | Default language | `js/config.js` → `DEFAULT_LANGUAGE` (`"en"` or `"ge"`) |
 | 360° panorama | `js/config.js` → `TOUR_360.src` |
 | Apartment inventory | `data/apartment_inventory_demo.json`, then `node tools/import-inventory.js` |

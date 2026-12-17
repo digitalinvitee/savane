@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SAVANE Residences | A quieter kind of luxury</title>
   <meta name="description" content="SAVANE Residences, Tbilisi. A fictional premium residential development, presented as a digital experience concept by INVITÉ Studio.">
-  <meta name="theme-color" content="#F3F0E8">
+  <meta name="theme-color" content="#EEEAE2">
   <!-- Link previews. og:image should be an absolute URL once the site has a domain. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SAVANE Residences">
@@ -17,12 +17,14 @@
   <meta property="og:locale:alternate" content="ka_GE">
   <meta name="twitter:card" content="summary_large_image">  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2326372F'/%3E%3Cpath d='M22 48V28a10 10 0 0 1 20 0v20' fill='none' stroke='%23F3F0E8' stroke-width='2.4'/%3E%3C/svg%3E">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&family=Noto+Sans+Georgian:wght@300;400;500;600&display=swap">
+  <!-- Self-hosted type: Instrument Serif + Hanken Grotesk (Latin), Noto Serif/Sans Georgian (Georgian) -->
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
 
   <link rel="stylesheet" href="css/placeholders.css">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/redesign.css">
 
   <script>
     document.documentElement.classList.add("js");
@@ -36,6 +38,7 @@
        HEADER
        ===================================================================== -->
   <header class="site-header" data-header>
+    <span class="scroll-progress" data-progress aria-hidden="true"></span>
     <div class="container site-header__inner">
       <a class="wordmark" href="#top" data-i18n-attr="aria-label:nav.home" aria-label="SAVANE Residences, back to top">
         <svg class="wordmark__mark" viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg>
@@ -132,13 +135,13 @@
           <div class="hero__visual-inner" data-parallax="0.06">
             <div class="visual-placeholder visual-placeholder--hero" data-ratio="4:5" data-reveal>
               <span>HERO_ARCHITECTURE_IMAGE</span>
-              <img src="assets/images/hero-architecture.jpg" data-i18n-attr="alt:hero.alt" alt="SAVANE residences at golden hour, stone terraces above a landscaped garden" style="object-position: 32% 50%" fetchpriority="high" decoding="async">
+              <picture><source srcset="assets/images/hero-architecture.webp" type="image/webp"><img src="assets/images/hero-architecture.jpg" data-i18n-attr="alt:hero.alt" alt="SAVANE residences at golden hour, stone terraces above a landscaped garden" style="object-position: 32% 50%" fetchpriority="high" decoding="async"></picture>
             </div>
           </div>
           <div class="hero__inset" data-parallax="-0.04">
             <div class="visual-placeholder visual-placeholder--square visual-placeholder--compact" data-ratio="1:1" data-reveal style="--vp-delay: .35s">
               <span>HERO_DETAIL_IMAGE</span>
-              <img src="assets/images/bedroom.jpg" data-i18n-attr="alt:hero.detailAlt" alt="Bedroom window framing a sunset over the hills" style="object-position: 86% 50%" loading="lazy" decoding="async">
+              <picture><source srcset="assets/images/hero-detail.webp" type="image/webp"><img src="assets/images/hero-detail.jpg" data-i18n-attr="alt:hero.detailAlt" alt="Bedroom window framing a sunset over the hills" style="object-position: 86% 50%" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <p class="figure-caption hero__caption" data-i18n="hero.caption">Garden façade at golden hour</p>
@@ -153,6 +156,16 @@
         </a>
       </div>
     </section>
+
+    <!-- ===================================================================
+         BAND (marquee)
+         =================================================================== -->
+    <div class="band" data-band>
+      <div class="band__inner">
+        <ul class="band__track"><li><span data-i18n="hero.eyebrow">Tbilisi, Georgia</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="principle.light">Light</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="principle.space">Space</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="principle.material">Material</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="principle.privacy">Privacy</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="hero.metaYear">Concept 2026</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li></ul>
+        <ul class="band__track" aria-hidden="true"><li><span data-i18n="hero.eyebrow">Tbilisi, Georgia</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="principle.light">Light</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="principle.space">Space</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="principle.material">Material</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="principle.privacy">Privacy</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="hero.metaYear">Concept 2026</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li></ul>
+      </div>
+    </div>
 
     <!-- ===================================================================
          PHILOSOPHY
@@ -171,7 +184,7 @@
           <figure class="philosophy__visual">
             <div class="visual-placeholder visual-placeholder--landscape" data-ratio="4:3" data-reveal style="--vp-ratio: 4 / 3">
               <span>PHILOSOPHY_LIFESTYLE_IMAGE</span>
-              <img src="assets/images/living-room.jpg" data-i18n-attr="alt:philosophy.alt" alt="Living room with floor-to-ceiling glazing and views across Tbilisi" style="object-position: 28% 50%" loading="lazy" decoding="async">
+              <picture><source srcset="assets/images/living-room.webp" type="image/webp"><img src="assets/images/living-room.jpg" data-i18n-attr="alt:philosophy.alt" alt="Living room with floor-to-ceiling glazing and views across Tbilisi" style="object-position: 28% 50%" loading="lazy" decoding="async"></picture>
             </div>
             <figcaption class="figure-caption" data-i18n="philosophy.caption">Morning light in the living room</figcaption>
           </figure>
@@ -213,7 +226,7 @@
       <figure class="architecture__hero">
         <div class="visual-placeholder visual-placeholder--wide" data-ratio="21:9" data-reveal>
           <span>RESIDENCE_EXTERIOR_RENDER</span>
-          <img src="assets/images/exterior-evening.jpg" data-i18n-attr="alt:arch.heroAlt" alt="SAVANE at dusk, seen from the garden promenade" style="object-position: 50% 55%" loading="lazy" decoding="async">
+          <picture><source srcset="assets/images/exterior-evening.webp" type="image/webp"><img src="assets/images/exterior-evening.jpg" data-i18n-attr="alt:arch.heroAlt" alt="SAVANE at dusk, seen from the garden promenade" style="object-position: 50% 55%" loading="lazy" decoding="async"></picture>
         </div>
         <figcaption class="container figure-caption figure-caption--row">
           <span data-i18n="arch.caption">Northern elevation from the garden</span>
@@ -232,7 +245,7 @@
             <li class="material">
               <div class="visual-placeholder visual-placeholder--square visual-placeholder--compact visual-placeholder--tone" data-ratio="1:1" data-reveal style="--vp-bg: #DCD1BE">
                 <span>MATERIAL_TRAVERTINE</span>
-                <img src="assets/images/material-travertine.jpg" alt="" loading="lazy" decoding="async">
+                <picture><source srcset="assets/images/material-travertine.webp" type="image/webp"><img src="assets/images/material-travertine.jpg" alt="" loading="lazy" decoding="async"></picture>
               </div>
               <h4 data-i18n="mat.travertine">Honed travertine</h4>
               <p data-i18n="mat.travertineUse">Façade fins and lobby floors</p>
@@ -240,7 +253,7 @@
             <li class="material">
               <div class="visual-placeholder visual-placeholder--square visual-placeholder--compact visual-placeholder--tone visual-placeholder--tone-dark" data-ratio="1:1" data-reveal style="--vp-bg: #7B6650; --vp-delay: .1s">
                 <span>MATERIAL_SMOKED_OAK</span>
-                <img src="assets/images/material-smoked-oak.jpg" alt="" loading="lazy" decoding="async">
+                <picture><source srcset="assets/images/material-smoked-oak.webp" type="image/webp"><img src="assets/images/material-smoked-oak.jpg" alt="" loading="lazy" decoding="async"></picture>
               </div>
               <h4 data-i18n="mat.oak">Smoked oak</h4>
               <p data-i18n="mat.oakUse">Floors, joinery and doors</p>
@@ -248,7 +261,7 @@
             <li class="material">
               <div class="visual-placeholder visual-placeholder--square visual-placeholder--compact visual-placeholder--tone visual-placeholder--tone-dark" data-ratio="1:1" data-reveal style="--vp-bg: #6B5D45; --vp-delay: .2s">
                 <span>MATERIAL_MARBLE</span>
-                <img src="assets/images/material-marble.jpg" alt="" loading="lazy" decoding="async">
+                <picture><source srcset="assets/images/material-marble.webp" type="image/webp"><img src="assets/images/material-marble.jpg" alt="" loading="lazy" decoding="async"></picture>
               </div>
               <h4 data-i18n="mat.marble">Nero marble</h4>
               <p data-i18n="mat.marbleUse">Kitchens and bathrooms</p>
@@ -256,7 +269,7 @@
             <li class="material">
               <div class="visual-placeholder visual-placeholder--square visual-placeholder--compact visual-placeholder--tone" data-ratio="1:1" data-reveal style="--vp-bg: #CDD2CB; --vp-delay: .3s">
                 <span>MATERIAL_BRONZE_GLASS</span>
-                <img src="assets/images/material-bronze-glass.jpg" alt="" loading="lazy" decoding="async">
+                <picture><source srcset="assets/images/material-bronze-glass.webp" type="image/webp"><img src="assets/images/material-bronze-glass.jpg" alt="" loading="lazy" decoding="async"></picture>
               </div>
               <h4 data-i18n="mat.glass">Bronze glass</h4>
               <p data-i18n="mat.glassUse">Screens and balustrades</p>
@@ -288,7 +301,7 @@
             <div class="type-card__media">
               <div class="visual-placeholder" data-ratio="4:3" style="--vp-ratio: 4 / 3">
                 <span>INTERIOR_ONE_BEDROOM_IMAGE</span>
-                <img src="assets/images/bedroom.jpg" data-i18n-attr="alt:res.cardAlt.1BR" alt="" style="object-position: 38% 50%" loading="lazy" decoding="async">
+                <picture><source srcset="assets/images/bedroom.webp" type="image/webp"><img src="assets/images/bedroom.jpg" data-i18n-attr="alt:res.cardAlt.1BR" alt="" style="object-position: 38% 50%" loading="lazy" decoding="async"></picture>
               </div>
               <span class="media-tag media-tag--reference" data-i18n="gal.kind.reference">Reference visual</span>
             </div>
@@ -308,7 +321,7 @@
             <div class="type-card__media">
               <div class="visual-placeholder" data-ratio="4:3" style="--vp-ratio: 4 / 3">
                 <span>INTERIOR_TWO_BEDROOM_IMAGE</span>
-                <img src="assets/images/living-room.jpg" data-i18n-attr="alt:res.cardAlt.2BR" alt="" style="object-position: 70% 50%" loading="lazy" decoding="async">
+                <picture><source srcset="assets/images/living-room.webp" type="image/webp"><img src="assets/images/living-room.jpg" data-i18n-attr="alt:res.cardAlt.2BR" alt="" style="object-position: 70% 50%" loading="lazy" decoding="async"></picture>
               </div>
               <span class="media-tag media-tag--reference" data-i18n="gal.kind.reference">Reference visual</span>
             </div>
@@ -328,7 +341,7 @@
             <div class="type-card__media">
               <div class="visual-placeholder" data-ratio="4:3" style="--vp-ratio: 4 / 3">
                 <span>INTERIOR_THREE_BEDROOM_IMAGE</span>
-                <img src="assets/images/three-bedroom-interior.jpg" data-i18n-attr="alt:res.cardAlt.3BR" alt="" style="object-position: 50% 50%" loading="lazy" decoding="async">
+                <picture><source srcset="assets/images/three-bedroom-interior.webp" type="image/webp"><img src="assets/images/three-bedroom-interior.jpg" data-i18n-attr="alt:res.cardAlt.3BR" alt="" style="object-position: 50% 50%" loading="lazy" decoding="async"></picture>
               </div>
               <span class="media-tag media-tag--type" data-i18n="gal.kind.type">Type visual</span>
             </div>
@@ -676,12 +689,12 @@
         <div class="amenities" data-amenities>
           <div class="amenities__stage-wrap">
             <div class="stage amenities__stage">
-              <div class="visual-placeholder is-active" data-stage-item="lounge" data-ratio="5:4" data-reveal><span>AMENITY_LOUNGE_IMAGE</span><img src="assets/images/resident-lounge.jpg" data-i18n-attr="alt:am.loungeAlt" alt="Resident lounge and library with armchairs, bookshelves and a fireplace" loading="lazy" decoding="async"></div>
-              <div class="visual-placeholder" data-stage-item="parking" data-ratio="5:4"><span>AMENITY_PARKING_IMAGE</span><img src="assets/images/underground-parking.jpg" data-i18n-attr="alt:am.parkingAlt" alt="Underground parking with timber ceiling, stone columns and EV chargers" loading="lazy" decoding="async"></div>
-              <div class="visual-placeholder" data-stage-item="garden" data-ratio="5:4"><span>AMENITY_GARDEN_IMAGE</span><img src="assets/images/landscaped-garden.jpg" data-i18n-attr="alt:am.wideAlt" alt="The residents' garden in the late afternoon" loading="lazy" decoding="async"></div>
-              <div class="visual-placeholder" data-stage-item="lobby" data-ratio="5:4"><span>AMENITY_LOBBY_IMAGE</span><img src="assets/images/private-lobby.jpg" data-i18n-attr="alt:am.lobbyAlt" alt="Private lobby with lounge seating and reception desk" loading="lazy" decoding="async"></div>
-              <div class="visual-placeholder" data-stage-item="terrace" data-ratio="5:4"><span>AMENITY_TERRACE_IMAGE</span><img src="assets/images/rooftop-terrace.jpg" data-i18n-attr="alt:am.terraceAlt" alt="Shared rooftop terrace at sunset" style="object-position: 40% 50%" loading="lazy" decoding="async"></div>
-              <div class="visual-placeholder" data-stage-item="fitness" data-ratio="5:4"><span>AMENITY_FITNESS_IMAGE</span><img src="assets/images/fitness-wellness.jpg" data-i18n-attr="alt:am.fitnessAlt" alt="Daylit fitness studio facing the garden" loading="lazy" decoding="async"></div>
+              <div class="visual-placeholder is-active" data-stage-item="lounge" data-ratio="5:4" data-reveal><span>AMENITY_LOUNGE_IMAGE</span><picture><source srcset="assets/images/resident-lounge.webp" type="image/webp"><img src="assets/images/resident-lounge.jpg" data-i18n-attr="alt:am.loungeAlt" alt="Resident lounge and library with armchairs, bookshelves and a fireplace" loading="lazy" decoding="async"></picture></div>
+              <div class="visual-placeholder" data-stage-item="parking" data-ratio="5:4"><span>AMENITY_PARKING_IMAGE</span><picture><source srcset="assets/images/underground-parking.webp" type="image/webp"><img src="assets/images/underground-parking.jpg" data-i18n-attr="alt:am.parkingAlt" alt="Underground parking with timber ceiling, stone columns and EV chargers" loading="lazy" decoding="async"></picture></div>
+              <div class="visual-placeholder" data-stage-item="garden" data-ratio="5:4"><span>AMENITY_GARDEN_IMAGE</span><picture><source srcset="assets/images/landscaped-garden.webp" type="image/webp"><img src="assets/images/landscaped-garden.jpg" data-i18n-attr="alt:am.wideAlt" alt="The residents' garden in the late afternoon" loading="lazy" decoding="async"></picture></div>
+              <div class="visual-placeholder" data-stage-item="lobby" data-ratio="5:4"><span>AMENITY_LOBBY_IMAGE</span><picture><source srcset="assets/images/private-lobby.webp" type="image/webp"><img src="assets/images/private-lobby.jpg" data-i18n-attr="alt:am.lobbyAlt" alt="Private lobby with lounge seating and reception desk" loading="lazy" decoding="async"></picture></div>
+              <div class="visual-placeholder" data-stage-item="terrace" data-ratio="5:4"><span>AMENITY_TERRACE_IMAGE</span><picture><source srcset="assets/images/rooftop-terrace.webp" type="image/webp"><img src="assets/images/rooftop-terrace.jpg" data-i18n-attr="alt:am.terraceAlt" alt="Shared rooftop terrace at sunset" style="object-position: 40% 50%" loading="lazy" decoding="async"></picture></div>
+              <div class="visual-placeholder" data-stage-item="fitness" data-ratio="5:4"><span>AMENITY_FITNESS_IMAGE</span><picture><source srcset="assets/images/fitness-wellness.webp" type="image/webp"><img src="assets/images/fitness-wellness.jpg" data-i18n-attr="alt:am.fitnessAlt" alt="Daylit fitness studio facing the garden" loading="lazy" decoding="async"></picture></div>
             </div>
             <p class="figure-caption" data-stage-caption>Resident lounge and library</p>
           </div>
@@ -766,7 +779,7 @@
             <figure class="location__photo">
               <div class="visual-placeholder" data-ratio="4:3" style="--vp-ratio: 4 / 3" data-reveal>
                 <span>LOCATION_IMAGE</span>
-                <img src="assets/images/tbilisi-location.jpg" data-i18n-attr="alt:loc.photoAlt" alt="Tbilisi at dusk: the old town, river and surrounding hills" style="object-position: 55% 50%" loading="lazy" decoding="async">
+                <picture><source srcset="assets/images/tbilisi-location.webp" type="image/webp"><img src="assets/images/tbilisi-location.jpg" data-i18n-attr="alt:loc.photoAlt" alt="Tbilisi at dusk: the old town, river and surrounding hills" style="object-position: 55% 50%" loading="lazy" decoding="async"></picture>
               </div>
               <figcaption class="figure-caption figure-caption--row"><span data-i18n="loc.photoCaption">Tbilisi at dusk</span><span data-i18n="loc.photoTag">Concept visual</span></figcaption>
             </figure>
@@ -810,21 +823,21 @@
               <figure class="day__item">
                 <div class="visual-placeholder visual-placeholder--portrait" data-ratio="3:4">
                   <span>LOCATION_NEIGHBOURHOOD_IMAGE</span>
-                  <img src="assets/images/landscaped-garden.jpg" data-i18n-attr="alt:loc.morningAlt" alt="Garden pergola and path beneath the plane trees" style="object-position: 16% 50%" loading="lazy" decoding="async">
+                  <picture><source srcset="assets/images/garden-morning.webp" type="image/webp"><img src="assets/images/garden-morning.jpg" data-i18n-attr="alt:loc.morningAlt" alt="Garden pergola and path beneath the plane trees" style="object-position: 16% 50%" loading="lazy" decoding="async"></picture>
                 </div>
                 <figcaption><span class="day__time" data-i18n="loc.morning">Morning</span><span data-i18n="loc.morningText">Coffee beneath the plane trees, a short walk from the garden gate.</span></figcaption>
               </figure>
               <figure class="day__item day__item--offset">
                 <div class="visual-placeholder visual-placeholder--portrait" data-ratio="3:4">
                   <span>LOCATION_OLD_TOWN_IMAGE</span>
-                  <img src="assets/images/location-old-town.jpg" data-i18n-attr="alt:loc.afternoonAlt" alt="Tbilisi old town and fortress walls at sunset" loading="lazy" decoding="async">
+                  <picture><source srcset="assets/images/location-old-town.webp" type="image/webp"><img src="assets/images/location-old-town.jpg" data-i18n-attr="alt:loc.afternoonAlt" alt="Tbilisi old town and fortress walls at sunset" loading="lazy" decoding="async"></picture>
                 </div>
                 <figcaption><span class="day__time" data-i18n="loc.afternoon">Afternoon</span><span data-i18n="loc.afternoonText">Galleries, courtyards and carved wooden balconies in the old town.</span></figcaption>
               </figure>
               <figure class="day__item">
                 <div class="visual-placeholder visual-placeholder--portrait" data-ratio="3:4">
                   <span>LOCATION_RIVERSIDE_IMAGE</span>
-                  <img src="assets/images/location-riverside.jpg" data-i18n-attr="alt:loc.eveningAlt" alt="Riverside promenade and footbridge in the evening" loading="lazy" decoding="async">
+                  <picture><source srcset="assets/images/location-riverside.webp" type="image/webp"><img src="assets/images/location-riverside.jpg" data-i18n-attr="alt:loc.eveningAlt" alt="Riverside promenade and footbridge in the evening" loading="lazy" decoding="async"></picture>
                 </div>
                 <figcaption><span class="day__time" data-i18n="loc.evening">Evening</span><span data-i18n="loc.eveningText">Dinner by the river as the city lights come on.</span></figcaption>
               </figure>
@@ -836,13 +849,163 @@
 
 
     <!-- ===================================================================
+         DEVELOPER (company, track record, permits, team)
+         Edit the company name and figures in js/config.js → COMPANY.
+         =================================================================== -->
+    <section class="section company" id="developer" aria-labelledby="company-title">
+      <div class="container">
+        <div class="section-label" data-reveal-text>
+          <span class="section-label__index">09</span>
+          <span class="section-label__rule" aria-hidden="true"></span>
+          <span class="section-label__name" data-i18n="company.label">Developer</span>
+        </div>
+
+        <div class="company__intro">
+          <h2 class="h2" id="company-title" data-reveal-text data-i18n-html="company.title">The team <em>behind SAVANE.</em></h2>
+          <div class="company__text" data-reveal-text>
+            <p class="company__by"><span data-i18n="company.by">Developed by</span> <b data-company-name>[Developer name]</b></p>
+            <p class="lead" data-i18n="company.lead">Every residence here is built by a developer you can check: its record, its permits and the people responsible.</p>
+            <p data-i18n="company.body">See what the company has already completed, the permits SAVANE is built under and who answers for the work.</p>
+          </div>
+        </div>
+
+        <dl class="company-stats" data-reveal-text>
+            <div class="company-stat">
+              <dt data-i18n="company.stat.years">years</dt>
+              <dd><span class="company-stat__value" data-company-stat="years">—</span></dd>
+            </div>
+            <div class="company-stat">
+              <dt data-i18n="company.stat.projects">projects</dt>
+              <dd><span class="company-stat__value" data-company-stat="projects">—</span></dd>
+            </div>
+            <div class="company-stat">
+              <dt data-i18n="company.stat.sqm">sqm</dt>
+              <dd><span class="company-stat__value" data-company-stat="sqm">—</span></dd>
+            </div>
+            <div class="company-stat">
+              <dt data-i18n="company.stat.residences">residences</dt>
+              <dd><span class="company-stat__value" data-company-stat="residences">—</span></dd>
+            </div>
+        </dl>
+        <p class="concept-note company__stats-note" data-i18n="company.statsNote">Figures are placeholders until the developer confirms them.</p>
+
+        <div class="company__block">
+          <h3 class="h3 company__block-title" data-reveal-text data-i18n="company.projectsTitle">Completed projects</h3>
+          <ul class="project-list">
+            <li class="project-card">
+              <div class="visual-placeholder visual-placeholder--landscape visual-placeholder--compact" data-ratio="3:2" data-reveal style="--vp-delay: 0.0s">
+                <span>COMPLETED_PROJECT_01</span>
+                <picture><source srcset="assets/images/completed-project-01.webp" type="image/webp"><img src="assets/images/completed-project-01.jpg" alt="" loading="lazy" decoding="async"></picture>
+              </div>
+              <div class="project-card__body">
+                <span class="project-card__status" data-i18n="company.projectStatus">Completed</span>
+                <h4 class="project-card__name" data-i18n="company.projectName">[Project name]</h4>
+                <p class="project-card__meta" data-i18n="company.projectMeta">[District] · [Year]</p>
+              </div>
+            </li>
+            <li class="project-card">
+              <div class="visual-placeholder visual-placeholder--landscape visual-placeholder--compact" data-ratio="3:2" data-reveal style="--vp-delay: 0.1s">
+                <span>COMPLETED_PROJECT_02</span>
+                <picture><source srcset="assets/images/completed-project-02.webp" type="image/webp"><img src="assets/images/completed-project-02.jpg" alt="" loading="lazy" decoding="async"></picture>
+              </div>
+              <div class="project-card__body">
+                <span class="project-card__status" data-i18n="company.projectStatus">Completed</span>
+                <h4 class="project-card__name" data-i18n="company.projectName">[Project name]</h4>
+                <p class="project-card__meta" data-i18n="company.projectMeta">[District] · [Year]</p>
+              </div>
+            </li>
+            <li class="project-card">
+              <div class="visual-placeholder visual-placeholder--landscape visual-placeholder--compact" data-ratio="3:2" data-reveal style="--vp-delay: 0.2s">
+                <span>COMPLETED_PROJECT_03</span>
+                <picture><source srcset="assets/images/completed-project-03.webp" type="image/webp"><img src="assets/images/completed-project-03.jpg" alt="" loading="lazy" decoding="async"></picture>
+              </div>
+              <div class="project-card__body">
+                <span class="project-card__status" data-i18n="company.projectStatus">Completed</span>
+                <h4 class="project-card__name" data-i18n="company.projectName">[Project name]</h4>
+                <p class="project-card__meta" data-i18n="company.projectMeta">[District] · [Year]</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="company__block company__split">
+          <div class="credentials">
+            <h3 class="h3 company__block-title" data-reveal-text data-i18n="company.licTitle">Permits and guarantees</h3>
+            <ul class="credentials__list" data-reveal-text>
+            <li>
+              <span class="credentials__index">i.</span>
+              <h4 data-i18n="company.lic.permit">permit</h4>
+              <p class="credentials__value" data-i18n="company.lic.permitValue">[value]</p>
+            </li>
+            <li>
+              <span class="credentials__index">ii.</span>
+              <h4 data-i18n="company.lic.warranty">warranty</h4>
+              <p class="credentials__value" data-i18n="company.lic.warrantyValue">[value]</p>
+            </li>
+            <li>
+              <span class="credentials__index">iii.</span>
+              <h4 data-i18n="company.lic.standards">standards</h4>
+              <p class="credentials__value" data-i18n="company.lic.standardsValue">[value]</p>
+            </li>
+            <li>
+              <span class="credentials__index">iv.</span>
+              <h4 data-i18n="company.lic.banks">banks</h4>
+              <p class="credentials__value" data-i18n="company.lic.banksValue">[value]</p>
+            </li>
+            </ul>
+          </div>
+          <div class="team">
+            <h3 class="h3 company__block-title" data-reveal-text data-i18n="company.teamTitle">Leadership</h3>
+            <ul class="team__list">
+            <li class="team-card">
+              <div class="visual-placeholder visual-placeholder--portrait visual-placeholder--compact" data-ratio="3:4" data-reveal style="--vp-delay: 0.00s">
+                <span>TEAM_PORTRAIT_01</span>
+              </div>
+              <p class="team-card__name" data-i18n="company.personName">[Full name]</p>
+              <p class="team-card__role" data-i18n="company.role.ceo">ceo</p>
+            </li>
+            <li class="team-card">
+              <div class="visual-placeholder visual-placeholder--portrait visual-placeholder--compact" data-ratio="3:4" data-reveal style="--vp-delay: 0.08s">
+                <span>TEAM_PORTRAIT_02</span>
+              </div>
+              <p class="team-card__name" data-i18n="company.personName">[Full name]</p>
+              <p class="team-card__role" data-i18n="company.role.architect">architect</p>
+            </li>
+            <li class="team-card">
+              <div class="visual-placeholder visual-placeholder--portrait visual-placeholder--compact" data-ratio="3:4" data-reveal style="--vp-delay: 0.16s">
+                <span>TEAM_PORTRAIT_03</span>
+              </div>
+              <p class="team-card__name" data-i18n="company.personName">[Full name]</p>
+              <p class="team-card__role" data-i18n="company.role.construction">construction</p>
+            </li>
+            <li class="team-card">
+              <div class="visual-placeholder visual-placeholder--portrait visual-placeholder--compact" data-ratio="3:4" data-reveal style="--vp-delay: 0.24s">
+                <span>TEAM_PORTRAIT_04</span>
+              </div>
+              <p class="team-card__name" data-i18n="company.personName">[Full name]</p>
+              <p class="team-card__role" data-i18n="company.role.sales">sales</p>
+            </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="company__actions">
+          <button type="button" class="btn btn--primary" data-book="general" data-intent="consult"><span data-i18n="cta.consult">Book a Private Consultation</span></button>
+          <a class="btn btn--secondary" href="#" data-company-profile><span data-i18n="company.profile">Download the company profile</span></a>
+        </div>
+        <p class="concept-note" data-i18n="company.note">Concept section. The developer, figures, permits, projects and team are placeholders for the real company's details.</p>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================
          CONTACT / PRIVATE VIEWING
          =================================================================== -->
     <section class="section section--dark contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact__grid">
         <div class="contact__intro">
           <div class="section-label section-label--light" data-reveal-text>
-            <span class="section-label__index">09</span>
+            <span class="section-label__index">10</span>
             <span class="section-label__rule" aria-hidden="true"></span>
             <span class="section-label__name" data-i18n="contact.label">Contact</span>
           </div>
@@ -956,6 +1119,7 @@
             <li><a href="#interiors" data-i18n="nav.interiors">Interiors</a></li>
             <li><a href="#amenities" data-i18n="nav.amenities">Amenities</a></li>
             <li><a href="#location" data-i18n="nav.location">Location</a></li>
+            <li><a href="#developer" data-i18n="nav.developer">Developer</a></li>
             <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
           </ul>
         </div>
@@ -983,6 +1147,8 @@
           </ul>
         </div>
       </div>
+
+      <p class="site-footer__giant" aria-hidden="true">Savane</p>
 
       <div class="site-footer__bottom">
         <p data-footer-legal>© 2026 SAVANE Residences. A fictional development. Imagery, data and pricing are for demonstration only.</p>
@@ -1136,6 +1302,9 @@
   <script src="js/i18n.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/motion.js" defer></script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
   <script type="module" src="js/explorer3d.js"></script>
 </body>
