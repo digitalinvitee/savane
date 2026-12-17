@@ -21,6 +21,15 @@ window.SAVANE_CONFIG = {
      A visitor's own choice is remembered in their browser after that. */
   DEFAULT_LANGUAGE: "en",
 
+  /* Developer section (#developer). Leave a value empty or null to show a
+     labelled placeholder. Numbers only for stats, e.g. years: 12, sqm: 185000.
+     profilePdf: link to the company profile, e.g. "assets/docs/company-profile.pdf". */
+  COMPANY: {
+    name: "",
+    stats: { years: null, projects: null, sqm: null, residences: null },
+    profilePdf: ""
+  },
+
   /* 360° tour. Leave src empty until a real asset exists; the section then
      shows a clearly labelled placeholder.
      - type "panorama": a 2:1 equirectangular image, e.g. assets/tour/living.jpg

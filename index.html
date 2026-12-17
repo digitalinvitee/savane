@@ -836,13 +836,160 @@
 
 
     <!-- ===================================================================
+         DEVELOPER (company, track record, permits, team)
+         Edit the company name and figures in js/config.js → COMPANY.
+         =================================================================== -->
+    <section class="section company" id="developer" aria-labelledby="company-title">
+      <div class="container">
+        <div class="section-label" data-reveal-text>
+          <span class="section-label__index">09</span>
+          <span class="section-label__rule" aria-hidden="true"></span>
+          <span class="section-label__name" data-i18n="company.label">Developer</span>
+        </div>
+
+        <div class="company__intro">
+          <h2 class="h2" id="company-title" data-reveal-text data-i18n-html="company.title">The team <em>behind SAVANE.</em></h2>
+          <div class="company__text" data-reveal-text>
+            <p class="company__by"><span data-i18n="company.by">Developed by</span> <b data-company-name>[Developer name]</b></p>
+            <p class="lead" data-i18n="company.lead">Every residence here is built by a developer you can check: its record, its permits and the people responsible.</p>
+            <p data-i18n="company.body">See what the company has already completed, the permits SAVANE is built under and who answers for the work.</p>
+          </div>
+        </div>
+
+        <dl class="company-stats" data-reveal-text>
+            <div class="company-stat">
+              <dt data-i18n="company.stat.years">years</dt>
+              <dd><span class="company-stat__value" data-company-stat="years">—</span></dd>
+            </div>
+            <div class="company-stat">
+              <dt data-i18n="company.stat.projects">projects</dt>
+              <dd><span class="company-stat__value" data-company-stat="projects">—</span></dd>
+            </div>
+            <div class="company-stat">
+              <dt data-i18n="company.stat.sqm">sqm</dt>
+              <dd><span class="company-stat__value" data-company-stat="sqm">—</span></dd>
+            </div>
+            <div class="company-stat">
+              <dt data-i18n="company.stat.residences">residences</dt>
+              <dd><span class="company-stat__value" data-company-stat="residences">—</span></dd>
+            </div>
+        </dl>
+        <p class="concept-note company__stats-note" data-i18n="company.statsNote">Figures are placeholders until the developer confirms them.</p>
+
+        <div class="company__block">
+          <h3 class="h3 company__block-title" data-reveal-text data-i18n="company.projectsTitle">Completed projects</h3>
+          <ul class="project-list">
+            <li class="project-card">
+              <div class="visual-placeholder visual-placeholder--landscape visual-placeholder--compact" data-ratio="3:2" data-reveal style="--vp-delay: 0.0s">
+                <span>COMPLETED_PROJECT_01</span>
+              </div>
+              <div class="project-card__body">
+                <span class="project-card__status" data-i18n="company.projectStatus">Completed</span>
+                <h4 class="project-card__name" data-i18n="company.projectName">[Project name]</h4>
+                <p class="project-card__meta" data-i18n="company.projectMeta">[District] · [Year]</p>
+              </div>
+            </li>
+            <li class="project-card">
+              <div class="visual-placeholder visual-placeholder--landscape visual-placeholder--compact" data-ratio="3:2" data-reveal style="--vp-delay: 0.1s">
+                <span>COMPLETED_PROJECT_02</span>
+              </div>
+              <div class="project-card__body">
+                <span class="project-card__status" data-i18n="company.projectStatus">Completed</span>
+                <h4 class="project-card__name" data-i18n="company.projectName">[Project name]</h4>
+                <p class="project-card__meta" data-i18n="company.projectMeta">[District] · [Year]</p>
+              </div>
+            </li>
+            <li class="project-card">
+              <div class="visual-placeholder visual-placeholder--landscape visual-placeholder--compact" data-ratio="3:2" data-reveal style="--vp-delay: 0.2s">
+                <span>COMPLETED_PROJECT_03</span>
+              </div>
+              <div class="project-card__body">
+                <span class="project-card__status" data-i18n="company.projectStatus">Completed</span>
+                <h4 class="project-card__name" data-i18n="company.projectName">[Project name]</h4>
+                <p class="project-card__meta" data-i18n="company.projectMeta">[District] · [Year]</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="company__block company__split">
+          <div class="credentials">
+            <h3 class="h3 company__block-title" data-reveal-text data-i18n="company.licTitle">Permits and guarantees</h3>
+            <ul class="credentials__list" data-reveal-text>
+            <li>
+              <span class="credentials__index">i.</span>
+              <h4 data-i18n="company.lic.permit">permit</h4>
+              <p class="credentials__value" data-i18n="company.lic.permitValue">[value]</p>
+            </li>
+            <li>
+              <span class="credentials__index">ii.</span>
+              <h4 data-i18n="company.lic.warranty">warranty</h4>
+              <p class="credentials__value" data-i18n="company.lic.warrantyValue">[value]</p>
+            </li>
+            <li>
+              <span class="credentials__index">iii.</span>
+              <h4 data-i18n="company.lic.standards">standards</h4>
+              <p class="credentials__value" data-i18n="company.lic.standardsValue">[value]</p>
+            </li>
+            <li>
+              <span class="credentials__index">iv.</span>
+              <h4 data-i18n="company.lic.banks">banks</h4>
+              <p class="credentials__value" data-i18n="company.lic.banksValue">[value]</p>
+            </li>
+            </ul>
+          </div>
+          <div class="team">
+            <h3 class="h3 company__block-title" data-reveal-text data-i18n="company.teamTitle">Leadership</h3>
+            <ul class="team__list">
+            <li class="team-card">
+              <div class="visual-placeholder visual-placeholder--portrait visual-placeholder--compact" data-ratio="3:4" data-reveal style="--vp-delay: 0.00s">
+                <span>TEAM_PORTRAIT_01</span>
+              </div>
+              <p class="team-card__name" data-i18n="company.personName">[Full name]</p>
+              <p class="team-card__role" data-i18n="company.role.ceo">ceo</p>
+            </li>
+            <li class="team-card">
+              <div class="visual-placeholder visual-placeholder--portrait visual-placeholder--compact" data-ratio="3:4" data-reveal style="--vp-delay: 0.08s">
+                <span>TEAM_PORTRAIT_02</span>
+              </div>
+              <p class="team-card__name" data-i18n="company.personName">[Full name]</p>
+              <p class="team-card__role" data-i18n="company.role.architect">architect</p>
+            </li>
+            <li class="team-card">
+              <div class="visual-placeholder visual-placeholder--portrait visual-placeholder--compact" data-ratio="3:4" data-reveal style="--vp-delay: 0.16s">
+                <span>TEAM_PORTRAIT_03</span>
+              </div>
+              <p class="team-card__name" data-i18n="company.personName">[Full name]</p>
+              <p class="team-card__role" data-i18n="company.role.construction">construction</p>
+            </li>
+            <li class="team-card">
+              <div class="visual-placeholder visual-placeholder--portrait visual-placeholder--compact" data-ratio="3:4" data-reveal style="--vp-delay: 0.24s">
+                <span>TEAM_PORTRAIT_04</span>
+              </div>
+              <p class="team-card__name" data-i18n="company.personName">[Full name]</p>
+              <p class="team-card__role" data-i18n="company.role.sales">sales</p>
+            </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="company__actions">
+          <button type="button" class="btn btn--primary" data-book="general" data-intent="consult"><span data-i18n="cta.consult">Book a Private Consultation</span></button>
+          <a class="btn btn--secondary" href="#" data-company-profile><span data-i18n="company.profile">Download the company profile</span></a>
+        </div>
+        <p class="concept-note" data-i18n="company.note">Concept section. The developer, figures, permits, projects and team are placeholders for the real company's details.</p>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================
          CONTACT / PRIVATE VIEWING
          =================================================================== -->
     <section class="section section--dark contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact__grid">
         <div class="contact__intro">
           <div class="section-label section-label--light" data-reveal-text>
-            <span class="section-label__index">09</span>
+            <span class="section-label__index">10</span>
             <span class="section-label__rule" aria-hidden="true"></span>
             <span class="section-label__name" data-i18n="contact.label">Contact</span>
           </div>
@@ -956,6 +1103,7 @@
             <li><a href="#interiors" data-i18n="nav.interiors">Interiors</a></li>
             <li><a href="#amenities" data-i18n="nav.amenities">Amenities</a></li>
             <li><a href="#location" data-i18n="nav.location">Location</a></li>
+            <li><a href="#developer" data-i18n="nav.developer">Developer</a></li>
             <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
           </ul>
         </div>

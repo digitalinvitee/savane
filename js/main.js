@@ -1403,6 +1403,69 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     Developer section: company name, key figures (count up once), profile
+     ------------------------------------------------------------------------ */
+  function initCompany() {
+    var root = $("#developer");
+    if (!root) return;
+    var company = CONFIG.COMPANY || {};
+    var stats = company.stats || {};
+    var counted = false;
+
+    function locale() { return I18N.getLang() === "ge" ? "ka-GE" : "en-GB"; }
+    function isNum(v) { return typeof v === "number" && isFinite(v); }
+    function fmt(n) { return Math.round(n).toLocaleString(locale()); }
+
+    function render() {
+      var nameEl = $("[data-company-name]", root);
+      nameEl.textContent = company.name || t("company.namePlaceholder");
+      nameEl.classList.toggle("is-placeholder", !company.name);
+      $$("[data-company-stat]", root).forEach(function (el) {
+        var v = stats[el.getAttribute("data-company-stat")];
+        var real = isNum(v);
+        el.classList.toggle("is-placeholder", !real);
+        if (!real) { el.textContent = "—"; el.setAttribute("title", t("company.statPlaceholder")); return; }
+        el.removeAttribute("title");
+        if (counted || reducedMotion.matches) el.textContent = fmt(v);
+      });
+      $(".company__stats-note", root).hidden = Object.keys(stats).length > 0 && Object.keys(stats).every(function (k) { return isNum(stats[k]); });
+    }
+
+    function countUp() {
+      counted = true;
+      var els = $$("[data-company-stat]", root).filter(function (el) { return isNum(stats[el.getAttribute("data-company-stat")]); });
+      if (!els.length || reducedMotion.matches) { render(); return; }
+      var start = null, dur = 1400;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - p, 3);
+        els.forEach(function (el) { el.textContent = fmt(stats[el.getAttribute("data-company-stat")] * e); });
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    render();
+    onLang(render);
+
+    var statsEl = $(".company-stats", root);
+    if ("IntersectionObserver" in window && !reducedMotion.matches) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (en) { return en.isIntersecting; })) { io.disconnect(); countUp(); }
+      }, { threshold: 0.4 });
+      io.observe(statsEl);
+    } else { countUp(); }
+
+    var profile = $("[data-company-profile]", root);
+    if (company.profilePdf) {
+      profile.href = company.profilePdf;
+      profile.setAttribute("download", "");
+    } else {
+      profile.addEventListener("click", function (e) { e.preventDefault(); toast(t("company.profileToast")); });
+    }
+  }
+
   function initMisc() {
     softWrapLabels(document);
     $$("[data-config]").forEach(function (el) { el.textContent = CONFIG[el.getAttribute("data-config")] || ""; });
@@ -1434,6 +1497,7 @@
   initGallery();
   initAmenities();
   initLocation();
+  initCompany();
   initMobileBar();
   initMisc();
   refreshWaLinks(document);
