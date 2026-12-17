@@ -737,7 +737,7 @@ window.SAVANE_I18N = (function () {
       /* Developer (company section) */
       "nav.developer": "დეველოპერი",
       "company.label": "დეველოპერი",
-      "company.title": "გუნდი <em>SAVANE-ის უკან.</em>",
+      "company.title": "გუნდი <em><span class=\"company__nobreak\">SAVANE-ის</span> უკან.</em>",
       "company.by": "პროექტის დეველოპერი:",
       "company.namePlaceholder": "[დეველოპერის სახელი]",
       "company.lead": "ყველა ბინას აშენებს დეველოპერი, რომლის გადამოწმებაც შეგიძლია: მისი გამოცდილება, ნებართვები და პასუხისმგებელი ადამიანები.",

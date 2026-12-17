@@ -3673,3 +3673,5 @@ html[lang="ka"] .project-card__status { letter-spacing: 0.02em; }
 html[lang="ka"] .company__by b { letter-spacing: 0.02em; }
 html[lang="ka"] .project-card__name { font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem); font-weight: 400; }
 html[lang="ka"] .company-stat dt { font-size: 0.8125rem; }
+
+.company__nobreak { white-space: nowrap; }
