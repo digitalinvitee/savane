@@ -3557,7 +3557,7 @@ html[lang="ka"] .section--dark .h3 em { color: var(--sand-2); }
   column-gap: var(--col-gap);
   align-items: end;
 }
-.company__intro .h2 { grid-column: 1 / 7; max-width: 12ch; }
+.company__intro .h2 { grid-column: 1 / 7; max-width: 15ch; }
 .company__text { grid-column: 8 / 13; display: grid; gap: 18px; }
 .company__text .lead { color: var(--ink); }
 .company__text p:not(.lead):not(.company__by) { color: var(--ink-soft); max-width: 46ch; }
@@ -3587,7 +3587,7 @@ html[lang="ka"] .section--dark .h3 em { color: var(--sand-2); }
   padding: clamp(22px, 2.4vw, 36px) clamp(12px, 1.6vw, 28px) 0 0;
 }
 .company-stat + .company-stat { padding-left: clamp(12px, 1.6vw, 28px); border-left: 1px solid var(--line); }
-.company-stat dt { font-size: 0.875rem; color: var(--ink-soft); max-width: 18ch; }
+.company-stat dt { font-size: 0.875rem; color: var(--ink-soft); max-width: 24ch; }
 .company-stat dd { margin: 0; }
 .company-stat__value {
   font-family: var(--serif);
