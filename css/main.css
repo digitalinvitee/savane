@@ -2808,8 +2808,8 @@ html[lang="ka"] .rd-cta-note { font-style: normal; font-weight: 300; }
 }
 .js .hero__title .line > span { transition: transform 1.2s cubic-bezier(0.2, 0.75, 0.15, 1); }
 .js [data-hero-item] { transition: opacity 0.9s var(--ease) 0.5s, transform 1s var(--ease) 0.5s; }
-.js .hero .visual-placeholder[data-reveal] > img { transform: scale(1.06); transition: transform 2.2s cubic-bezier(0.2, 0.6, 0.2, 1) var(--vp-delay); }
-.js .hero .visual-placeholder[data-reveal].is-revealed > img { transform: none; }
+.js .hero .visual-placeholder[data-reveal] img { transform: scale(1.06); transition: transform 2.2s cubic-bezier(0.2, 0.6, 0.2, 1) var(--vp-delay); }
+.js .hero .visual-placeholder[data-reveal].is-revealed img { transform: none; }
 .drawer__panel { transition: transform 0.7s var(--ease-in-out); }
 
 /* Responsive refinements ---------------------------------------------------- */
@@ -2907,7 +2907,7 @@ html[lang="ka"] .field--date .field__label { letter-spacing: 0; transform: scale
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .hero .visual-placeholder[data-reveal] > img { transform: none; transition: none; }
+  .js .hero .visual-placeholder[data-reveal] img { transform: none; transition: none; }
   .mobile-bar { transition: none; }
 }
 

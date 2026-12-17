@@ -173,5 +173,13 @@
   function refreshSoon() { clearTimeout(refreshTimer); refreshTimer = setTimeout(function () { ScrollTrigger.refresh(); }, 180); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshSoon);
   window.addEventListener("load", refreshSoon);
+  // After an in-page jump, make sure triggers the scroll skipped past have fired.
+  function settle() { ScrollTrigger.update(); }
+  if ("onscrollend" in window) window.addEventListener("scrollend", settle);
+  window.addEventListener("hashchange", function () { setTimeout(settle, 50); });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) setTimeout(settle, 900);
+  });
   if ("ResizeObserver" in window) new ResizeObserver(refreshSoon).observe(document.querySelector("main") || document.body);
 })();

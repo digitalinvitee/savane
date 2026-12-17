@@ -223,7 +223,7 @@ html[lang="ka"] .hero__title { font-size: clamp(2.6rem, min(0.6rem + 6vw, 11vh),
 html[lang="ka"] .hero__title .line:nth-child(3) { padding-left: 0.2em; }
 
 /* Image scale on scroll-out (value set by motion.js) */
-.has-gsap .hero .visual-placeholder--hero.is-revealed > img { scale: var(--hs, 1); }
+.has-gsap .hero .visual-placeholder--hero.is-revealed img { scale: var(--hs, 1); }
 
 /* 25.6 Band (marquee) -------------------------------------------------------- */
 .band {
@@ -263,7 +263,7 @@ html[lang="ka"] .band__track li:nth-child(even) span { font-style: normal; }
 
 /* Images: slower expo reveal, parallax hook (value set by motion.js) */
 .js .visual-placeholder[data-reveal] { transition: clip-path 1.4s var(--ease-in-out) var(--vp-delay); }
-.has-gsap [data-depth] > img { scale: 1.14; translate: 0 var(--py, 0%); }
+.has-gsap [data-depth] img { scale: 1.14; translate: 0 var(--py, 0%); }
 
 /* Wide architecture image opens from an inset frame as it scrolls in */
 .has-gsap .architecture__hero .visual-placeholder,
@@ -340,5 +340,14 @@ html[lang="ka"] .rw { padding-bottom: 0.2em; margin-bottom: -0.2em; }
 @media (prefers-reduced-motion: reduce) {
   .band__inner { animation: none; }
   .rw__i { transform: none !important; }
-  [data-depth] > img { scale: 1; translate: none; }
+  [data-depth] img { scale: 1; translate: none; }
+}
+picture { display: contents; }
+
+/* Explorer and plan: warm near-black instead of the old green */
+:root { --forest-2: #26241F; --forest-3: #121110; }
+.viewer {
+  background:
+    radial-gradient(120% 80% at 50% 30%, rgba(214, 169, 136, 0.12), transparent 60%),
+    linear-gradient(180deg, #2B2823 0%, var(--forest-3) 100%);
 }
