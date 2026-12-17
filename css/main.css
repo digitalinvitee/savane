@@ -12,11 +12,6 @@
    21–23 Explorer, filter, compact layer   24 Developer section
    ========================================================================== */
 
-/* FiraGO (Georgian headlines), official files by bBox Type, pinned release.
-   Downloaded by the browser only when Georgian text is shown. */
-@font-face { font-family: "FiraGO"; font-style: normal; font-weight: 300; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/bBoxType/FiraGO@1.000/Fonts/FiraGO_WEB/Roman/FiraGO-Light.woff2") format("woff2"); }
-@font-face { font-family: "FiraGO"; font-style: normal; font-weight: 400; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/bBoxType/FiraGO@1.000/Fonts/FiraGO_WEB/Roman/FiraGO-Regular.woff2") format("woff2"); }
-@font-face { font-family: "FiraGO"; font-style: normal; font-weight: 500; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/bBoxType/FiraGO@1.000/Fonts/FiraGO_WEB/Roman/FiraGO-Medium.woff2") format("woff2"); }
 
 /* 01 — Tokens ------------------------------------------------------------ */
 :root {

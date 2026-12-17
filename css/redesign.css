@@ -1,0 +1,344 @@
+/* ==========================================================================
+   25 — Redesign layer · "Stone & Clay"
+   Loaded after main.css. Retunes tokens, type and the main layouts, and adds
+   the hooks that js/motion.js (GSAP + ScrollTrigger) animates.
+   Palette: warm stone paper, near-black ink, terracotta clay (Tbilisi brick).
+   Type: Instrument Serif / Noto Serif Georgian for display,
+         Hanken Grotesk / Noto Sans Georgian for text. See css/fonts.css.
+   ========================================================================== */
+
+/* 25.1 Tokens -------------------------------------------------------------- */
+:root {
+  --ivory: #EEEAE2;
+  --ivory-2: #E4DED3;
+  --paper-3: #D9D1C3;
+  --forest: #1C1E19;
+  --forest-2: #252820;
+  --forest-3: #111210;
+  --clay: #A4613F;
+  --clay-deep: #874C2F;
+  --sand: #A4613F;
+  --sand-2: #D6A988;
+  --charcoal: #161512;
+  --ink: #161512;
+  --ink-soft: rgba(22, 21, 18, 0.7);
+  --ink-mute: rgba(22, 21, 18, 0.52);
+  --line: rgba(22, 21, 18, 0.12);
+  --line-strong: rgba(22, 21, 18, 0.28);
+  --line-light: rgba(238, 234, 226, 0.16);
+
+  --font-brand: "Instrument Serif", "Noto Serif Georgian", Georgia, "Times New Roman", serif;
+  --font-serif: "Instrument Serif", "Noto Serif Georgian", Georgia, "Times New Roman", serif;
+  --font-sans: "Hanken Grotesk", "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-serif-weight: 400;
+
+  --fs-display: clamp(3.1rem, 1.1rem + 6.2vw, 8.6rem);
+  --fs-h2: clamp(2.6rem, 1.3rem + 3.7vw, 5.6rem);
+  --fs-h3: clamp(1.8rem, 1.3rem + 1.4vw, 2.9rem);
+  --fs-lead: clamp(1.1rem, 1rem + 0.38vw, 1.42rem);
+  --fs-label: 0.72rem;
+  --tracking-label: 0.14em;
+  --tracking-display: -0.024em;
+
+  --header-h: 78px;
+  --section-y: clamp(112px, 12vw, 200px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+html[lang="ka"] {
+  --font-serif: "Noto Serif Georgian", "Instrument Serif", Georgia, serif;
+  --font-brand: "Instrument Serif", "Noto Serif Georgian", Georgia, serif;
+  --font-sans: "Noto Sans Georgian", "Hanken Grotesk", system-ui, sans-serif;
+  --font-serif-weight: 350;
+  --fs-display: clamp(2.3rem, 1rem + 4vw, 5.4rem);
+  --fs-h2: clamp(2rem, 1.1rem + 2.4vw, 3.7rem);
+  --fs-h3: clamp(1.4rem, 1.05rem + 0.9vw, 2rem);
+  --tracking-display: -0.01em;
+}
+
+/* 25.2 Base ---------------------------------------------------------------- */
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  font-synthesis: none;
+  font-optical-sizing: auto;
+  background: var(--ivory);
+}
+::selection { background: var(--clay); color: var(--ivory); }
+:focus-visible { outline: 2px solid var(--clay); outline-offset: 4px; }
+p, li, dd { text-wrap: pretty; }
+
+/* Display type: one weight, tight leading, clay italics */
+.display, .h2, .h3, .hero__title,
+.principles h3, .material h4, .type-card__name, .plan-card__title h4,
+.amenity__name, .floor-head__title, .rd-head__title, .unit-summary__title,
+.site-footer__tagline, .day__time, .rd-view h3, .mobile-nav__list a,
+.figures dd, .rd-facts dd, .type-card__facts dd, .plan-card__facts dd, .rd-price__value,
+.residence-row__no, .unit-chip__no, .floor-stepper__label, .drawer__cta-value,
+.company-stat__value, .project-card__name, .gallery__caption {
+  font-family: var(--font-serif);
+  font-weight: var(--font-serif-weight);
+}
+.display, .h2 { text-wrap: balance; letter-spacing: var(--tracking-display); }
+.display { line-height: 0.94; }
+.h2 { line-height: 0.98; }
+.h3 { line-height: 1.05; font-weight: var(--font-serif-weight); letter-spacing: -0.012em; }
+.display em, .h2 em, .h3 em, .hero__title em,
+.display em *, .h2 em *, .hero__title em * { color: var(--clay); font-weight: var(--font-serif-weight); }
+.section--dark .display em, .section--dark .h2 em, .section--dark .h3 em,
+.section--dark .display em *, .section--dark .h2 em * { color: var(--sand-2); }
+html[lang="ka"] .display, html[lang="ka"] .h2 { line-height: 1.16; }
+html[lang="ka"] .display em, html[lang="ka"] .h2 em, html[lang="ka"] .h3 em, html[lang="ka"] .hero__title em { font-style: normal; color: var(--clay); }
+
+.lead { font-weight: 400; line-height: 1.55; color: var(--ink-soft); }
+.section--dark .lead { color: rgba(238, 234, 226, 0.72); }
+
+.eyebrow, .section-label, .story__index, .filter__label, .footer-title, .figures dt,
+.type-card__facts dt, .plan-card__facts dt, .rd-facts dt, .poi__cat {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+}
+
+/* Section label: hairline rail, italic index on the left, name on the right */
+.section-label {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding-top: 18px;
+  margin-bottom: clamp(44px, 6vw, 100px);
+  color: var(--ink-soft);
+}
+.section-label::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--line-strong);
+  transform: scaleX(var(--rule, 1));
+  transform-origin: left;
+}
+.section-label__index {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.15rem + 0.9vw, 2.1rem);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--clay);
+}
+.section-label__rule { display: none; }
+.section-label__name { margin-left: auto; }
+.section--dark .section-label { color: rgba(238, 234, 226, 0.7); }
+.section--dark .section-label::before { background: rgba(238, 234, 226, 0.22); }
+.section--dark .section-label__index,
+.section-label--light .section-label__index { color: var(--sand-2); }
+
+/* 25.3 Buttons: pills with a clay fill on hover ----------------------------- */
+.btn {
+  border-radius: 999px;
+  min-height: 54px;
+  padding: 0 28px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  isolation: isolate;
+  overflow: hidden;
+}
+.btn::before { border-radius: inherit; transform-origin: 50% 100%; transition: transform 0.6s var(--ease); }
+.btn--sm { min-height: 44px; padding: 0 20px; font-size: 0.76rem; letter-spacing: 0.05em; }
+.btn--primary { background: var(--ink); color: var(--ivory); }
+.btn--primary::before { background: var(--clay); }
+.btn--secondary, .btn--ghost { border-color: var(--line-strong); color: var(--ink); }
+.btn--secondary::before, .btn--ghost::before { background: var(--ink); }
+.section--dark .btn--primary, .btn--sand { background: var(--ivory); color: var(--ink); }
+.section--dark .btn--primary::before, .btn--sand::before { background: var(--sand-2); }
+.text-btn { text-underline-offset: 6px; }
+html[lang="ka"] .btn { font-size: 0.8rem; letter-spacing: 0.01em; }
+
+/* 25.4 Header --------------------------------------------------------------- */
+.site-header { color: var(--ink); }
+.site-header::after { display: none; }
+.site-header.is-scrolled {
+  height: 66px;
+  background: color-mix(in srgb, var(--ivory) 84%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: 0 1px 0 var(--line);
+}
+.scroll-progress {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--clay);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+  z-index: 2;
+}
+.wordmark { flex-direction: row; align-items: center; gap: 10px; }
+.wordmark__mark { width: 15px; height: 18px; margin: 0; stroke: var(--clay); }
+.wordmark__name { font-size: 1.7rem; letter-spacing: 0.04em; margin-right: 0; color: var(--ink); text-transform: none; }
+.wordmark__sub { display: none; }
+html[lang="ka"] .wordmark__name { text-transform: none !important; }
+.site-nav a { font-size: 0.86rem; letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--ink-soft); }
+.site-nav a::after { background: var(--clay); }
+.site-nav a:hover, .site-nav a.is-active { color: var(--ink); }
+html[lang="ka"] .site-nav a { font-size: 0.82rem; }
+.lang-switch button { font-weight: 600; letter-spacing: 0.06em; }
+.lang-switch button[aria-pressed="true"] { color: var(--clay); }
+
+/* 25.5 Hero ----------------------------------------------------------------- */
+.hero { padding-top: var(--header-h); }
+.hero__grid { padding-top: clamp(20px, 3vh, 44px); }
+.hero__content { grid-column: 1 / 8; }
+.hero__title {
+  font-size: clamp(3.6rem, min(1rem + 10.6vw, 17.5vh), 13rem);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.hero__title .line { padding-bottom: 0.1em; margin-bottom: -0.08em; }
+.hero__title .line:nth-child(2) { padding-left: 1.05em; }
+.hero__title .line:nth-child(3) { padding-left: 0.32em; }
+.hero__title em { color: var(--clay); }
+.hero__eyebrow { color: var(--ink-soft); }
+.hero__eyebrow .eyebrow__rule { background: var(--clay); }
+.hero__lead { color: var(--ink-soft); font-weight: 400; max-width: 34ch; }
+.hero__visual { grid-column: 8 / 13; }
+.hero__visual .visual-placeholder--hero { border-radius: 0; }
+.hero__inset { padding: 0; background: none; left: -26%; bottom: 7%; width: 36%; box-shadow: 0 30px 60px -30px rgba(22, 21, 18, 0.45); }
+.hero__meta { color: var(--ink-mute); border-top: 1px solid var(--line); letter-spacing: 0.14em; }
+.scroll-cue { color: var(--ink); }
+.scroll-cue__line::after { background: var(--clay); }
+.js .hero__title .line > span { transition: transform 1.5s var(--ease); }
+.js .hero__title .line:nth-child(2) > span { transition-delay: 0.12s; }
+.js .hero__title .line:nth-child(3) > span { transition-delay: 0.24s; }
+html[lang="ka"] .hero__title { font-size: clamp(2.6rem, min(0.6rem + 6vw, 11vh), 7.6rem); line-height: 1.08; letter-spacing: -0.01em; }
+html[lang="ka"] .hero__title .line:nth-child(3) { padding-left: 0.2em; }
+
+/* Image scale on scroll-out (value set by motion.js) */
+.has-gsap .hero .visual-placeholder--hero.is-revealed > img { scale: var(--hs, 1); }
+
+/* 25.6 Band (marquee) -------------------------------------------------------- */
+.band {
+  position: relative;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  padding-block: clamp(18px, 2.4vw, 32px);
+  color: var(--ink);
+}
+.band__inner { display: flex; width: max-content; animation: band-loop 46s linear infinite; will-change: transform; }
+.band__track { display: flex; align-items: center; flex: none; }
+.band__track li {
+  display: flex;
+  align-items: center;
+  gap: clamp(26px, 3vw, 52px);
+  padding-right: clamp(26px, 3vw, 52px);
+  font-family: var(--font-serif);
+  font-weight: var(--font-serif-weight);
+  font-size: clamp(2.1rem, 1.2rem + 3.2vw, 4.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.band__track li:nth-child(even) span { font-style: italic; color: var(--clay); }
+html[lang="ka"] .band__track li { font-size: clamp(1.7rem, 1rem + 2.4vw, 3.6rem); letter-spacing: 0; }
+html[lang="ka"] .band__track li:nth-child(even) span { font-style: normal; }
+.band svg { width: 0.36em; height: 0.44em; fill: none; stroke: var(--clay); stroke-width: 1.3; flex: none; }
+@keyframes band-loop { to { transform: translate3d(-50%, 0, 0); } }
+.has-gsap .band__inner { animation: none; }
+
+/* 25.7 Sections -------------------------------------------------------------- */
+.section--dark { background: var(--forest); color: var(--ivory); }
+.section--dark .eyebrow, .section--dark .eyebrow--light { color: rgba(238, 234, 226, 0.66); }
+.principles__index, .type-row__index, .amenity__index { color: var(--clay); }
+.principles li { border-color: var(--line-strong); }
+.figure-caption { color: var(--ink-mute); font-size: 0.8rem; letter-spacing: 0.01em; }
+
+/* Images: slower expo reveal, parallax hook (value set by motion.js) */
+.js .visual-placeholder[data-reveal] { transition: clip-path 1.4s var(--ease-in-out) var(--vp-delay); }
+.has-gsap [data-depth] > img { scale: 1.14; translate: 0 var(--py, 0%); }
+
+/* Wide architecture image opens from an inset frame as it scrolls in */
+.has-gsap .architecture__hero .visual-placeholder,
+.has-gsap .architecture__hero .visual-placeholder.is-revealed {
+  clip-path: inset(var(--ci-y, 0%) var(--ci, 0%)) !important;
+  transition: none;
+}
+
+/* Cards and panels: square, quieter, hairline-led */
+.type-card, .plan-card, .project-card, .penthouse, .viewing__form, .inquiry, .booking-form { border-radius: 0; }
+.type-card__name { letter-spacing: -0.015em; }
+.type-card:hover .type-card__media img { scale: 1.04; }
+.type-card__media img { transition: scale 1.2s var(--ease), transform 1.8s var(--ease); }
+.media-tag { border-radius: 999px; }
+.gallery__tab { border-radius: 999px; }
+.gallery__tab.is-active { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+.amenity__name { letter-spacing: -0.02em; }
+.amenity.is-active .amenity__name { color: var(--clay); }
+.company-stat__value { letter-spacing: -0.02em; }
+
+/* 25.8 Footer ---------------------------------------------------------------- */
+.site-footer { background: var(--forest-3); }
+.site-footer__tagline { letter-spacing: -0.02em; }
+.site-footer__giant {
+  margin: clamp(40px, 6vw, 96px) 0 0;
+  font-family: var(--font-brand);
+  font-weight: 400;
+  font-size: clamp(5rem, 1rem + 21vw, 23rem);
+  line-height: 0.78;
+  letter-spacing: -0.045em;
+  color: var(--ivory);
+  opacity: 0.94;
+  white-space: nowrap;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  user-select: none;
+}
+.site-footer__giant::first-letter { color: var(--sand-2); }
+
+/* 25.9 Word reveal (motion.js wraps heading words in .rw > .rw__i) ----------- */
+.rw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.06em 0.12em;
+  margin: 0 -0.06em -0.12em;
+}
+.rw__i { display: inline-block; will-change: transform; }
+html[lang="ka"] .rw { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+
+/* GSAP drives these when present, so the CSS-only reveal steps aside */
+.has-gsap [data-reveal-text] { opacity: 1; transform: none; }
+
+/* 25.10 Responsive ------------------------------------------------------------ */
+@media (max-width: 1100px) {
+  .hero__content { grid-column: 1 / 9; }
+  .hero__visual { grid-column: 9 / 13; }
+}
+@media (max-width: 900px) {
+  .hero__content, .hero__visual { grid-column: 1 / -1; }
+  .hero__inset { left: auto; right: 6%; bottom: -8%; width: 34%; }
+}
+@media (max-width: 640px) {
+  :root { --header-h: 66px; }
+  .hero__title { font-size: clamp(3.2rem, 18vw, 6.4rem); }
+  .hero__title .line:nth-child(2) { padding-left: 0.6em; }
+  html[lang="ka"] .hero__title { font-size: min(11vw, 3.2rem); }
+  .section-label { margin-bottom: 36px; }
+  .btn { min-height: 50px; padding: 0 22px; }
+  .site-footer__giant { font-size: 27vw; }
+}
+
+/* 25.11 Reduced motion: everything visible and still ------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .band__inner { animation: none; }
+  .rw__i { transform: none !important; }
+  [data-depth] > img { scale: 1; translate: none; }
+}

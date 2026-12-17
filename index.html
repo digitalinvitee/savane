@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SAVANE Residences | A quieter kind of luxury</title>
   <meta name="description" content="SAVANE Residences, Tbilisi. A fictional premium residential development, presented as a digital experience concept by INVITÉ Studio.">
-  <meta name="theme-color" content="#F3F0E8">
+  <meta name="theme-color" content="#EEEAE2">
   <!-- Link previews. og:image should be an absolute URL once the site has a domain. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SAVANE Residences">
@@ -17,12 +17,14 @@
   <meta property="og:locale:alternate" content="ka_GE">
   <meta name="twitter:card" content="summary_large_image">  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2326372F'/%3E%3Cpath d='M22 48V28a10 10 0 0 1 20 0v20' fill='none' stroke='%23F3F0E8' stroke-width='2.4'/%3E%3C/svg%3E">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&family=Noto+Sans+Georgian:wght@300;400;500;600&display=swap">
+  <!-- Self-hosted type: Instrument Serif + Hanken Grotesk (Latin), Noto Serif/Sans Georgian (Georgian) -->
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
 
   <link rel="stylesheet" href="css/placeholders.css">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/redesign.css">
 
   <script>
     document.documentElement.classList.add("js");
@@ -36,6 +38,7 @@
        HEADER
        ===================================================================== -->
   <header class="site-header" data-header>
+    <span class="scroll-progress" data-progress aria-hidden="true"></span>
     <div class="container site-header__inner">
       <a class="wordmark" href="#top" data-i18n-attr="aria-label:nav.home" aria-label="SAVANE Residences, back to top">
         <svg class="wordmark__mark" viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg>
@@ -138,7 +141,7 @@
           <div class="hero__inset" data-parallax="-0.04">
             <div class="visual-placeholder visual-placeholder--square visual-placeholder--compact" data-ratio="1:1" data-reveal style="--vp-delay: .35s">
               <span>HERO_DETAIL_IMAGE</span>
-              <img src="assets/images/bedroom.jpg" data-i18n-attr="alt:hero.detailAlt" alt="Bedroom window framing a sunset over the hills" style="object-position: 86% 50%" loading="lazy" decoding="async">
+              <img src="assets/images/hero-detail.jpg" onerror="this.onerror=null;this.src='assets/images/bedroom.jpg'" data-i18n-attr="alt:hero.detailAlt" alt="Bedroom window framing a sunset over the hills" style="object-position: 86% 50%" loading="lazy" decoding="async">
             </div>
           </div>
           <p class="figure-caption hero__caption" data-i18n="hero.caption">Garden façade at golden hour</p>
@@ -153,6 +156,16 @@
         </a>
       </div>
     </section>
+
+    <!-- ===================================================================
+         BAND (marquee)
+         =================================================================== -->
+    <div class="band" data-band>
+      <div class="band__inner">
+        <ul class="band__track"><li><span data-i18n="hero.eyebrow">Tbilisi, Georgia</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="principle.light">Light</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="principle.space">Space</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="principle.material">Material</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="principle.privacy">Privacy</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="hero.metaYear">Concept 2026</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li></ul>
+        <ul class="band__track" aria-hidden="true"><li><span data-i18n="hero.eyebrow">Tbilisi, Georgia</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="principle.light">Light</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="principle.space">Space</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="principle.material">Material</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="principle.privacy">Privacy</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li><li><span data-i18n="hero.metaYear">Concept 2026</span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23.5V10a8 8 0 0 1 16 0v13.5"/></svg></li></ul>
+      </div>
+    </div>
 
     <!-- ===================================================================
          PHILOSOPHY
@@ -810,7 +823,7 @@
               <figure class="day__item">
                 <div class="visual-placeholder visual-placeholder--portrait" data-ratio="3:4">
                   <span>LOCATION_NEIGHBOURHOOD_IMAGE</span>
-                  <img src="assets/images/landscaped-garden.jpg" data-i18n-attr="alt:loc.morningAlt" alt="Garden pergola and path beneath the plane trees" style="object-position: 16% 50%" loading="lazy" decoding="async">
+                  <img src="assets/images/garden-morning.jpg" onerror="this.onerror=null;this.src='assets/images/landscaped-garden.jpg'" data-i18n-attr="alt:loc.morningAlt" alt="Garden pergola and path beneath the plane trees" style="object-position: 16% 50%" loading="lazy" decoding="async">
                 </div>
                 <figcaption><span class="day__time" data-i18n="loc.morning">Morning</span><span data-i18n="loc.morningText">Coffee beneath the plane trees, a short walk from the garden gate.</span></figcaption>
               </figure>
@@ -882,6 +895,7 @@
             <li class="project-card">
               <div class="visual-placeholder visual-placeholder--landscape visual-placeholder--compact" data-ratio="3:2" data-reveal style="--vp-delay: 0.0s">
                 <span>COMPLETED_PROJECT_01</span>
+                <img src="assets/images/completed-project-01.jpg" alt="" onerror="this.remove()" loading="lazy" decoding="async">
               </div>
               <div class="project-card__body">
                 <span class="project-card__status" data-i18n="company.projectStatus">Completed</span>
@@ -892,6 +906,7 @@
             <li class="project-card">
               <div class="visual-placeholder visual-placeholder--landscape visual-placeholder--compact" data-ratio="3:2" data-reveal style="--vp-delay: 0.1s">
                 <span>COMPLETED_PROJECT_02</span>
+                <img src="assets/images/completed-project-02.jpg" alt="" onerror="this.remove()" loading="lazy" decoding="async">
               </div>
               <div class="project-card__body">
                 <span class="project-card__status" data-i18n="company.projectStatus">Completed</span>
@@ -902,6 +917,7 @@
             <li class="project-card">
               <div class="visual-placeholder visual-placeholder--landscape visual-placeholder--compact" data-ratio="3:2" data-reveal style="--vp-delay: 0.2s">
                 <span>COMPLETED_PROJECT_03</span>
+                <img src="assets/images/completed-project-03.jpg" alt="" onerror="this.remove()" loading="lazy" decoding="async">
               </div>
               <div class="project-card__body">
                 <span class="project-card__status" data-i18n="company.projectStatus">Completed</span>
@@ -1132,6 +1148,8 @@
         </div>
       </div>
 
+      <p class="site-footer__giant" aria-hidden="true">Savane</p>
+
       <div class="site-footer__bottom">
         <p data-footer-legal>© 2026 SAVANE Residences. A fictional development. Imagery, data and pricing are for demonstration only.</p>
         <p class="site-footer__credit" data-i18n-html="footer.credit">Digital experience concept by <strong>INVITÉ Studio</strong></p>
@@ -1284,6 +1302,9 @@
   <script src="js/i18n.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/motion.js" defer></script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
   <script type="module" src="js/explorer3d.js"></script>
 </body>
