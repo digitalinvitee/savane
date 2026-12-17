@@ -9,9 +9,13 @@
    05 Components      11 Lifestyle        17 Motion
    06 Header / hero   12 Amenities        18 Responsive
    19 SAVANE additions                   20 Refinement layer
-   21–23 Explorer, filter, compact layer   24 Developer section
    ========================================================================== */
 
+/* FiraGO (Georgian headlines), official files by bBox Type, pinned release.
+   Downloaded by the browser only when Georgian text is shown. */
+@font-face { font-family: "FiraGO"; font-style: normal; font-weight: 300; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/bBoxType/FiraGO@1.000/Fonts/FiraGO_WEB/Roman/FiraGO-Light.woff2") format("woff2"); }
+@font-face { font-family: "FiraGO"; font-style: normal; font-weight: 400; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/bBoxType/FiraGO@1.000/Fonts/FiraGO_WEB/Roman/FiraGO-Regular.woff2") format("woff2"); }
+@font-face { font-family: "FiraGO"; font-style: normal; font-weight: 500; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/bBoxType/FiraGO@1.000/Fonts/FiraGO_WEB/Roman/FiraGO-Medium.woff2") format("woff2"); }
 
 /* 01 — Tokens ------------------------------------------------------------ */
 :root {
@@ -2808,8 +2812,8 @@ html[lang="ka"] .rd-cta-note { font-style: normal; font-weight: 300; }
 }
 .js .hero__title .line > span { transition: transform 1.2s cubic-bezier(0.2, 0.75, 0.15, 1); }
 .js [data-hero-item] { transition: opacity 0.9s var(--ease) 0.5s, transform 1s var(--ease) 0.5s; }
-.js .hero .visual-placeholder[data-reveal] img { transform: scale(1.06); transition: transform 2.2s cubic-bezier(0.2, 0.6, 0.2, 1) var(--vp-delay); }
-.js .hero .visual-placeholder[data-reveal].is-revealed img { transform: none; }
+.js .hero .visual-placeholder[data-reveal] > img { transform: scale(1.06); transition: transform 2.2s cubic-bezier(0.2, 0.6, 0.2, 1) var(--vp-delay); }
+.js .hero .visual-placeholder[data-reveal].is-revealed > img { transform: none; }
 .drawer__panel { transition: transform 0.7s var(--ease-in-out); }
 
 /* Responsive refinements ---------------------------------------------------- */
@@ -2907,7 +2911,7 @@ html[lang="ka"] .field--date .field__label { letter-spacing: 0; transform: scale
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .hero .visual-placeholder[data-reveal] img { transform: none; transition: none; }
+  .js .hero .visual-placeholder[data-reveal] > img { transform: none; transition: none; }
   .mobile-bar { transition: none; }
 }
 
@@ -3541,132 +3545,3 @@ html[lang="ka"] .contact__title { max-width: 18ch; line-height: 1.25; }
 html[lang="ka"] .section--dark .display em,
 html[lang="ka"] .section--dark .h2 em,
 html[lang="ka"] .section--dark .h3 em { color: var(--sand-2); }
-
-/* ==========================================================================
-   24 — Developer section (#developer): company, figures, projects, permits, team
-   ========================================================================== */
-.company { background: var(--ivory-2); }
-.company__intro {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  align-items: end;
-}
-.company__intro .h2 { grid-column: 1 / 7; max-width: 15ch; }
-.company__text { grid-column: 8 / 13; display: grid; gap: 18px; }
-.company__text .lead { color: var(--ink); }
-.company__text p:not(.lead):not(.company__by) { color: var(--ink-soft); max-width: 46ch; }
-.company__by {
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-.company__by b { font-weight: 600; color: var(--forest); letter-spacing: 0.14em; }
-
-.is-placeholder { color: var(--ink-mute) !important; }
-.company__by b.is-placeholder { font-weight: 500; }
-
-.company-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: clamp(56px, 7vw, 104px) 0 0;
-  border-top: 1px solid var(--line-strong);
-}
-.company-stat {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 10px;
-  padding: clamp(22px, 2.4vw, 36px) clamp(12px, 1.6vw, 28px) 0 0;
-}
-.company-stat + .company-stat { padding-left: clamp(12px, 1.6vw, 28px); border-left: 1px solid var(--line); }
-.company-stat dt { font-size: 0.875rem; color: var(--ink-soft); max-width: 24ch; }
-.company-stat dd { margin: 0; }
-.company-stat__value {
-  font-family: var(--serif);
-  font-size: clamp(2.6rem, 1.6rem + 3vw, 4.75rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--forest);
-  font-variant-numeric: tabular-nums lining-nums;
-}
-.company__stats-note { margin-top: 18px; }
-
-.company__block { margin-top: clamp(72px, 8vw, 128px); }
-.company__block-title { margin-bottom: clamp(24px, 3vw, 40px); max-width: 18ch; }
-
-.project-list {
-  list-style: none; margin: 0; padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--col-gap);
-}
-.project-card__body { padding-top: 18px; display: grid; gap: 6px; }
-.project-card__status {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--forest);
-}
-.project-card__status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #5E8A6E; }
-.project-card__name { font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 1.15rem + 0.6vw, 1.8rem); line-height: 1.15; }
-.project-card__meta { font-size: 0.875rem; color: var(--ink-mute); }
-
-.company__split {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  row-gap: clamp(72px, 8vw, 128px);
-  align-items: start;
-}
-.credentials { grid-column: 1 / 6; }
-.team { grid-column: 7 / 13; }
-
-.credentials__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
-.credentials__list li {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  column-gap: 12px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
-}
-.credentials__index { grid-row: span 2; font-family: var(--serif); font-style: italic; color: var(--sand); font-size: 1.1rem; }
-.credentials__list h4 { font-size: 1rem; font-weight: 500; }
-.credentials__value { margin-top: 4px; font-size: 0.9375rem; color: var(--ink-mute); }
-
-.team__list {
-  list-style: none; margin: 0; padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 1.6vw, 24px);
-}
-.team-card__name { margin-top: 14px; font-weight: 500; font-size: 0.9375rem; color: var(--ink-mute); }
-.team-card__role { margin-top: 2px; font-size: 0.8125rem; color: var(--ink-soft); line-height: 1.4; }
-
-.company__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(56px, 6vw, 88px); margin-bottom: 18px; }
-
-@media (max-width: 1100px) {
-  .credentials, .team { grid-column: 1 / -1; }
-}
-@media (max-width: 900px) {
-  .company__intro .h2, .company__text { grid-column: 1 / -1; }
-  .company__text { margin-top: 28px; }
-  .company-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .company-stat:nth-child(3) { padding-left: 0; border-left: 0; }
-  .company-stat:nth-child(n+3) { border-top: 1px solid var(--line); margin-top: 22px; }
-  .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 640px) {
-  .project-list { grid-template-columns: 1fr; }
-  .team__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
-  .company__actions .btn { width: 100%; justify-content: center; }
-}
-
-html[lang="ka"] .company__by,
-html[lang="ka"] .project-card__status { letter-spacing: 0.02em; }
-html[lang="ka"] .company__by b { letter-spacing: 0.02em; }
-html[lang="ka"] .project-card__name { font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem); font-weight: 400; }
-html[lang="ka"] .company-stat dt { font-size: 0.8125rem; }
-
-.company__nobreak { white-space: nowrap; }

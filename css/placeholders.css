@@ -197,7 +197,7 @@
   transform: translateY(8px);
   transition: opacity 0.8s ease calc(var(--vp-delay) + 0.65s), transform 0.8s ease calc(var(--vp-delay) + 0.65s);
 }
-.js .visual-placeholder[data-reveal] img,
+.js .visual-placeholder[data-reveal] > img,
 .js .visual-placeholder[data-reveal] > picture,
 .js .visual-placeholder[data-reveal] > video {
   transform: scale(1.08);
@@ -206,7 +206,7 @@
 .js .visual-placeholder[data-reveal].is-revealed { clip-path: inset(0 0 0 0); }
 .js .visual-placeholder[data-reveal].is-revealed > span { opacity: 1; transform: none; }
 .js .visual-placeholder[data-reveal].is-revealed::after { opacity: 0.75; transform: none; }
-.js .visual-placeholder[data-reveal].is-revealed img,
+.js .visual-placeholder[data-reveal].is-revealed > img,
 .js .visual-placeholder[data-reveal].is-revealed > picture,
 .js .visual-placeholder[data-reveal].is-revealed > video { transform: none; }
 
@@ -214,7 +214,7 @@
   .js .visual-placeholder[data-reveal],
   .js .visual-placeholder[data-reveal] > span,
   .js .visual-placeholder[data-reveal]::after,
-  .js .visual-placeholder[data-reveal] img {
+  .js .visual-placeholder[data-reveal] > img {
     clip-path: none;
     opacity: 1;
     transform: none;
