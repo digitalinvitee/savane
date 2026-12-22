@@ -458,12 +458,7 @@ button.win:focus-visible::after{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--olive)
 }
 .foot{background:var(--char);color:var(--soft-d);font-size:15px;padding-block:56px 44px}
 .foot__in{display:grid;gap:14px}
-.foot .logo{color:var(--stone)}
 .foot__top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:32px;margin-bottom:18px;border-bottom:1px solid var(--line-d)}
-.foot__top{flex-wrap:wrap;row-gap:40px}
-.foot__top .logo{flex:1 1 100%;margin:0}
-.foot__top .logo__m{display:none}
-.foot__top .logo__w{width:100%;height:auto}
 .foot p{max-width:46em}
 .foot p a{display:inline-block;padding:10px 0;text-underline-offset:5px}
 .social{display:flex;gap:10px}

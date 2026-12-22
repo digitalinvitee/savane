@@ -84,7 +84,7 @@ const form = (title, text, btn, unit) => `<section class="visit" id="viziti">
 </section>
 </main>
 <footer class="foot"><div class="wrap foot__in">
-  <div class="foot__top">${logo}${social}</div>
+  <div class="foot__top">${social}</div>
   <p>${t("SAVANE საკონცეფციო პროექტია. შენობა, ფასები და გადახდის პირობები სადემონსტრაციოა, ვიზუალები კი საილუსტრაციო.", "SAVANE is a concept project. The building, prices and payment terms are for demonstration, and the images are illustrative.")}</p>
   <p><a href=${t("\"https://invitee.ge/ka/\">საიტის ავტორი INVITÉ", "\"https://invitee.ge/\">Website by INVITÉ")}</a></p>
 </div></footer>`;
