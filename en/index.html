@@ -18,8 +18,8 @@
 <link rel="preload" href="../assets/fonts/noto-serif-georgian.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/firago-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/site.css">
-<link rel="preload" as="image" href="../assets/img/view-phone.webp" media="(max-width:699px)">
-<link rel="preload" as="image" href="../assets/img/view-1670.webp" media="(min-width:700px)">
+<link rel="preload" as="image" href="../assets/img/view-phone.webp" imagesrcset="../assets/img/view-phone.webp 850w, ../assets/img/view-phone-1600.webp 1600w" imagesizes="max(100vw, 72svh)" media="(max-width:699px)">
+<link rel="preload" as="image" href="../assets/img/view-1670.webp" imagesrcset="../assets/img/view-1670.webp 1670w, ../assets/img/view-2800.webp 2800w" imagesizes="max(100vw, 178svh)" media="(min-width:700px)">
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.min.js","three/addons/controls/":"../assets/vendor/three/"}}</script>
 </head>
 <body>
@@ -41,7 +41,7 @@
 </header>
 <main id="main">
 <section class="hero" data-bar-after>
-  <picture class="hero__pic"><source media="(max-width:699px)" srcset="../assets/img/view-phone.webp"><img src="../assets/img/view-1670.webp" width="1670" height="941" alt="Evening view of Tbilisi from a balcony: Narikala fortress, the Mtkvari river and Mtatsminda" fetchpriority="high"></picture>
+  <picture class="hero__pic"><source media="(max-width:699px)" srcset="../assets/img/view-phone.webp 850w, ../assets/img/view-phone-1600.webp 1600w" sizes="max(100vw, 72svh)"><img src="../assets/img/view-1670.webp" srcset="../assets/img/view-1670.webp 1670w, ../assets/img/view-2800.webp 2800w" sizes="max(100vw, 178svh)" width="1670" height="941" alt="Evening view of Tbilisi from a balcony: Narikala fortress, the Mtkvari river and Mtatsminda" fetchpriority="high"></picture>
   <div class="wrap hero__in">
     <h1>A new home with a view of Tbilisi</h1>
     <div class="offer">
@@ -125,23 +125,23 @@
     <div class="pay__ex"><p>For example, <a data-ex-unit href="index.html#binebi"></a></p><p>Prefer a different amount? Open any available apartment and set the first payment and the term to suit your budget.</p></div>
   </div>
   <ol class="steps">
-    <li><div class="steps__pic"><img src="../assets/img/pay-1-l.webp" srcset="../assets/img/pay-1-s.webp 700w, ../assets/img/pay-1-l.webp 1178w" sizes="(min-width:900px) 46vw, 100vw" width="1178" height="1024" alt="" loading="lazy"><dl><dt>Apartment price</dt><dd data-ex-price></dd></dl></div><div class="steps__b"><h3>Choose an apartment</h3><p>We hold it for 7 days free of charge, so you have time to think it over and talk to your family.</p></div></li>
-    <li><div class="steps__pic"><img src="../assets/img/pay-2-l.webp" srcset="../assets/img/pay-2-s.webp 700w, ../assets/img/pay-2-l.webp 1082w" sizes="(min-width:900px) 46vw, 100vw" width="1082" height="941" alt="" loading="lazy"><dl><dt>You pay 20% now</dt><dd data-ex-down></dd></dl></div><div class="steps__b"><h3>Pay 20%</h3><p>You can pay more if you like. The bigger the first payment, the smaller each monthly one.</p></div></li>
-    <li><div class="steps__pic"><img src="../assets/img/pay-3-l.webp" srcset="../assets/img/pay-3-s.webp 700w, ../assets/img/pay-3-l.webp 1122w" sizes="(min-width:900px) 46vw, 100vw" width="1122" height="976" alt="" loading="lazy"><dl><dt>Then for 30 months</dt><dd data-ex-month></dd></dl></div><div class="steps__b"><h3>Spread the rest over 30 months</h3><p>The amount is the same every month and will not go up. If you prefer a longer term, you can also buy with a mortgage.</p></div></li>
+    <li><div class="steps__pic"><img src="../assets/img/pay-1-l.webp" srcset="../assets/img/pay-1-s.webp 700w, ../assets/img/pay-1-l.webp 1700w" sizes="(min-width:900px) 46vw, 100vw" width="1700" height="1478" alt="" loading="lazy"><dl><dt>Apartment price</dt><dd data-ex-price></dd></dl></div><div class="steps__b"><h3>Choose an apartment</h3><p>We hold it for 7 days free of charge, so you have time to think it over and talk to your family.</p></div></li>
+    <li><div class="steps__pic"><img src="../assets/img/pay-2-l.webp" srcset="../assets/img/pay-2-s.webp 700w, ../assets/img/pay-2-l.webp 1700w" sizes="(min-width:900px) 46vw, 100vw" width="1700" height="1478" alt="" loading="lazy"><dl><dt>You pay 20% now</dt><dd data-ex-down></dd></dl></div><div class="steps__b"><h3>Pay 20%</h3><p>You can pay more if you like. The bigger the first payment, the smaller each monthly one.</p></div></li>
+    <li><div class="steps__pic"><img src="../assets/img/pay-3-l.webp" srcset="../assets/img/pay-3-s.webp 700w, ../assets/img/pay-3-l.webp 1700w" sizes="(min-width:900px) 46vw, 100vw" width="1700" height="1479" alt="" loading="lazy"><dl><dt>Then for 30 months</dt><dd data-ex-month></dd></dl></div><div class="steps__b"><h3>Spread the rest over 30 months</h3><p>The amount is the same every month and will not go up. If you prefer a longer term, you can also buy with a mortgage.</p></div></li>
   </ol>
 </div></section>
 
 <section class="incl"><div class="wrap">
-  <div class="incl__pic"><img src="../assets/img/living-900.webp" srcset="../assets/img/living-900.webp 900w, ../assets/img/living-1600.webp 1600w" sizes="100vw" width="1600" height="901" alt="Living room with floor to ceiling windows and a view of Mtatsminda" loading="lazy"></div>
+  <div class="incl__pic"><img src="../assets/img/living-900.webp" srcset="../assets/img/living-900.webp 900w, ../assets/img/living-1600.webp 1600w, ../assets/img/living-2800.webp 2800w" sizes="100vw" width="1600" height="901" alt="Living room with floor to ceiling windows and a view of Mtatsminda" loading="lazy"></div>
   <div class="incl__b">
-    <div class="board board--big" data-board><img src="../assets/img/board-900.webp" srcset="../assets/img/board-900.webp 900w, ../assets/img/board-1670.webp 1670w" sizes="(min-width:900px) 90vw, 10px" width="1670" height="942" alt="" loading="lazy"></div>
+    <div class="board board--big" data-board><img src="../assets/img/board-900.webp" srcset="../assets/img/board-900.webp 900w, ../assets/img/board-1670.webp 1670w, ../assets/img/board-2800.webp 2800w" sizes="(min-width:900px) 118vw, 10px" width="1670" height="942" alt="" loading="lazy"></div>
     <div>
     <h2>Finished and ready to live in</h2>
     <ul class="mats">
-      <li style="--x:-21%;--y:-69%"><span class="board"><img src="../assets/img/board-900.webp" srcset="../assets/img/board-900.webp 900w, ../assets/img/board-1670.webp 1670w" sizes="120px" width="1670" height="942" alt="" loading="lazy"></span><h3>Floor to ceiling windows</h3><p>You will not need to switch on a light during the day.</p></li>
-      <li style="--x:-62%;--y:-33%"><span class="board"><img src="../assets/img/board-900.webp" srcset="../assets/img/board-900.webp 900w, ../assets/img/board-1670.webp 1670w" sizes="120px" width="1670" height="942" alt="" loading="lazy"></span><h3>Oak floors and doors</h3><p>One wood and one tone in every room. No need to look for a builder.</p></li>
-      <li style="--x:-36%;--y:-42%"><span class="board"><img src="../assets/img/board-900.webp" srcset="../assets/img/board-900.webp 900w, ../assets/img/board-1670.webp 1670w" sizes="120px" width="1670" height="942" alt="" loading="lazy"></span><h3>Natural marble</h3><p>Every slab has its own pattern, so your kitchen will look like nobody else's.</p></li>
-      <li style="--x:-21%;--y:-31%"><span class="board"><img src="../assets/img/board-900.webp" srcset="../assets/img/board-900.webp 900w, ../assets/img/board-1670.webp 1670w" sizes="120px" width="1670" height="942" alt="" loading="lazy"></span><h3>Stone façade</h3><p>Travertine grows more beautiful with age and never needs repainting.</p></li>
+      <li style="--x:-21%;--y:-69%"><span class="board"><img src="../assets/img/board-900.webp" srcset="../assets/img/board-900.webp 900w, ../assets/img/board-1670.webp 1670w, ../assets/img/board-2800.webp 2800w" sizes="120px" width="1670" height="942" alt="" loading="lazy"></span><h3>Floor to ceiling windows</h3><p>You will not need to switch on a light during the day.</p></li>
+      <li style="--x:-62%;--y:-33%"><span class="board"><img src="../assets/img/board-900.webp" srcset="../assets/img/board-900.webp 900w, ../assets/img/board-1670.webp 1670w, ../assets/img/board-2800.webp 2800w" sizes="120px" width="1670" height="942" alt="" loading="lazy"></span><h3>Oak floors and doors</h3><p>One wood and one tone in every room. No need to look for a builder.</p></li>
+      <li style="--x:-36%;--y:-42%"><span class="board"><img src="../assets/img/board-900.webp" srcset="../assets/img/board-900.webp 900w, ../assets/img/board-1670.webp 1670w, ../assets/img/board-2800.webp 2800w" sizes="120px" width="1670" height="942" alt="" loading="lazy"></span><h3>Natural marble</h3><p>Every slab has its own pattern, so your kitchen will look like nobody else's.</p></li>
+      <li style="--x:-21%;--y:-31%"><span class="board"><img src="../assets/img/board-900.webp" srcset="../assets/img/board-900.webp 900w, ../assets/img/board-1670.webp 1670w, ../assets/img/board-2800.webp 2800w" sizes="120px" width="1670" height="942" alt="" loading="lazy"></span><h3>Stone façade</h3><p>Travertine grows more beautiful with age and never needs repainting.</p></li>
     </ul>
     </div>
   </div>
@@ -151,13 +151,13 @@
   <h2>What comes with your apartment</h2>
   <div class="life__g">
     <figure class="life__a"><img src="../assets/img/garden-1100.webp" srcset="../assets/img/garden-1100.webp 1100w, ../assets/img/garden-1671.webp 1671w, ../assets/img/garden-2400.webp 2400w" sizes="(min-width:1280px) 1240px, (min-width:900px) 98vw, 120vw" width="1671" height="941" alt="Garden at dusk with lit paths and seating" loading="lazy"><figcaption><h3>A garden without cars</h3><p>Parking is underground. The children play outside and you can relax.</p></figcaption></figure>
-    <figure><img src="../assets/img/terrace-800.webp" srcset="../assets/img/terrace-800.webp 800w, ../assets/img/terrace-1400.webp 1400w" sizes="(min-width:900px) 46vw, 120vw" width="1400" height="788" alt="Rooftop terrace with sofas and a city view" loading="lazy"><figcaption><h3>A rooftop terrace</h3><p>Invite your friends and set the table above the city.</p></figcaption></figure>
-    <figure><img src="../assets/img/lounge-700.webp" srcset="../assets/img/lounge-700.webp 700w, ../assets/img/lounge-1200.webp 1200w" sizes="(min-width:900px) 46vw, 120vw" width="1200" height="960" alt="Lounge with a library and a fireplace" loading="lazy"><figcaption><h3>A lounge and library</h3><p>Work by the fireplace when home gets noisy.</p></figcaption></figure>
+    <figure><img src="../assets/img/terrace-800.webp" srcset="../assets/img/terrace-800.webp 800w, ../assets/img/terrace-1400.webp 1400w, ../assets/img/terrace-2200.webp 2200w" sizes="(min-width:900px) 62vw, 120vw" width="1400" height="788" alt="Rooftop terrace with sofas and a city view" loading="lazy"><figcaption><h3>A rooftop terrace</h3><p>Invite your friends and set the table above the city.</p></figcaption></figure>
+    <figure><img src="../assets/img/lounge-700.webp" srcset="../assets/img/lounge-700.webp 700w, ../assets/img/lounge-1200.webp 1200w, ../assets/img/lounge-2200.webp 2200w" sizes="(min-width:900px) 46vw, 120vw" width="1200" height="960" alt="Lounge with a library and a fireplace" loading="lazy"><figcaption><h3>A lounge and library</h3><p>Work by the fireplace when home gets noisy.</p></figcaption></figure>
   </div>
 </div></section>
 
 <section class="visit" id="viziti">
-  <div class="visit__pic"><img src="../assets/img/bedroom-900.webp" srcset="../assets/img/bedroom-900.webp 900w, ../assets/img/bedroom-1600.webp 1600w" sizes="(min-width:900px) 46vw, 100vw" width="1600" height="901" alt="" loading="lazy"></div>
+  <div class="visit__pic"><img src="../assets/img/bedroom-900.webp" srcset="../assets/img/bedroom-900.webp 900w, ../assets/img/bedroom-1600.webp 1600w, ../assets/img/bedroom-2800.webp 2800w" sizes="(min-width:900px) 1540px, 135vw" width="1600" height="901" alt="" loading="lazy"></div>
   <div class="wrap visit__in">
     <div class="visit__copy">
       <h2>Come and see it for yourself</h2>

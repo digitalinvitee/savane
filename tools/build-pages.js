@@ -56,14 +56,15 @@ const header = (plain) => `<a class="skip" href="#main">${t("გადასვ�
 
 /* widths: პატარადან დიდისკენ. sizes ითვალისწინებს, რომ მოჭრილი ფოტო კადრზე ფართოდ იხატება */
 const SIZE = { living: [1600, 901], bedroom: [1600, 901], garden: [1671, 941], terrace: [1400, 788], lounge: [1200, 960] };
-const pic = (img, big, small, alt, sizes, widths) => `<img src="${R}assets/img/${img}-${small}.webp" srcset="${(widths || [small, big]).map((w) => `${R}assets/img/${img}-${w}.webp ${w}w`).join(", ")}" sizes="${sizes || "(min-width:900px) 60vw, 100vw"}" width="${SIZE[img][0]}" height="${SIZE[img][1]}" alt="${alt}" loading="lazy">`;
+const BIG = { living: 2800, bedroom: 2800, terrace: 2200, lounge: 2200 };
+const pic = (img, big, small, alt, sizes, widths) => `<img src="${R}assets/img/${img}-${small}.webp" srcset="${(widths || [small, big, BIG[img]]).map((w) => `${R}assets/img/${img}-${w}.webp ${w}w`).join(", ")}" sizes="${sizes || "(min-width:900px) 60vw, 100vw"}" width="${SIZE[img][0]}" height="${SIZE[img][1]}" alt="${alt}" loading="lazy">`;
 
 /* გადახდის სამი კადრი: ფასადი, ლობი და ბინა. წყარო: assets/images */
-const PAY = [[1178, 1024], [1082, 941], [1122, 976]];
+const PAY = [[1700, 1478], [1700, 1478], [1700, 1479]];
 const payPic = (n) => `<img src="${R}assets/img/pay-${n}-l.webp" srcset="${R}assets/img/pay-${n}-s.webp 700w, ${R}assets/img/pay-${n}-l.webp ${PAY[n - 1][0]}w" sizes="(min-width:900px) 46vw, 100vw" width="${PAY[n - 1][0]}" height="${PAY[n - 1][1]}" alt="" loading="lazy">`;
 
 const form = (title, text, btn, unit) => `<section class="visit" id="viziti">
-  <div class="visit__pic">${pic(unit ? "lounge" : "bedroom", unit ? 1200 : 1600, unit ? 700 : 900, "", "(min-width:900px) 46vw, 100vw")}</div>
+  <div class="visit__pic">${pic(unit ? "lounge" : "bedroom", unit ? 1200 : 1600, unit ? 700 : 900, "", unit ? "(min-width:900px) 1100px, 100vw" : "(min-width:900px) 1540px, 135vw")}</div>
   <div class="wrap visit__in">
     <div class="visit__copy">
       <h2${unit ? " data-u-form-title" : ""}>${title}</h2>
@@ -108,20 +109,23 @@ const type = (beds, title, copy) => `<article class="type" data-type="${beds}">
     </article>`;
 /* ერთი ფოტო ოთხივე მასალით: --x და --y აჩვენებს, სად დევს ნიმუში */
 const AT = { glass: "--x:-21%;--y:-69%", oak: "--x:-62%;--y:-33%", marble: "--x:-36%;--y:-42%", travertine: "--x:-21%;--y:-31%" };
-const board = (sizes) => `<img src="${R}assets/img/board-900.webp" srcset="${R}assets/img/board-900.webp 900w, ${R}assets/img/board-1670.webp 1670w" sizes="${sizes}" width="1670" height="942" alt="" loading="lazy">`;
+const board = (sizes) => `<img src="${R}assets/img/board-900.webp" srcset="${R}assets/img/board-900.webp 900w, ${R}assets/img/board-1670.webp 1670w, ${R}assets/img/board-2800.webp 2800w" sizes="${sizes}" width="1670" height="942" alt="" loading="lazy">`;
+/* მთავარი ხედი ავსებს ეკრანს, ამიტომ მისი სიგანე სიმაღლეზეცაა დამოკიდებული */
+const PHONE = `${R}assets/img/view-phone.webp 850w, ${R}assets/img/view-phone-1600.webp 1600w`, PHONE_AT = "max(100vw, 72svh)";
+const VIEW = `${R}assets/img/view-1670.webp 1670w, ${R}assets/img/view-2800.webp 2800w`, VIEW_AT = "max(100vw, 178svh)";
 const mat = (img, title, copy) => `<li style="${AT[img]}"><span class="board">${board("120px")}</span><h3>${title}</h3><p>${copy}</p></li>`;
 const bedsButtons = (suffix) => `<button type="button" data-beds="0" ${t("aria-pressed=\"true\">ყველა</button>", "aria-pressed=\"true\">All</button>")}` + [1, 2, 3].map((n) => `<button type="button" data-beds="${n}" aria-pressed="false">${n}${suffix}</button>`).join("");
 
 out("index.html", head(t("SAVANE | ახალი ბინები თბილისში უპროცენტო განვადებით", "SAVANE | New apartments in Tbilisi with interest free payments"), t("გადაიხადეთ 20%, დანარჩენი კი 30 თვეზე გაანაწილეთ ბანკისა და პროცენტის გარეშე. აირჩიეთ ბინა და ნახეთ ფასი, გეგმა და თვიური გადასახადი.", "Pay 20% now and spread the rest over 30 months, with no bank and no interest. Choose an apartment and see its price, floor plan and monthly payment."), "index.html") + `
-<link rel="preload" as="image" href="${R}assets/img/view-phone.webp" media="(max-width:699px)">
-<link rel="preload" as="image" href="${R}assets/img/view-1670.webp" media="(min-width:700px)">
+<link rel="preload" as="image" href="${R}assets/img/view-phone.webp" imagesrcset="${PHONE}" imagesizes="${PHONE_AT}" media="(max-width:699px)">
+<link rel="preload" as="image" href="${R}assets/img/view-1670.webp" imagesrcset="${VIEW}" imagesizes="${VIEW_AT}" media="(min-width:700px)">
 <script type="importmap">{"imports":{"three":"${R || "./"}assets/vendor/three/three.module.min.js","three/addons/controls/":"${R || "./"}assets/vendor/three/"}}</script>
 </head>
 <body>
 ${header()}
 <main id="main">
 <section class="hero" data-bar-after>
-  <picture class="hero__pic"><source media="(max-width:699px)" srcset="${R}assets/img/view-phone.webp"><img src="${R}assets/img/view-1670.webp" width="1670" height="941" alt="${t("ხედი აივნიდან საღამოს თბილისზე: ნარიყალა, მტკვარი და მთაწმინდა", "Evening view of Tbilisi from a balcony: Narikala fortress, the Mtkvari river and Mtatsminda")}" fetchpriority="high"></picture>
+  <picture class="hero__pic"><source media="(max-width:699px)" srcset="${PHONE}" sizes="${PHONE_AT}"><img src="${R}assets/img/view-1670.webp" srcset="${VIEW}" sizes="${VIEW_AT}" width="1670" height="941" alt="${t("ხედი აივნიდან საღამოს თბილისზე: ნარიყალა, მტკვარი და მთაწმინდა", "Evening view of Tbilisi from a balcony: Narikala fortress, the Mtkvari river and Mtatsminda")}" fetchpriority="high"></picture>
   <div class="wrap hero__in">
     <h1>${t("ახალი სახლი თბილისის ხედით", "A new home with a view of Tbilisi")}</h1>
     <div class="offer">
@@ -184,7 +188,7 @@ ${header()}
 <section class="incl"><div class="wrap">
   <div class="incl__pic">${pic("living", 1600, 900, t("მისაღები ოთახი იატაკიდან ჭერამდე ფანჯრებით და ხედით მთაწმინდაზე", "Living room with floor to ceiling windows and a view of Mtatsminda"), "100vw")}</div>
   <div class="incl__b">
-    <div class="board board--big" data-board>${board("(min-width:900px) 90vw, 10px")}</div>
+    <div class="board board--big" data-board>${board("(min-width:900px) 118vw, 10px")}</div>
     <div>
     <h2>${t("რემონტი უკვე ფასშია", "Finished and ready to live in")}</h2>
     <ul class="mats">
@@ -201,7 +205,7 @@ ${header()}
   <h2>${t("რაც ბინასთან ერთად მოგყვებათ", "What comes with your apartment")}</h2>
   <div class="life__g">
     <figure class="life__a">${pic("garden", 2400, 1100, t("განათებული ბაღი ბილიკებითა და დასაჯდომებით", "Garden at dusk with lit paths and seating"), "(min-width:1280px) 1240px, (min-width:900px) 98vw, 120vw", [1100, 1671, 2400])}<figcaption>${t("<h3>ეზო მანქანების გარეშე</h3><p>პარკინგი მიწის ქვეშაა. ბავშვები ეზოში თამაშობენ, თქვენ კი მშვიდად ხართ.</p>", "<h3>A garden without cars</h3><p>Parking is underground. The children play outside and you can relax.</p>")}</figcaption></figure>
-    <figure>${pic("terrace", 1400, 800, t("სახურავის ტერასა დივნებით და ქალაქის ხედით", "Rooftop terrace with sofas and a city view"), "(min-width:900px) 46vw, 120vw")}<figcaption>${t("<h3>ტერასა სახურავზე</h3><p>დაპატიჟეთ მეგობრები და სუფრა ქალაქის თავზე გაშალეთ.</p>", "<h3>A rooftop terrace</h3><p>Invite your friends and set the table above the city.</p>")}</figcaption></figure>
+    <figure>${pic("terrace", 1400, 800, t("სახურავის ტერასა დივნებით და ქალაქის ხედით", "Rooftop terrace with sofas and a city view"), "(min-width:900px) 62vw, 120vw")}<figcaption>${t("<h3>ტერასა სახურავზე</h3><p>დაპატიჟეთ მეგობრები და სუფრა ქალაქის თავზე გაშალეთ.</p>", "<h3>A rooftop terrace</h3><p>Invite your friends and set the table above the city.</p>")}</figcaption></figure>
     <figure>${pic("lounge", 1200, 700, t("ლაუნჯი ბიბლიოთეკით და ბუხრით", "Lounge with a library and a fireplace"), "(min-width:900px) 46vw, 120vw")}<figcaption>${t("<h3>ლაუნჯი და ბიბლიოთეკა</h3><p>იმუშავეთ ბუხართან, როცა შინ ხმაურია.</p>", "<h3>A lounge and library</h3><p>Work by the fireplace when home gets noisy.</p>")}</figcaption></figure>
   </div>
 </div></section>

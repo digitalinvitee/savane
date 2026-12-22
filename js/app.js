@@ -16,7 +16,7 @@
     2: { src: IMG + "plan-2br.webp", w: 1024, h: 873, rooms: [[t("აივანი", "Balcony"), 51.4, 13.5], [t("მისაღები", "Living room"), 24.8, 62], [t("საძინებელი", "Bedroom"), 54.6, 57.6], [t("საძინებელი", "Bedroom"), 80.6, 60.7], [t("სამზარეულო", "Kitchen"), 20.4, 83.8], [t("აბაზანა", "Bathroom"), 56.1, 84.6], [t("აბაზანა", "Bathroom"), 79.1, 83.7]] },
     3: { src: IMG + "plan-3br.webp", w: 1075, h: 751, rooms: [[t("ტერასა", "Terrace"), 69.8, 12.4], [t("მთავარი<br>საძინებელი", "Main<br>bedroom"), 17.5, 51.5], [t("საძ<s>ინებელი</s><u>.</u>", "Bedroom"), 34.8, 47.1], [t("საძ<s>ინებელი</s><u>.</u>", "Bedroom"), 52.4, 47.1], [t("მისაღები", "Living room"), 72, 57.5], [t("აბაზანა", "Bathroom"), 10.4, 68.2, 1], [t("გარდერობი", "Dressing"), 22, 73.1, 1], [t("აბაზანა", "Bathroom"), 37, 74.2, 1], [t("სამზარეულო", "Kitchen"), 81.2, 85.9], [t("შესასვლელი", "Hallway"), 42.3, 89.1, 1]] }
   };
-  var INSIDE = { 1: ["bedroom", 1600, 900], 2: ["living", 1600, 900], 3: ["living-3", 1100, 700] };
+  var INSIDE = { 1: ["bedroom", 1600, 900, 2800], 2: ["living", 1600, 900, 2800], 3: ["living-3", 1100, 700, 1900] };
 
   var units = D.UNITS;
   units.forEach(function (u) {
@@ -58,9 +58,10 @@
   });
 
   /* ---- გეგმა ქართული წარწერებით ---- */
+  var PLAN_AT = "(min-width:900px) 700px, 100vw";
   function planHTML(beds, eager) {
     var p = PLANS[beds];
-    return '<div class="plan plan--' + beds + '"><img src="' + p.src + '" width="' + p.w + '" height="' + p.h + '" alt="' + ROOMS[beds] + t(" ბინის გეგმა", " apartment floor plan") + '"' + (eager ? "" : ' loading="lazy"') + ">" +
+    return '<div class="plan plan--' + beds + '"><img src="' + p.src + '" srcset="' + p.src + " " + p.w + "w, " + p.src.replace(".webp", "-2x.webp") + " " + p.w * 2 + 'w" sizes="' + PLAN_AT + '" width="' + p.w + '" height="' + p.h + '" alt="' + ROOMS[beds] + t(" ბინის გეგმა", " apartment floor plan") + '"' + (eager ? "" : ' loading="lazy"') + ">" +
       p.rooms.map(function (r) { return '<span class="plan__room' + (r[3] ? " plan__room--minor" : "") + '" style="left:' + r[1] + "%;top:" + r[2] + '%">' + r[0] + "</span>"; }).join("") + "</div>";
   }
 
@@ -71,7 +72,7 @@
   var SLABS = [970, 862, 754, 647, 539, 431, 322, 213, 99];
   function facade(host, opts) {
     var pc = function (v, all) { return (v / all * 100).toFixed(3) + "%"; };
-    var html = '<div class="photo"><img src="' + IMG + 'facade-off-1000.webp" srcset="' + IMG + 'facade-off-1000.webp 1000w, ' + IMG + 'facade-off-1536.webp 1536w" sizes="(min-width:700px) 1100px, 125vw" width="1536" height="1132" alt=""' + (opts.mini ? ' loading="lazy"' : "") + ">";
+    var html = '<div class="photo"><img src="' + IMG + 'facade-off-1000.webp" srcset="' + IMG + 'facade-off-1000.webp 1000w, ' + IMG + 'facade-off-1536.webp 1536w, ' + IMG + 'facade-off-3072.webp 3072w" sizes="' + (opts.at || "(min-width:700px) 1100px, 125vw") + '" width="1536" height="1132" alt=""' + (opts.mini ? ' loading="lazy"' : "") + ">";
     D.FLOORS.slice().reverse().forEach(function (f) {
       var top = SLABS[f.floor], h = SLABS[f.floor - 1] - top;
       html += '<div role="group" aria-label="' + floorName(f.floor) + '"><span class="photo__n" aria-hidden="true" style="top:' + pc(top + h / 2, PHOTO[1]) + '">' + f.floor + "</span>" + f.units.map(function (u, i) {
@@ -107,7 +108,7 @@
     var W = 470, H = W * 3 / 4, i = 0, u = byId(id);
     D.FLOORS.forEach(function (f) { f.units.forEach(function (x, k) { if (x.id === id) i = k; }); });
     var x = (BAYS[i][0] + BAYS[i][1]) / 2 - W / 2, y = (SLABS[u.floor] + SLABS[u.floor - 1]) / 2 - H / 2;
-    facade(host, { mini: id });
+    facade(host, { mini: id, at: "(min-width:700px) 100vw, 300vw" });
     var p = $(".photo", host);
     p.style.width = PHOTO[0] / W * 100 + "%";
     p.style.marginLeft = -Math.max(0, Math.min(PHOTO[0] - W, x)) / W * 100 + "%";
@@ -288,7 +289,7 @@
     $("[data-u-plan]").innerHTML = planHTML(u.bedrooms, true);
     facade($("[data-u-tower]"), { mini: u.id });
     var im = INSIDE[u.bedrooms], img = $("[data-u-inside]");
-    img.srcset = IMG + im[0] + "-" + im[2] + ".webp " + im[2] + "w, " + IMG + im[0] + "-" + im[1] + ".webp " + im[1] + "w";
+    img.srcset = IMG + im[0] + "-" + im[3] + ".webp " + im[3] + "w, " + IMG + im[0] + "-" + im[2] + ".webp " + im[2] + "w, " + IMG + im[0] + "-" + im[1] + ".webp " + im[1] + "w";
     img.src = IMG + im[0] + "-" + im[2] + ".webp";
     $$("[name=unit]").forEach(function (i) { i.value = u.id; });
     if (!free(u)) {

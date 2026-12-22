@@ -158,6 +158,8 @@ select{appearance:none;min-height:54px;width:100%;padding:0 44px 0 16px;border:1
 .win{position:absolute;padding:0;border:0;background:none;--d:0s;isolation:isolate}
 .win__l{position:absolute;inset:0;background-image:url("../assets/img/facade-on-1536.webp");opacity:0;transition:opacity .7s var(--d)}
 @media(max-width:699px){.win__l{background-image:url("../assets/img/facade-on-1000.webp")}}
+@media(min-resolution:1.5dppx) and (min-width:700px){.win__l{background-image:url("../assets/img/facade-on-3072.webp")}}
+@media(min-resolution:1.5dppx) and (max-width:699px){.home__pic .win__l{background-image:url("../assets/img/facade-on-3072.webp")}}
 .is-lit .win.is-available .win__l{opacity:1}
 .is-lit .win.is-reserved .win__l{opacity:.34}
 .is-done .win__l{transition-delay:0s;transition-duration:.35s}

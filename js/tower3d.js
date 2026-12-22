@@ -43,8 +43,9 @@ async function start() {
   renderer.domElement.addEventListener("webglcontextlost", () => bridge.viewerStatus("error"));
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
+  const sharp = small || renderer.capabilities.maxTextureSize < 8192 ? "1536.webp" : "3072.webp";   // ტელეფონს მცირე ფაილი ჰყოფნის
   const load = (f) => new THREE.TextureLoader().loadAsync(bridge.img + f).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; step(); return t; });
-  const [on, off, dusk, trav] = await Promise.all([load("glazing-on-1536.webp"), load("glazing-off-1536.webp"), load(small ? "sky-2048.webp" : "sky-4096.webp"), load("travertine-512.webp")]);
+  const [on, off, dusk, trav] = await Promise.all([load("glazing-on-" + sharp), load("glazing-off-" + sharp), load(small ? "sky-2048.webp" : "sky-4096.webp"), load("travertine-512.webp")]);
   dusk.wrapS = THREE.RepeatWrapping; dusk.generateMipmaps = false; dusk.minFilter = THREE.LinearFilter;
   trav.colorSpace = THREE.NoColorSpace; trav.wrapS = trav.wrapT = THREE.RepeatWrapping;
 
