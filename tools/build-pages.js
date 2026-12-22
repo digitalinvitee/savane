@@ -10,7 +10,7 @@ fs.mkdirSync(path.join(__dirname, "..", "en"), { recursive: true });
 const en = lang === "en", t = (a, b) => (en ? b : a), R = en ? "../" : "";
 const out = (name, html) => fs.writeFileSync(path.join(__dirname, "..", en ? "en" : "", name), html);
 
-const mark = '<svg class="logo__m" viewBox="0 0 44 48" aria-hidden="true"><path fill="currentColor" d="M4 0h40v7H11v13h29v28H0v-7h33V27H4z"/><path fill="#FFB950" d="M18 10h15v10H18z"/></svg>';
+const mark = '<svg class="logo__m" viewBox="0 0 44 48" aria-hidden="true"><path fill="currentColor" d="M4 0h40v7H11v13h29v28H0v-7h33V27H4z"/><path fill="#A58D6A" d="M18 10h15v10H18z"/></svg>';
 const word = '<svg class="logo__w" viewBox="0 0 137 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M14.5 4.6C13 2.4 10.700 1.250 8 1.250 4.400 1.250 1.900 3.200 1.900 6.100c0 3.300 2.800 4.500 6.400 5.500 3.900 1.100 6.900 2.500 6.900 6 0 3.100-2.800 5.150-6.700 5.150-3.100 0-5.700-1.300-7.300-3.750M22.500 24 32 1.500 41.500 24M25.800 16.500h12.400M46 0l9.500 22.500L65 0M69.500 24 79 1.500 88.500 24M72.800 16.500h12.400M97 24V2l16.500 20V0M136 1.250h-13.500v21.500H136M122.500 11.700h11.800"/></svg>';
 const logo = `<a class="logo" href="index.html" aria-label="${t("SAVANE, მთავარი გვერდი", "SAVANE, home page")}">${mark}${word}</a>`;
 /* მისამართები js/config.js-შია. სანამ ცარიელია, იკონი ჩანს, მაგრამ ბმული არ არის. */
@@ -23,21 +23,22 @@ const head = (title, d, page) => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${d}">
-<meta name="theme-color" content="#1B2238">
+<meta name="theme-color" content="#292D29">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${d}">
 <meta property="og:image" content="https://digitalinvitee.github.io/savane/assets/img/share.jpg">
 <meta property="og:locale" content="${t("ka_GE", "en_GB")}">
+<link rel="canonical" href="${SITE}${en ? "en/" : ""}${page}">
 <link rel="alternate" hreflang="ka" href="${SITE}${page}">
 <link rel="alternate" hreflang="en" href="${SITE}en/${page}">
 <link rel="icon" href="${R}assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="${R}assets/fonts/noto-serif-georgian.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${R}assets/fonts/firago-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${R}assets/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${R}assets/fonts/google-sans-georgian.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${R}css/site.css">`;
 
 const header = (plain) => `<a class="skip" href="#main">${t("გადასვლა შინაარსზე", "Skip to content")}</a>
-<header class="head${plain ? " head--plain" : ""}">
+<header data-head class="head${plain ? " head--plain" : ""}">
   <div class="wrap head__in">
     ${logo}
     <nav id="nav" class="nav" aria-label="${t("მთავარი მენიუ", "Main menu")}">
@@ -53,7 +54,17 @@ const header = (plain) => `<a class="skip" href="#main">${t("გადასვ�
   </div>
 </header>`;
 
+/* widths: პატარადან დიდისკენ. sizes ითვალისწინებს, რომ მოჭრილი ფოტო კადრზე ფართოდ იხატება */
+const SIZE = { living: [1600, 901], bedroom: [1600, 901], garden: [1671, 941], terrace: [1400, 788], lounge: [1200, 960] };
+const BIG = { living: 2800, bedroom: 2800, terrace: 2200, lounge: 2200 };
+const pic = (img, big, small, alt, sizes, widths) => `<img src="${R}assets/img/${img}-${small}.webp" srcset="${(widths || [small, big, BIG[img]]).map((w) => `${R}assets/img/${img}-${w}.webp ${w}w`).join(", ")}" sizes="${sizes || "(min-width:900px) 60vw, 100vw"}" width="${SIZE[img][0]}" height="${SIZE[img][1]}" alt="${alt}" loading="lazy">`;
+
+/* გადახდის სამი კადრი: ფასადი, ლობი და ბინა. წყარო: assets/images */
+const PAY = [[1700, 1478], [1700, 1478], [1700, 1479]];
+const payPic = (n) => `<img src="${R}assets/img/pay-${n}-l.webp" srcset="${R}assets/img/pay-${n}-s.webp 700w, ${R}assets/img/pay-${n}-l.webp ${PAY[n - 1][0]}w" sizes="(min-width:900px) 46vw, 100vw" width="${PAY[n - 1][0]}" height="${PAY[n - 1][1]}" alt="" loading="lazy">`;
+
 const form = (title, text, btn, unit) => `<section class="visit" id="viziti">
+  <div class="visit__pic">${pic(unit ? "lounge" : "bedroom", unit ? 1200 : 1600, unit ? 700 : 900, "", unit ? "(min-width:900px) 1100px, 100vw" : "(min-width:900px) 1540px, 135vw")}</div>
   <div class="wrap visit__in">
     <div class="visit__copy">
       <h2${unit ? " data-u-form-title" : ""}>${title}</h2>
@@ -73,7 +84,7 @@ const form = (title, text, btn, unit) => `<section class="visit" id="viziti">
 </section>
 </main>
 <footer class="foot"><div class="wrap foot__in">
-  <div class="foot__top">${logo}${social}</div>
+  <div class="foot__top">${social}</div>
   <p>${t("SAVANE საკონცეფციო პროექტია. შენობა, ფასები და გადახდის პირობები სადემონსტრაციოა, ვიზუალები კი საილუსტრაციო.", "SAVANE is a concept project. The building, prices and payment terms are for demonstration, and the images are illustrative.")}</p>
   <p><a href=${t("\"https://invitee.ge/ka/\">საიტის ავტორი INVITÉ", "\"https://invitee.ge/\">Website by INVITÉ")}</a></p>
 </div></footer>`;
@@ -89,25 +100,32 @@ const type = (beds, title, copy) => `<article class="type" data-type="${beds}">
       <div class="type__plan" data-type-plan></div>
       <div class="type__b">
         <h3>${title}</h3>
+        <div class="type__x"><div>
         <p>${copy}</p>
         <dl class="type__n"><div>${t("<dt>ფართი</dt><dd data-type-area>", "<dt>Area</dt><dd data-type-area>")}</dd></div><div>${t("<dt>საწყისი ფასი</dt>", "<dt>Prices from</dt>")}<dd data-usd="0" data-type-price></dd></div></dl>
-        <button type="button" class="btn btn--line" data-type-go${t(">ნახეთ ბინები</button>\n      </div>", ">See apartments</button>\n      </div>")}
+        <button type="button" class="btn btn--line" data-type-go${t(">ნახეთ ბინები</button>", ">See apartments</button>")}
+        </div></div>
+      </div>
     </article>`;
-const mat = (img, title, copy) => `<li><img src="${R}assets/img/m-${img}-500.webp" width="500" height="500" alt="" loading="lazy"><h3>${title}</h3><p>${copy}</p></li>`;
-/* widths: პატარადან დიდისკენ. sizes ითვალისწინებს, რომ მოჭრილი ფოტო კადრზე ფართოდ იხატება */
-const pic = (img, big, small, alt, sizes, widths) => `<img src="${R}assets/img/${img}-${small}.webp" srcset="${(widths || [small, big]).map((w) => `${R}assets/img/${img}-${w}.webp ${w}w`).join(", ")}" sizes="${sizes || "(min-width:900px) 60vw, 100vw"}" alt="${alt}" loading="lazy">`;
+/* ერთი ფოტო ოთხივე მასალით: --x და --y აჩვენებს, სად დევს ნიმუში */
+const AT = { glass: "--x:-21%;--y:-69%", oak: "--x:-62%;--y:-33%", marble: "--x:-36%;--y:-42%", travertine: "--x:-21%;--y:-31%" };
+const board = (sizes) => `<img src="${R}assets/img/board-900.webp" srcset="${R}assets/img/board-900.webp 900w, ${R}assets/img/board-1670.webp 1672w, ${R}assets/img/board-2800.webp 2800w" sizes="${sizes}" width="1670" height="942" alt="" loading="lazy">`;
+/* მთავარი ხედი ავსებს ეკრანს, ამიტომ მისი სიგანე სიმაღლეზეცაა დამოკიდებული */
+const PHONE = `${R}assets/img/cover-phone.webp 850w, ${R}assets/img/cover-phone-1600.webp 1600w`, PHONE_AT = "max(100vw, 56svh)";
+const VIEW = `${R}assets/img/cover-1672.webp 1672w, ${R}assets/img/cover-2800.webp 2800w`, VIEW_AT = "max(100vw, 178svh)";
+const mat = (img, title, copy) => `<li style="${AT[img]}"><span class="board">${board("120px")}</span><h3>${title}</h3><p>${copy}</p></li>`;
 const bedsButtons = (suffix) => `<button type="button" data-beds="0" ${t("aria-pressed=\"true\">ყველა</button>", "aria-pressed=\"true\">All</button>")}` + [1, 2, 3].map((n) => `<button type="button" data-beds="${n}" aria-pressed="false">${n}${suffix}</button>`).join("");
 
 out("index.html", head(t("SAVANE | ახალი ბინები თბილისში უპროცენტო განვადებით", "SAVANE | New apartments in Tbilisi with interest free payments"), t("გადაიხადეთ 20%, დანარჩენი კი 30 თვეზე გაანაწილეთ ბანკისა და პროცენტის გარეშე. აირჩიეთ ბინა და ნახეთ ფასი, გეგმა და თვიური გადასახადი.", "Pay 20% now and spread the rest over 30 months, with no bank and no interest. Choose an apartment and see its price, floor plan and monthly payment."), "index.html") + `
-<link rel="preload" as="image" href="${R}assets/img/view-phone.webp" media="(max-width:699px)">
-<link rel="preload" as="image" href="${R}assets/img/view-1670.webp" media="(min-width:700px)">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="preload" as="image" href="${R}assets/img/cover-phone.webp" imagesrcset="${PHONE}" imagesizes="${PHONE_AT}" media="(max-width:699px)">
+<link rel="preload" as="image" href="${R}assets/img/cover-1672.webp" imagesrcset="${VIEW}" imagesizes="${VIEW_AT}" media="(min-width:700px)">
+<script type="importmap">{"imports":{"three":"${R || "./"}assets/vendor/three/three.module.min.js","three/addons/controls/":"${R || "./"}assets/vendor/three/"}}</script>
 </head>
 <body>
 ${header()}
 <main id="main">
 <section class="hero" data-bar-after>
-  <picture class="hero__pic"><source media="(max-width:699px)" srcset="${R}assets/img/view-phone.webp"><img src="${R}assets/img/view-1670.webp" width="1670" height="941" alt="${t("ხედი აივნიდან საღამოს თბილისზე: ნარიყალა, მტკვარი და მთაწმინდა", "Evening view of Tbilisi from a balcony: Narikala fortress, the Mtkvari river and Mtatsminda")}" fetchpriority="high"></picture>
+  <picture class="hero__pic"><source media="(max-width:699px)" srcset="${PHONE}" sizes="${PHONE_AT}"><img src="${R}assets/img/cover-1672.webp" srcset="${VIEW}" sizes="${VIEW_AT}" width="1672" height="941" alt="${t("შენობა საღამოს, უკან თბილისი და მთაწმინდა", "The building at dusk with Tbilisi and Mtatsminda behind it")}" fetchpriority="high"></picture>
   <div class="wrap hero__in">
     <h1>${t("ახალი სახლი თბილისის ხედით", "A new home with a view of Tbilisi")}</h1>
     <div class="offer">
@@ -124,18 +142,19 @@ ${header()}
 
 <section class="night" id="binebi">
   <div class="wrap night__in">
-    <h2>${t("აირჩიეთ თქვენი ფანჯარა", "Choose your window")}</h2>
-    <p class="lead">${t("სადაც შუქი ანთია, ბინა თავისუფალია. დააჭირეთ და მაშინვე ნახავთ, რა ღირს და რამდენს გადაიხდით თვეში.", "If the light is on, the apartment is available. Tap a window to see its price and your monthly payment.")}</p>
-    <div class="tools">
+    <div class="night__t"><h2>${t("აირჩიეთ თქვენი ფანჯარა", "Choose your window")}</h2>
+    <p class="lead">${t("სადაც შუქი ანთია, ბინა თავისუფალია. დააჭირეთ და მაშინვე ნახავთ, რა ღირს და რამდენს გადაიხდით თვეში.", "If the light is on, the apartment is available. Tap a window to see its price and your monthly payment.")}</p></div>
+    <div class="tools" data-tools>
       <div class="seg seg--dark" role="group" aria-label="${t("საძინებლების რაოდენობა", "Number of bedrooms")}">${bedsButtons(`<span class="wide"> ${t("საძ.", "bed")}</span>`)}</div>
       <label class="${t("tools__b\">ბიუჯეტი ", "tools__b\">Budget ")}<select data-budget></select></label>
+      <p class="count" data-count role="status"></p>
       <div class="seg seg--dark tools__m" role="group" aria-label="${t("როგორ ვაჩვენოთ", "View as")}"><button type="button" data-mode="facade" aria-pressed="true"${t(">ფასადი</button>", ">Façade</button>")}<button type="button" data-mode="3d" aria-pressed="false">3D</button><button type="button" data-mode="list" aria-pressed="false"${t(">სია</button>", ">List</button>")}</div>
     </div>
-    <p class="count" data-count role="status"></p>
   </div>
   <div class="stage" data-stage>
+    <div class="wrap stage__f"><div class="floors" data-floors></div></div>
     <div data-pane="facade" class="scene"><div class="tower" data-tower></div></div>
-    <div data-pane="3d" class="viewer" hidden><div class="viewer__c" data-viewer-canvas></div><div class="viewer__l" data-viewer-labels></div><p class="viewer__n" data-viewer-note>${t("შენობა იტვირთება", "Loading the building")}</p><p class="viewer__h">${t("მოატრიალეთ შენობა და დააჭირეთ ფანჯარას", "Turn the building and tap a window")}</p></div>
+    <div data-pane="3d" class="viewer" hidden><div class="viewer__c" data-viewer-canvas></div><div class="viewer__l" data-viewer-labels></div><p class="viewer__n" data-viewer-note>${t("შენობა იტვირთება", "Loading the building")}</p><div class="viewer__z"><button type="button" data-cam="in" aria-label="${t("მიახლოება", "Zoom in")}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button><button type="button" data-cam="out" aria-label="${t("დაშორება", "Zoom out")}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><button type="button" data-cam="left" aria-label="${t("მარცხნივ მოტრიალება", "Turn left")}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><button type="button" data-cam="right" aria-label="${t("მარჯვნივ მოტრიალება", "Turn right")}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button><button type="button" data-cam="home" aria-label="${t("საწყისი ხედი", "Reset view")}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.500 9.500 10 4l6.500 5.500M5.500 8.500V16h9V8.500"/></svg></button></div><p class="viewer__h">${t("მოატრიალეთ შენობა და დააჭირეთ ფანჯარას", "Turn the building and tap a window")}</p></div>
     <div data-pane="list" class="wrap listing" hidden><ul class="rows rows--dark" data-list></ul></div>
     <div class="wrap stage__c"><aside class="card" data-card aria-live="polite"></aside></div>
   </div>
@@ -154,25 +173,23 @@ ${header()}
   </div>
 </div></section>
 
-<section class="pay" id="gadaxda"><div class="wrap pay__in">
-  <div>
+<section class="pay" id="gadaxda"><div class="wrap">
+  <div class="pay__t">
     <h2>${t("იყიდეთ ბანკისა და პროცენტის გარეშე", "Buy with no bank and no interest")}</h2>
-    <ol class="steps">
-      <li>${t("<h3>აირჩიეთ ბინა</h3><p>7 დღით უფასოდ შეგინახავთ. ამ დროში მშვიდად მოიფიქრებთ და ოჯახსაც მოეთათბირებით.</p>", "<h3>Choose an apartment</h3><p>We hold it for 7 days free of charge, so you have time to think it over and talk to your family.</p>")}</li>
-      <li>${t("<h3>გადაიხადეთ 20%</h3><p>შეგიძლიათ მეტიც. რაც მეტია პირველი შენატანი, მით ნაკლებს გადაიხდით ყოველთვიურად.</p>", "<h3>Pay 20%</h3><p>You can pay more if you like. The bigger the first payment, the smaller each monthly one.</p>")}</li>
-      <li>${t("<h3>დანარჩენი 30 თვეზე გაანაწილეთ</h3><p>თანხა ყოველთვე ერთნაირია და აღარ გაიზრდება. თუ უფრო გრძელი ვადა გირჩევნიათ, იპოთეკითაც შეგიძლიათ იყიდოთ.</p>", "<h3>Spread the rest over 30 months</h3><p>The amount is the same every month and will not go up. If you prefer a longer term, you can also buy with a mortgage.</p>")}</li>
-    </ol>
+    <div class="pay__ex"><p>${t("მაგალითად, <a", "For example, <a")} data-ex-unit href="index.html#binebi"></a></p><p>${t("სხვა თანხა გირჩევნიათ? გახსენით ნებისმიერი თავისუფალი ბინა და შენატანიც და ვადაც თქვენს ბიუჯეტს მოარგეთ.", "Prefer a different amount? Open any available apartment and set the first payment and the term to suit your budget.")}</p></div>
   </div>
-  <div class="bill">
-    <p class="bill__t">${t("მაგალითად, <a", "For example, <a")} data-ex-unit href="index.html#binebi"></a></p>
-    <dl><div>${t("<dt>ბინის ფასი</dt>", "<dt>Apartment price</dt>")}<dd data-ex-price></dd></div><div>${t("<dt>ახლა იხდით 20%</dt>", "<dt>You pay 20% now</dt>")}<dd data-ex-down></dd></div><div class="bill__big">${t("<dt>შემდეგ 30 თვე</dt>", "<dt>Then for 30 months</dt>")}<dd data-ex-month></dd></div></dl>
-    <p>${t("სხვა თანხა გირჩევნიათ? გახსენით ნებისმიერი თავისუფალი ბინა და შენატანიც და ვადაც თქვენს ბიუჯეტს მოარგეთ.", "Prefer a different amount? Open any available apartment and set the first payment and the term to suit your budget.")}</p>
-  </div>
+  <ol class="steps">
+    <li><div class="steps__pic">${payPic(1)}<dl>${t("<dt>ბინის ფასი</dt>", "<dt>Apartment price</dt>")}<dd data-ex-price></dd></dl></div><div class="steps__b">${t("<h3>აირჩიეთ ბინა</h3><p>7 დღით უფასოდ შეგინახავთ. ამ დროში მშვიდად მოიფიქრებთ და ოჯახსაც მოეთათბირებით.</p>", "<h3>Choose an apartment</h3><p>We hold it for 7 days free of charge, so you have time to think it over and talk to your family.</p>")}</div></li>
+    <li><div class="steps__pic">${payPic(2)}<dl>${t("<dt>ახლა იხდით 20%</dt>", "<dt>You pay 20% now</dt>")}<dd data-ex-down></dd></dl></div><div class="steps__b">${t("<h3>გადაიხადეთ 20%</h3><p>შეგიძლიათ მეტიც. რაც მეტია პირველი შენატანი, მით ნაკლებს გადაიხდით ყოველთვიურად.</p>", "<h3>Pay 20%</h3><p>You can pay more if you like. The bigger the first payment, the smaller each monthly one.</p>")}</div></li>
+    <li><div class="steps__pic">${payPic(3)}<dl>${t("<dt>შემდეგ 30 თვე</dt>", "<dt>Then for 30 months</dt>")}<dd data-ex-month></dd></dl></div><div class="steps__b">${t("<h3>დანარჩენი 30 თვეზე გაანაწილეთ</h3><p>თანხა ყოველთვე ერთნაირია და აღარ გაიზრდება. თუ უფრო გრძელი ვადა გირჩევნიათ, იპოთეკითაც შეგიძლიათ იყიდოთ.</p>", "<h3>Spread the rest over 30 months</h3><p>The amount is the same every month and will not go up. If you prefer a longer term, you can also buy with a mortgage.</p>")}</div></li>
+  </ol>
 </div></section>
 
 <section class="incl"><div class="wrap">
   <div class="incl__pic">${pic("living", 1600, 900, t("მისაღები ოთახი იატაკიდან ჭერამდე ფანჯრებით და ხედით მთაწმინდაზე", "Living room with floor to ceiling windows and a view of Mtatsminda"), "100vw")}</div>
   <div class="incl__b">
+    <div class="board board--big" data-board>${board("(min-width:900px) 118vw, 10px")}</div>
+    <div>
     <h2>${t("რემონტი უკვე ფასშია", "Finished and ready to live in")}</h2>
     <ul class="mats">
       ${mat("glass", t("ფანჯრები ჭერამდე", "Floor to ceiling windows"), t("დღისით შუქის ანთება აღარ დაგჭირდებათ.", "You will not need to switch on a light during the day."))}
@@ -180,6 +197,7 @@ ${header()}
       ${mat("marble", t("ბუნებრივი მარმარილო", "Natural marble"), t("ყოველი ფილის ნახატი განსხვავებულია, ამიტომ თქვენი სამზარეულო სხვისას არ ემგვანება.", "Every slab has its own pattern, so your kitchen will look like nobody else's."))}
       ${mat("travertine", t("ქვის ფასადი", "Stone façade"), t("ტრავერტინი წლებთან ერთად ლამაზდება და გადაღებვა არ სჭირდება.", "Travertine grows more beautiful with age and never needs repainting."))}
     </ul>
+    </div>
   </div>
 </div></section>
 
@@ -187,7 +205,7 @@ ${header()}
   <h2>${t("რაც ბინასთან ერთად მოგყვებათ", "What comes with your apartment")}</h2>
   <div class="life__g">
     <figure class="life__a">${pic("garden", 2400, 1100, t("განათებული ბაღი ბილიკებითა და დასაჯდომებით", "Garden at dusk with lit paths and seating"), "(min-width:1280px) 1240px, (min-width:900px) 98vw, 120vw", [1100, 1671, 2400])}<figcaption>${t("<h3>ეზო მანქანების გარეშე</h3><p>პარკინგი მიწის ქვეშაა. ბავშვები ეზოში თამაშობენ, თქვენ კი მშვიდად ხართ.</p>", "<h3>A garden without cars</h3><p>Parking is underground. The children play outside and you can relax.</p>")}</figcaption></figure>
-    <figure>${pic("terrace", 1400, 800, t("სახურავის ტერასა დივნებით და ქალაქის ხედით", "Rooftop terrace with sofas and a city view"), "(min-width:900px) 46vw, 120vw")}<figcaption>${t("<h3>ტერასა სახურავზე</h3><p>დაპატიჟეთ მეგობრები და სუფრა ქალაქის თავზე გაშალეთ.</p>", "<h3>A rooftop terrace</h3><p>Invite your friends and set the table above the city.</p>")}</figcaption></figure>
+    <figure>${pic("terrace", 1400, 800, t("სახურავის ტერასა დივნებით და ქალაქის ხედით", "Rooftop terrace with sofas and a city view"), "(min-width:900px) 62vw, 120vw")}<figcaption>${t("<h3>ტერასა სახურავზე</h3><p>დაპატიჟეთ მეგობრები და სუფრა ქალაქის თავზე გაშალეთ.</p>", "<h3>A rooftop terrace</h3><p>Invite your friends and set the table above the city.</p>")}</figcaption></figure>
     <figure>${pic("lounge", 1200, 700, t("ლაუნჯი ბიბლიოთეკით და ბუხრით", "Lounge with a library and a fireplace"), "(min-width:900px) 46vw, 120vw")}<figcaption>${t("<h3>ლაუნჯი და ბიბლიოთეკა</h3><p>იმუშავეთ ბუხართან, როცა შინ ხმაურია.</p>", "<h3>A lounge and library</h3><p>Work by the fireplace when home gets noisy.</p>")}</figcaption></figure>
   </div>
 </div></section>
@@ -233,7 +251,7 @@ ${header(true)}
   <figure><img data-u-inside sizes="(min-width:900px) 60vw, 100vw" alt="${t("ამ ტიპის ბინის ინტერიერი", "Interior of this apartment type")}" loading="lazy"><figcaption>${t("ინტერიერის საილუსტრაციო ვიზუალი", "Illustrative image of the interior")}</figcaption></figure>
 </div></section>
 
-<section class="near"><div class="wrap"><h2>${t("ნახეთ მსგავსი ბინებიც", "See similar apartments")}</h2><ul class="rows" data-u-near></ul></div></section>
+<section class="near"><div class="wrap"><h2>${t("ნახეთ მსგავსი ბინებიც", "See similar apartments")}</h2><ul class="homes" data-u-near></ul></div></section>
 
 ${form(t("დაჯავშნეთ ბინა", "Reserve this apartment"), t("დაგვიტოვეთ ნომერი და ბინას 7 დღით შეგინახავთ. ამ დროში მას სხვა ვერავინ იყიდის.", "Leave your number and we will hold the apartment for 7 days. Nobody else can buy it in that time."), t("დაჯავშნეთ უფასოდ", "Reserve for free"), true)}
 </div>
