@@ -177,7 +177,7 @@
       var cur_ = st.unit && byId(st.unit);
       if (api3d) api3d.update(state3d());
       if (n && (!cur_ || !free(cur_) || !match(cur_))) pick(list[0].id);
-      if (scroll) $("#binebi").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+      if (scroll) $("[data-tools]").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
     }
     $$("[data-budget]").forEach(function (s) {
       function fill() {
@@ -367,10 +367,19 @@
   var bare = $("[data-head]"), solid = function () { bare.classList.toggle("is-solid", scrollY > 40); };
   addEventListener("scroll", solid, { passive: true }); solid();
 
+  /* მენიუ აჩვენებს, რომელ სექციაშია ვიზიტორი */
+  if ("IntersectionObserver" in window) {
+    var links = $$("a[href*='#']", nav), at = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { links.forEach(function (a) { if (a.hash === "#" + e.target.id) { if (e.isIntersecting) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); } }); });
+    }, { rootMargin: "-45% 0px -54% 0px" });
+    links.forEach(function (a) { var s = document.getElementById(a.hash.slice(1)); if (s) at.observe(s); });
+  }
+
   $$("[data-lang]").forEach(function (l) { l.href = l.getAttribute("href") + location.search; });
   if ($("[data-tower]")) home();
   if ($("[data-unit-page]")) unitPage();
   paintMoney();
+  $$(".gauge s").forEach(function (s) { s.style.setProperty("--k", Array.prototype.indexOf.call(s.parentNode.children, s)); });
   if (!calm && "IntersectionObserver" in window) {
     var show = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); show.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
     $$("main h2, .night .lead, .type, .steps li, .bill, .incl__pic, .mats li, .life figure, .visit .lead, .form, .place figure, .calc__in, .near .rows").forEach(function (el) {

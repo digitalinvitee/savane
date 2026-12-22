@@ -29,6 +29,7 @@ const head = (title, d, page) => `<!doctype html>
 <meta property="og:description" content="${d}">
 <meta property="og:image" content="https://digitalinvitee.github.io/savane/assets/img/share.jpg">
 <meta property="og:locale" content="${t("ka_GE", "en_GB")}">
+<link rel="canonical" href="${SITE}${en ? "en/" : ""}${page}">
 <link rel="alternate" hreflang="ka" href="${SITE}${page}">
 <link rel="alternate" hreflang="en" href="${SITE}en/${page}">
 <link rel="icon" href="${R}assets/brand/favicon.svg" type="image/svg+xml">
@@ -53,7 +54,12 @@ const header = (plain) => `<a class="skip" href="#main">${t("გადასვ�
   </div>
 </header>`;
 
+/* widths: პატარადან დიდისკენ. sizes ითვალისწინებს, რომ მოჭრილი ფოტო კადრზე ფართოდ იხატება */
+const SIZE = { living: [1600, 901], bedroom: [1600, 901], garden: [1671, 941], terrace: [1400, 788], lounge: [1200, 960] };
+const pic = (img, big, small, alt, sizes, widths) => `<img src="${R}assets/img/${img}-${small}.webp" srcset="${(widths || [small, big]).map((w) => `${R}assets/img/${img}-${w}.webp ${w}w`).join(", ")}" sizes="${sizes || "(min-width:900px) 60vw, 100vw"}" width="${SIZE[img][0]}" height="${SIZE[img][1]}" alt="${alt}" loading="lazy">`;
+
 const form = (title, text, btn, unit) => `<section class="visit" id="viziti">
+  <div class="visit__pic">${pic(unit ? "lounge" : "bedroom", unit ? 1200 : 1600, unit ? 700 : 900, "", "(min-width:900px) 46vw, 100vw")}</div>
   <div class="wrap visit__in">
     <div class="visit__copy">
       <h2${unit ? " data-u-form-title" : ""}>${title}</h2>
@@ -94,8 +100,6 @@ const type = (beds, title, copy) => `<article class="type" data-type="${beds}">
         <button type="button" class="btn btn--line" data-type-go${t(">ნახეთ ბინები</button>\n      </div>", ">See apartments</button>\n      </div>")}
     </article>`;
 const mat = (img, title, copy) => `<li><img src="${R}assets/img/m-${img}-500.webp" width="500" height="500" alt="" loading="lazy"><h3>${title}</h3><p>${copy}</p></li>`;
-/* widths: პატარადან დიდისკენ. sizes ითვალისწინებს, რომ მოჭრილი ფოტო კადრზე ფართოდ იხატება */
-const pic = (img, big, small, alt, sizes, widths) => `<img src="${R}assets/img/${img}-${small}.webp" srcset="${(widths || [small, big]).map((w) => `${R}assets/img/${img}-${w}.webp ${w}w`).join(", ")}" sizes="${sizes || "(min-width:900px) 60vw, 100vw"}" alt="${alt}" loading="lazy">`;
 const bedsButtons = (suffix) => `<button type="button" data-beds="0" ${t("aria-pressed=\"true\">ყველა</button>", "aria-pressed=\"true\">All</button>")}` + [1, 2, 3].map((n) => `<button type="button" data-beds="${n}" aria-pressed="false">${n}${suffix}</button>`).join("");
 
 out("index.html", head(t("SAVANE | ახალი ბინები თბილისში უპროცენტო განვადებით", "SAVANE | New apartments in Tbilisi with interest free payments"), t("გადაიხადეთ 20%, დანარჩენი კი 30 თვეზე გაანაწილეთ ბანკისა და პროცენტის გარეშე. აირჩიეთ ბინა და ნახეთ ფასი, გეგმა და თვიური გადასახადი.", "Pay 20% now and spread the rest over 30 months, with no bank and no interest. Choose an apartment and see its price, floor plan and monthly payment."), "index.html") + `
@@ -124,14 +128,14 @@ ${header()}
 
 <section class="night" id="binebi">
   <div class="wrap night__in">
-    <h2>${t("აირჩიეთ თქვენი ფანჯარა", "Choose your window")}</h2>
-    <p class="lead">${t("სადაც შუქი ანთია, ბინა თავისუფალია. დააჭირეთ და მაშინვე ნახავთ, რა ღირს და რამდენს გადაიხდით თვეში.", "If the light is on, the apartment is available. Tap a window to see its price and your monthly payment.")}</p>
-    <div class="tools">
+    <div class="night__t"><h2>${t("აირჩიეთ თქვენი ფანჯარა", "Choose your window")}</h2>
+    <p class="lead">${t("სადაც შუქი ანთია, ბინა თავისუფალია. დააჭირეთ და მაშინვე ნახავთ, რა ღირს და რამდენს გადაიხდით თვეში.", "If the light is on, the apartment is available. Tap a window to see its price and your monthly payment.")}</p></div>
+    <div class="tools" data-tools>
       <div class="seg seg--dark" role="group" aria-label="${t("საძინებლების რაოდენობა", "Number of bedrooms")}">${bedsButtons(`<span class="wide"> ${t("საძ.", "bed")}</span>`)}</div>
       <label class="${t("tools__b\">ბიუჯეტი ", "tools__b\">Budget ")}<select data-budget></select></label>
+      <p class="count" data-count role="status"></p>
       <div class="seg seg--dark tools__m" role="group" aria-label="${t("როგორ ვაჩვენოთ", "View as")}"><button type="button" data-mode="facade" aria-pressed="true"${t(">ფასადი</button>", ">Façade</button>")}<button type="button" data-mode="3d" aria-pressed="false">3D</button><button type="button" data-mode="list" aria-pressed="false"${t(">სია</button>", ">List</button>")}</div>
     </div>
-    <p class="count" data-count role="status"></p>
   </div>
   <div class="stage" data-stage>
     <div class="wrap stage__f"><div class="floors" data-floors></div></div>
@@ -156,14 +160,12 @@ ${header()}
 </div></section>
 
 <section class="pay" id="gadaxda"><div class="wrap pay__in">
-  <div>
     <h2>${t("იყიდეთ ბანკისა და პროცენტის გარეშე", "Buy with no bank and no interest")}</h2>
     <ol class="steps">
-      <li>${t("<h3>აირჩიეთ ბინა</h3><p>7 დღით უფასოდ შეგინახავთ. ამ დროში მშვიდად მოიფიქრებთ და ოჯახსაც მოეთათბირებით.</p>", "<h3>Choose an apartment</h3><p>We hold it for 7 days free of charge, so you have time to think it over and talk to your family.</p>")}</li>
-      <li>${t("<h3>გადაიხადეთ 20%</h3><p>შეგიძლიათ მეტიც. რაც მეტია პირველი შენატანი, მით ნაკლებს გადაიხდით ყოველთვიურად.</p>", "<h3>Pay 20%</h3><p>You can pay more if you like. The bigger the first payment, the smaller each monthly one.</p>")}</li>
-      <li>${t("<h3>დანარჩენი 30 თვეზე გაანაწილეთ</h3><p>თანხა ყოველთვე ერთნაირია და აღარ გაიზრდება. თუ უფრო გრძელი ვადა გირჩევნიათ, იპოთეკითაც შეგიძლიათ იყიდოთ.</p>", "<h3>Spread the rest over 30 months</h3><p>The amount is the same every month and will not go up. If you prefer a longer term, you can also buy with a mortgage.</p>")}</li>
+      <li><i class="gauge gauge--7" aria-hidden="true">${"<s></s>".repeat(7)}</i>${t("<h3>აირჩიეთ ბინა</h3><p>7 დღით უფასოდ შეგინახავთ. ამ დროში მშვიდად მოიფიქრებთ და ოჯახსაც მოეთათბირებით.</p>", "<h3>Choose an apartment</h3><p>We hold it for 7 days free of charge, so you have time to think it over and talk to your family.</p>")}</li>
+      <li><i class="gauge gauge--20" aria-hidden="true"><s></s></i>${t("<h3>გადაიხადეთ 20%</h3><p>შეგიძლიათ მეტიც. რაც მეტია პირველი შენატანი, მით ნაკლებს გადაიხდით ყოველთვიურად.</p>", "<h3>Pay 20%</h3><p>You can pay more if you like. The bigger the first payment, the smaller each monthly one.</p>")}</li>
+      <li><i class="gauge gauge--30" aria-hidden="true">${"<s></s>".repeat(30)}</i>${t("<h3>დანარჩენი 30 თვეზე გაანაწილეთ</h3><p>თანხა ყოველთვე ერთნაირია და აღარ გაიზრდება. თუ უფრო გრძელი ვადა გირჩევნიათ, იპოთეკითაც შეგიძლიათ იყიდოთ.</p>", "<h3>Spread the rest over 30 months</h3><p>The amount is the same every month and will not go up. If you prefer a longer term, you can also buy with a mortgage.</p>")}</li>
     </ol>
-  </div>
   <div class="bill">
     <p class="bill__t">${t("მაგალითად, <a", "For example, <a")} data-ex-unit href="index.html#binebi"></a></p>
     <dl><div>${t("<dt>ბინის ფასი</dt>", "<dt>Apartment price</dt>")}<dd data-ex-price></dd></div><div>${t("<dt>ახლა იხდით 20%</dt>", "<dt>You pay 20% now</dt>")}<dd data-ex-down></dd></div><div class="bill__big">${t("<dt>შემდეგ 30 თვე</dt>", "<dt>Then for 30 months</dt>")}<dd data-ex-month></dd></div></dl>

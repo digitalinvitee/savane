@@ -11,6 +11,7 @@
 <meta property="og:description" content="გადაიხადეთ 20%, დანარჩენი კი 30 თვეზე გაანაწილეთ ბანკისა და პროცენტის გარეშე. აირჩიეთ ბინა და ნახეთ ფასი, გეგმა და თვიური გადასახადი.">
 <meta property="og:image" content="https://digitalinvitee.github.io/savane/assets/img/share.jpg">
 <meta property="og:locale" content="ka_GE">
+<link rel="canonical" href="https://digitalinvitee.github.io/savane/index.html">
 <link rel="alternate" hreflang="ka" href="https://digitalinvitee.github.io/savane/index.html">
 <link rel="alternate" hreflang="en" href="https://digitalinvitee.github.io/savane/en/index.html">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
@@ -57,14 +58,14 @@
 
 <section class="night" id="binebi">
   <div class="wrap night__in">
-    <h2>აირჩიეთ თქვენი ფანჯარა</h2>
-    <p class="lead">სადაც შუქი ანთია, ბინა თავისუფალია. დააჭირეთ და მაშინვე ნახავთ, რა ღირს და რამდენს გადაიხდით თვეში.</p>
-    <div class="tools">
+    <div class="night__t"><h2>აირჩიეთ თქვენი ფანჯარა</h2>
+    <p class="lead">სადაც შუქი ანთია, ბინა თავისუფალია. დააჭირეთ და მაშინვე ნახავთ, რა ღირს და რამდენს გადაიხდით თვეში.</p></div>
+    <div class="tools" data-tools>
       <div class="seg seg--dark" role="group" aria-label="საძინებლების რაოდენობა"><button type="button" data-beds="0" aria-pressed="true">ყველა</button><button type="button" data-beds="1" aria-pressed="false">1<span class="wide"> საძ.</span></button><button type="button" data-beds="2" aria-pressed="false">2<span class="wide"> საძ.</span></button><button type="button" data-beds="3" aria-pressed="false">3<span class="wide"> საძ.</span></button></div>
       <label class="tools__b">ბიუჯეტი <select data-budget></select></label>
+      <p class="count" data-count role="status"></p>
       <div class="seg seg--dark tools__m" role="group" aria-label="როგორ ვაჩვენოთ"><button type="button" data-mode="facade" aria-pressed="true">ფასადი</button><button type="button" data-mode="3d" aria-pressed="false">3D</button><button type="button" data-mode="list" aria-pressed="false">სია</button></div>
     </div>
-    <p class="count" data-count role="status"></p>
   </div>
   <div class="stage" data-stage>
     <div class="wrap stage__f"><div class="floors" data-floors></div></div>
@@ -113,14 +114,12 @@
 </div></section>
 
 <section class="pay" id="gadaxda"><div class="wrap pay__in">
-  <div>
     <h2>იყიდეთ ბანკისა და პროცენტის გარეშე</h2>
     <ol class="steps">
-      <li><h3>აირჩიეთ ბინა</h3><p>7 დღით უფასოდ შეგინახავთ. ამ დროში მშვიდად მოიფიქრებთ და ოჯახსაც მოეთათბირებით.</p></li>
-      <li><h3>გადაიხადეთ 20%</h3><p>შეგიძლიათ მეტიც. რაც მეტია პირველი შენატანი, მით ნაკლებს გადაიხდით ყოველთვიურად.</p></li>
-      <li><h3>დანარჩენი 30 თვეზე გაანაწილეთ</h3><p>თანხა ყოველთვე ერთნაირია და აღარ გაიზრდება. თუ უფრო გრძელი ვადა გირჩევნიათ, იპოთეკითაც შეგიძლიათ იყიდოთ.</p></li>
+      <li><i class="gauge gauge--7" aria-hidden="true"><s></s><s></s><s></s><s></s><s></s><s></s><s></s></i><h3>აირჩიეთ ბინა</h3><p>7 დღით უფასოდ შეგინახავთ. ამ დროში მშვიდად მოიფიქრებთ და ოჯახსაც მოეთათბირებით.</p></li>
+      <li><i class="gauge gauge--20" aria-hidden="true"><s></s></i><h3>გადაიხადეთ 20%</h3><p>შეგიძლიათ მეტიც. რაც მეტია პირველი შენატანი, მით ნაკლებს გადაიხდით ყოველთვიურად.</p></li>
+      <li><i class="gauge gauge--30" aria-hidden="true"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></i><h3>დანარჩენი 30 თვეზე გაანაწილეთ</h3><p>თანხა ყოველთვე ერთნაირია და აღარ გაიზრდება. თუ უფრო გრძელი ვადა გირჩევნიათ, იპოთეკითაც შეგიძლიათ იყიდოთ.</p></li>
     </ol>
-  </div>
   <div class="bill">
     <p class="bill__t">მაგალითად, <a data-ex-unit href="index.html#binebi"></a></p>
     <dl><div><dt>ბინის ფასი</dt><dd data-ex-price></dd></div><div><dt>ახლა იხდით 20%</dt><dd data-ex-down></dd></div><div class="bill__big"><dt>შემდეგ 30 თვე</dt><dd data-ex-month></dd></div></dl>
@@ -129,7 +128,7 @@
 </div></section>
 
 <section class="incl"><div class="wrap">
-  <div class="incl__pic"><img src="assets/img/living-900.webp" srcset="assets/img/living-900.webp 900w, assets/img/living-1600.webp 1600w" sizes="100vw" alt="მისაღები ოთახი იატაკიდან ჭერამდე ფანჯრებით და ხედით მთაწმინდაზე" loading="lazy"></div>
+  <div class="incl__pic"><img src="assets/img/living-900.webp" srcset="assets/img/living-900.webp 900w, assets/img/living-1600.webp 1600w" sizes="100vw" width="1600" height="901" alt="მისაღები ოთახი იატაკიდან ჭერამდე ფანჯრებით და ხედით მთაწმინდაზე" loading="lazy"></div>
   <div class="incl__b">
     <h2>რემონტი უკვე ფასშია</h2>
     <ul class="mats">
@@ -144,13 +143,14 @@
 <section class="life" id="sivrceebi"><div class="wrap">
   <h2>რაც ბინასთან ერთად მოგყვებათ</h2>
   <div class="life__g">
-    <figure class="life__a"><img src="assets/img/garden-1100.webp" srcset="assets/img/garden-1100.webp 1100w, assets/img/garden-1671.webp 1671w, assets/img/garden-2400.webp 2400w" sizes="(min-width:1280px) 1240px, (min-width:900px) 98vw, 120vw" alt="განათებული ბაღი ბილიკებითა და დასაჯდომებით" loading="lazy"><figcaption><h3>ეზო მანქანების გარეშე</h3><p>პარკინგი მიწის ქვეშაა. ბავშვები ეზოში თამაშობენ, თქვენ კი მშვიდად ხართ.</p></figcaption></figure>
-    <figure><img src="assets/img/terrace-800.webp" srcset="assets/img/terrace-800.webp 800w, assets/img/terrace-1400.webp 1400w" sizes="(min-width:900px) 46vw, 120vw" alt="სახურავის ტერასა დივნებით და ქალაქის ხედით" loading="lazy"><figcaption><h3>ტერასა სახურავზე</h3><p>დაპატიჟეთ მეგობრები და სუფრა ქალაქის თავზე გაშალეთ.</p></figcaption></figure>
-    <figure><img src="assets/img/lounge-700.webp" srcset="assets/img/lounge-700.webp 700w, assets/img/lounge-1200.webp 1200w" sizes="(min-width:900px) 46vw, 120vw" alt="ლაუნჯი ბიბლიოთეკით და ბუხრით" loading="lazy"><figcaption><h3>ლაუნჯი და ბიბლიოთეკა</h3><p>იმუშავეთ ბუხართან, როცა შინ ხმაურია.</p></figcaption></figure>
+    <figure class="life__a"><img src="assets/img/garden-1100.webp" srcset="assets/img/garden-1100.webp 1100w, assets/img/garden-1671.webp 1671w, assets/img/garden-2400.webp 2400w" sizes="(min-width:1280px) 1240px, (min-width:900px) 98vw, 120vw" width="1671" height="941" alt="განათებული ბაღი ბილიკებითა და დასაჯდომებით" loading="lazy"><figcaption><h3>ეზო მანქანების გარეშე</h3><p>პარკინგი მიწის ქვეშაა. ბავშვები ეზოში თამაშობენ, თქვენ კი მშვიდად ხართ.</p></figcaption></figure>
+    <figure><img src="assets/img/terrace-800.webp" srcset="assets/img/terrace-800.webp 800w, assets/img/terrace-1400.webp 1400w" sizes="(min-width:900px) 46vw, 120vw" width="1400" height="788" alt="სახურავის ტერასა დივნებით და ქალაქის ხედით" loading="lazy"><figcaption><h3>ტერასა სახურავზე</h3><p>დაპატიჟეთ მეგობრები და სუფრა ქალაქის თავზე გაშალეთ.</p></figcaption></figure>
+    <figure><img src="assets/img/lounge-700.webp" srcset="assets/img/lounge-700.webp 700w, assets/img/lounge-1200.webp 1200w" sizes="(min-width:900px) 46vw, 120vw" width="1200" height="960" alt="ლაუნჯი ბიბლიოთეკით და ბუხრით" loading="lazy"><figcaption><h3>ლაუნჯი და ბიბლიოთეკა</h3><p>იმუშავეთ ბუხართან, როცა შინ ხმაურია.</p></figcaption></figure>
   </div>
 </div></section>
 
 <section class="visit" id="viziti">
+  <div class="visit__pic"><img src="assets/img/bedroom-900.webp" srcset="assets/img/bedroom-900.webp 900w, assets/img/bedroom-1600.webp 1600w" sizes="(min-width:900px) 46vw, 100vw" width="1600" height="901" alt="" loading="lazy"></div>
   <div class="wrap visit__in">
     <div class="visit__copy">
       <h2>ნახეთ საკუთარი თვალით</h2>

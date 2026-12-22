@@ -499,22 +499,31 @@ function greenery(pots) {
   const tree = (x, z, h, tone, cards, y0) => {
     y0 = y0 || 0; const fork = y0 + h * 0.34;
     A.set(x, y0, z); B.set(x + (rnd() - 0.5) * 0.3, fork, z + (rnd() - 0.5) * 0.3); limb(wood, A, B, h * 0.026, h * 0.018, BARK);
-    const trunk = B.clone(), blobs = 11;
+    /* ვარჯი სხვადასხვა ზომის გუნდებისგან: ქვემოთ განიერი, ზემოთ ვიწრო, ყოველ ხეს თავისი ტონი აქვს */
+    const trunk = B.clone(), blobs = 17, hue = 0.88 + rnd() * 0.24, gold = (rnd() - 0.35) * 0.12, lean = rnd() * 6.28;
     for (let b = 0; b < blobs; b++) {
-      const a = b * 2.4 + x, r = b ? h * (0.13 + 0.14 * rnd()) : 0, cy = y0 + h * (0.5 + 0.32 * rnd()) + (b ? 0 : h * 0.06), R = h * (0.13 + 0.07 * rnd());
-      B.set(x + Math.cos(a) * r, cy, z + Math.sin(a) * r); limb(wood, trunk, B, h * 0.011, h * 0.004, BARK);
+      const v = b / (blobs - 1), a = b * 2.4 + lean, spread = Math.sin((0.2 + v * 0.75) * Math.PI) * 0.3 * (0.6 + rnd() * 0.55), r = h * spread, cy = y0 + h * (0.4 + 0.5 * v + (rnd() - 0.5) * 0.07), R = h * (0.075 + 0.075 * rnd()) * (1.15 - v * 0.35), blob = hue * (0.9 + rnd() * 0.2);
+      B.set(x + Math.cos(a) * r, cy, z + Math.sin(a) * r); if (b % 2) limb(wood, trunk, B, h * 0.01, h * 0.003, BARK);
       for (let i = 0; i < cards; i++) {
-        const u = rnd() * 2 - 1, t = rnd() * 6.28, p = Math.sqrt(1 - u * u), d = R * (0.55 + 0.5 * rnd()), lx = B.x + p * Math.cos(t) * d, ly = cy + u * d * 0.85, lz = B.z + p * Math.sin(t) * d;
-        q.set(lx - x, (ly - y0 - h * 0.55) * 1.1, lz - z).normalize(); const k = 0.62 + 0.38 * Math.max(0, q.y * 0.6 + 0.4);
-        leaf(lx, ly, lz, h * 0.15, q.x, q.y + 0.25, q.z, tone[0] * k, tone[1] * k, tone[2] * k);
+        const u = rnd() * 2 - 1, t = rnd() * 6.28, p = Math.sqrt(1 - u * u), d = R * (0.5 + 0.75 * rnd()), lx = B.x + p * Math.cos(t) * d * 1.15, ly = cy + u * d * 0.8, lz = B.z + p * Math.sin(t) * d * 1.15;
+        q.set(lx - x, (ly - y0 - h * 0.55) * 1.1, lz - z); const deep = Math.min(1, q.length() / (h * 0.32)); q.normalize();
+        q.set(q.x + p * Math.cos(t) * 0.7, q.y + u * 0.7, q.z + p * Math.sin(t) * 0.7).normalize();
+        const k = blob * (0.42 + 0.38 * deep + 0.2 * Math.max(0, u));
+        leaf(lx, ly, lz, h * 0.092, q.x, q.y + 0.2, q.z, (tone[0] + gold) * k, tone[1] * k, tone[2] * k);
       }
     }
   };
-  const full = small ? 40 : 78;
+  const full = small ? 34 : 64;
   pots.forEach(([x, z]) => tree(x, z, 3.6, SAGE, full * 0.6, 0.6));
   [[-26, 15, 7], [26.5, 14, 7.4], [-30, 2, 8], [30.5, -1, 7.6], [-28, -14, 8], [28, -14, 8.4], [-12.5, 23, 5.4], [12.5, 23.5, 5.6], [-22, 26, 6.6], [22, 25, 6.4]].forEach(([x, z, h], i) => tree(x, z, h, i % 3 ? OLIVE : SAGE, full));
   /* შორეული ხეები პანორამის ბუჩქებს უერთდება */
   for (let i = 0; i < 34; i++) { const a = i / 34 * 6.2832 + rnd() * 0.12, r = 42 + rnd() * 15; if (Math.abs(Math.sin(a) * r) < 9 && Math.cos(a) > 0) continue; tree(Math.sin(a) * r, Math.cos(a) * r, 5.5 + rnd() * 3.5, i % 2 ? DEEP : OLIVE, full * 0.42); }
+
+  /* ბუჩქების გუნდები ხეებთან, რომ გაზონი ცარიელი არ დარჩეს */
+  [[-26, 14, 5], [27, 13, 5], [-31, 1, 6], [31, -2, 6], [-23, 26, 5], [23, 25, 5], [36, 14, 7], [-37, 12, 7], [35, 28, 6], [-35, 27, 6], [30, -15, 6], [-30, -16, 6], [44, 2, 8], [-45, -2, 8], [18, -24, 8], [-16, -25, 8], [2, -28, 8], [40, -18, 8], [-40, -20, 8]].forEach(([x, z, w], i) => {
+    const a = rnd() * 3.14, dx = Math.cos(a) * w / 2, dz = Math.sin(a) * w / 2;
+    hedge(x - dx, z - dz, x + dx, z + dz, 0.9 + rnd() * 0.7, 3, 0.85, i % 2 ? DEEP : SAGE, i % 3 === 0 ? LAV : i % 3 === 1 ? STRAW : WHITE);
+  });
 
   const geo = new THREE.BufferGeometry();
   [["position", P, 3], ["normal", N, 3], ["uv", U, 2], ["color", C, 3]].forEach(([n, a, s]) => geo.setAttribute(n, new THREE.Float32BufferAttribute(a, s))); geo.setIndex(I);
