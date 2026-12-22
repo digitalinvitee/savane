@@ -58,6 +58,10 @@ const header = (plain) => `<a class="skip" href="#main">${t("გადასვ�
 const SIZE = { living: [1600, 901], bedroom: [1600, 901], garden: [1671, 941], terrace: [1400, 788], lounge: [1200, 960] };
 const pic = (img, big, small, alt, sizes, widths) => `<img src="${R}assets/img/${img}-${small}.webp" srcset="${(widths || [small, big]).map((w) => `${R}assets/img/${img}-${w}.webp ${w}w`).join(", ")}" sizes="${sizes || "(min-width:900px) 60vw, 100vw"}" width="${SIZE[img][0]}" height="${SIZE[img][1]}" alt="${alt}" loading="lazy">`;
 
+/* გადახდის სამი კადრი: ფასადი, ლობი და ბინა. წყარო: assets/images */
+const PAY = [[757, 1024], [696, 941], [1120, 1303]];
+const payPic = (n) => `<img src="${R}assets/img/pay-${n}-l.webp" srcset="${R}assets/img/pay-${n}-s.webp 560w, ${R}assets/img/pay-${n}-l.webp ${PAY[n - 1][0]}w" sizes="(min-width:900px) 40vw, 100vw" width="${PAY[n - 1][0]}" height="${PAY[n - 1][1]}" alt="" loading="lazy">`;
+
 const form = (title, text, btn, unit) => `<section class="visit" id="viziti">
   <div class="visit__pic">${pic(unit ? "lounge" : "bedroom", unit ? 1200 : 1600, unit ? 700 : 900, "", "(min-width:900px) 46vw, 100vw")}</div>
   <div class="wrap visit__in">
@@ -159,21 +163,16 @@ ${header()}
   </div>
 </div></section>
 
-<section class="pay" id="gadaxda"><div class="wrap pay__in">
+<section class="pay" id="gadaxda"><div class="wrap">
+  <div class="pay__t">
     <h2>${t("იყიდეთ ბანკისა და პროცენტის გარეშე", "Buy with no bank and no interest")}</h2>
-    <ol class="steps">
-      <li>${t("<h3>აირჩიეთ ბინა</h3><p>7 დღით უფასოდ შეგინახავთ. ამ დროში მშვიდად მოიფიქრებთ და ოჯახსაც მოეთათბირებით.</p>", "<h3>Choose an apartment</h3><p>We hold it for 7 days free of charge, so you have time to think it over and talk to your family.</p>")}</li>
-      <li>${t("<h3>გადაიხადეთ 20%</h3><p>შეგიძლიათ მეტიც. რაც მეტია პირველი შენატანი, მით ნაკლებს გადაიხდით ყოველთვიურად.</p>", "<h3>Pay 20%</h3><p>You can pay more if you like. The bigger the first payment, the smaller each monthly one.</p>")}</li>
-      <li>${t("<h3>დანარჩენი 30 თვეზე გაანაწილეთ</h3><p>თანხა ყოველთვე ერთნაირია და აღარ გაიზრდება. თუ უფრო გრძელი ვადა გირჩევნიათ, იპოთეკითაც შეგიძლიათ იყიდოთ.</p>", "<h3>Spread the rest over 30 months</h3><p>The amount is the same every month and will not go up. If you prefer a longer term, you can also buy with a mortgage.</p>")}</li>
-    </ol>
-  <div class="bill">
-    <div class="bill__plan" data-ex-plan></div>
-    <div class="bill__in">
-    <p class="bill__t">${t("მაგალითად, <a", "For example, <a")} data-ex-unit href="index.html#binebi"></a></p>
-    <dl><div>${t("<dt>ბინის ფასი</dt>", "<dt>Apartment price</dt>")}<dd data-ex-price></dd></div><div>${t("<dt>ახლა იხდით 20%</dt>", "<dt>You pay 20% now</dt>")}<dd data-ex-down></dd></div><div class="bill__big">${t("<dt>შემდეგ 30 თვე</dt>", "<dt>Then for 30 months</dt>")}<dd data-ex-month></dd></div></dl>
-    <p>${t("სხვა თანხა გირჩევნიათ? გახსენით ნებისმიერი თავისუფალი ბინა და შენატანიც და ვადაც თქვენს ბიუჯეტს მოარგეთ.", "Prefer a different amount? Open any available apartment and set the first payment and the term to suit your budget.")}</p>
-    </div>
+    <div class="pay__ex"><p>${t("მაგალითად, <a", "For example, <a")} data-ex-unit href="index.html#binebi"></a></p><p>${t("სხვა თანხა გირჩევნიათ? გახსენით ნებისმიერი თავისუფალი ბინა და შენატანიც და ვადაც თქვენს ბიუჯეტს მოარგეთ.", "Prefer a different amount? Open any available apartment and set the first payment and the term to suit your budget.")}</p></div>
   </div>
+  <ol class="steps">
+    <li><div class="steps__pic">${payPic(1)}<dl>${t("<dt>ბინის ფასი</dt>", "<dt>Apartment price</dt>")}<dd data-ex-price></dd></dl></div><div class="steps__b">${t("<h3>აირჩიეთ ბინა</h3><p>7 დღით უფასოდ შეგინახავთ. ამ დროში მშვიდად მოიფიქრებთ და ოჯახსაც მოეთათბირებით.</p>", "<h3>Choose an apartment</h3><p>We hold it for 7 days free of charge, so you have time to think it over and talk to your family.</p>")}</div></li>
+    <li><div class="steps__pic">${payPic(2)}<dl>${t("<dt>ახლა იხდით 20%</dt>", "<dt>You pay 20% now</dt>")}<dd data-ex-down></dd></dl></div><div class="steps__b">${t("<h3>გადაიხადეთ 20%</h3><p>შეგიძლიათ მეტიც. რაც მეტია პირველი შენატანი, მით ნაკლებს გადაიხდით ყოველთვიურად.</p>", "<h3>Pay 20%</h3><p>You can pay more if you like. The bigger the first payment, the smaller each monthly one.</p>")}</div></li>
+    <li><div class="steps__pic">${payPic(3)}<dl>${t("<dt>შემდეგ 30 თვე</dt>", "<dt>Then for 30 months</dt>")}<dd data-ex-month></dd></dl></div><div class="steps__b">${t("<h3>დანარჩენი 30 თვეზე გაანაწილეთ</h3><p>თანხა ყოველთვე ერთნაირია და აღარ გაიზრდება. თუ უფრო გრძელი ვადა გირჩევნიათ, იპოთეკითაც შეგიძლიათ იყიდოთ.</p>", "<h3>Spread the rest over 30 months</h3><p>The amount is the same every month and will not go up. If you prefer a longer term, you can also buy with a mortgage.</p>")}</div></li>
+  </ol>
 </div></section>
 
 <section class="incl"><div class="wrap">

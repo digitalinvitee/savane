@@ -119,7 +119,6 @@
     var low = cheapest(units.filter(free));
     $$("[data-from]").forEach(function (el) { el.setAttribute("data-usd", low.price); });
     var down = low.price * C.PLAN.MIN_DOWN / 100;
-    $("[data-ex-plan]").innerHTML = planHTML(low.bedrooms);
     $("[data-ex-unit]").textContent = flat(low) + ", " + area(low.area);
     $("[data-ex-unit]").href = link(low);
     $("[data-ex-price]").setAttribute("data-usd", low.price);
@@ -382,7 +381,7 @@
   paintMoney();
   if (!calm && "IntersectionObserver" in window) {
     var show = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); show.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
-    $$("main h2, .night .lead, .type, .steps li, .bill, .incl__pic, .mats li, .life figure, .visit .lead, .form, .place figure, .calc__in, .near .rows").forEach(function (el) {
+    $$("main h2, .night .lead, .type, .pay__ex, .steps li, .incl__pic, .mats li, .life figure, .visit .lead, .form, .place figure, .calc__in, .near .rows").forEach(function (el) {
       if (el.getBoundingClientRect().top < innerHeight) return;
       var i = Array.prototype.indexOf.call(el.parentNode.children, el);
       el.classList.add("rv"); el.style.setProperty("--i", el.matches("li,.type,figure") ? i : 0); show.observe(el);
