@@ -109,23 +109,23 @@ const type = (beds, title, copy) => `<article class="type" data-type="${beds}">
     </article>`;
 /* ერთი ფოტო ოთხივე მასალით: --x და --y აჩვენებს, სად დევს ნიმუში */
 const AT = { glass: "--x:-21%;--y:-69%", oak: "--x:-62%;--y:-33%", marble: "--x:-36%;--y:-42%", travertine: "--x:-21%;--y:-31%" };
-const board = (sizes) => `<img src="${R}assets/img/board-900.webp" srcset="${R}assets/img/board-900.webp 900w, ${R}assets/img/board-1670.webp 1670w, ${R}assets/img/board-2800.webp 2800w" sizes="${sizes}" width="1670" height="942" alt="" loading="lazy">`;
+const board = (sizes) => `<img src="${R}assets/img/board-900.webp" srcset="${R}assets/img/board-900.webp 900w, ${R}assets/img/board-1670.webp 1672w, ${R}assets/img/board-2800.webp 2800w" sizes="${sizes}" width="1670" height="942" alt="" loading="lazy">`;
 /* მთავარი ხედი ავსებს ეკრანს, ამიტომ მისი სიგანე სიმაღლეზეცაა დამოკიდებული */
-const PHONE = `${R}assets/img/view-phone.webp 850w, ${R}assets/img/view-phone-1600.webp 1600w`, PHONE_AT = "max(100vw, 72svh)";
-const VIEW = `${R}assets/img/view-1670.webp 1670w, ${R}assets/img/view-2800.webp 2800w`, VIEW_AT = "max(100vw, 178svh)";
+const PHONE = `${R}assets/img/cover-phone.webp 850w, ${R}assets/img/cover-phone-1600.webp 1600w`, PHONE_AT = "max(100vw, 56svh)";
+const VIEW = `${R}assets/img/cover-1672.webp 1672w, ${R}assets/img/cover-2800.webp 2800w`, VIEW_AT = "max(100vw, 178svh)";
 const mat = (img, title, copy) => `<li style="${AT[img]}"><span class="board">${board("120px")}</span><h3>${title}</h3><p>${copy}</p></li>`;
 const bedsButtons = (suffix) => `<button type="button" data-beds="0" ${t("aria-pressed=\"true\">ყველა</button>", "aria-pressed=\"true\">All</button>")}` + [1, 2, 3].map((n) => `<button type="button" data-beds="${n}" aria-pressed="false">${n}${suffix}</button>`).join("");
 
 out("index.html", head(t("SAVANE | ახალი ბინები თბილისში უპროცენტო განვადებით", "SAVANE | New apartments in Tbilisi with interest free payments"), t("გადაიხადეთ 20%, დანარჩენი კი 30 თვეზე გაანაწილეთ ბანკისა და პროცენტის გარეშე. აირჩიეთ ბინა და ნახეთ ფასი, გეგმა და თვიური გადასახადი.", "Pay 20% now and spread the rest over 30 months, with no bank and no interest. Choose an apartment and see its price, floor plan and monthly payment."), "index.html") + `
-<link rel="preload" as="image" href="${R}assets/img/view-phone.webp" imagesrcset="${PHONE}" imagesizes="${PHONE_AT}" media="(max-width:699px)">
-<link rel="preload" as="image" href="${R}assets/img/view-1670.webp" imagesrcset="${VIEW}" imagesizes="${VIEW_AT}" media="(min-width:700px)">
+<link rel="preload" as="image" href="${R}assets/img/cover-phone.webp" imagesrcset="${PHONE}" imagesizes="${PHONE_AT}" media="(max-width:699px)">
+<link rel="preload" as="image" href="${R}assets/img/cover-1672.webp" imagesrcset="${VIEW}" imagesizes="${VIEW_AT}" media="(min-width:700px)">
 <script type="importmap">{"imports":{"three":"${R || "./"}assets/vendor/three/three.module.min.js","three/addons/controls/":"${R || "./"}assets/vendor/three/"}}</script>
 </head>
 <body>
 ${header()}
 <main id="main">
 <section class="hero" data-bar-after>
-  <picture class="hero__pic"><source media="(max-width:699px)" srcset="${PHONE}" sizes="${PHONE_AT}"><img src="${R}assets/img/view-1670.webp" srcset="${VIEW}" sizes="${VIEW_AT}" width="1670" height="941" alt="${t("ხედი აივნიდან საღამოს თბილისზე: ნარიყალა, მტკვარი და მთაწმინდა", "Evening view of Tbilisi from a balcony: Narikala fortress, the Mtkvari river and Mtatsminda")}" fetchpriority="high"></picture>
+  <picture class="hero__pic"><source media="(max-width:699px)" srcset="${PHONE}" sizes="${PHONE_AT}"><img src="${R}assets/img/cover-1672.webp" srcset="${VIEW}" sizes="${VIEW_AT}" width="1672" height="941" alt="${t("შენობა საღამოს, უკან თბილისი და მთაწმინდა", "The building at dusk with Tbilisi and Mtatsminda behind it")}" fetchpriority="high"></picture>
   <div class="wrap hero__in">
     <h1>${t("ახალი სახლი თბილისის ხედით", "A new home with a view of Tbilisi")}</h1>
     <div class="offer">
