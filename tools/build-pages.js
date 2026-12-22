@@ -10,7 +10,7 @@ fs.mkdirSync(path.join(__dirname, "..", "en"), { recursive: true });
 const en = lang === "en", t = (a, b) => (en ? b : a), R = en ? "../" : "";
 const out = (name, html) => fs.writeFileSync(path.join(__dirname, "..", en ? "en" : "", name), html);
 
-const mark = '<svg class="logo__m" viewBox="0 0 44 48" aria-hidden="true"><path fill="currentColor" d="M4 0h40v7H11v13h29v28H0v-7h33V27H4z"/><path fill="#FFB950" d="M18 10h15v10H18z"/></svg>';
+const mark = '<svg class="logo__m" viewBox="0 0 44 48" aria-hidden="true"><path fill="currentColor" d="M4 0h40v7H11v13h29v28H0v-7h33V27H4z"/><path fill="#A58D6A" d="M18 10h15v10H18z"/></svg>';
 const word = '<svg class="logo__w" viewBox="0 0 137 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M14.5 4.6C13 2.4 10.700 1.250 8 1.250 4.400 1.250 1.900 3.200 1.900 6.100c0 3.300 2.800 4.500 6.400 5.500 3.900 1.100 6.900 2.500 6.900 6 0 3.100-2.800 5.150-6.700 5.150-3.100 0-5.700-1.300-7.300-3.750M22.500 24 32 1.500 41.500 24M25.800 16.500h12.400M46 0l9.500 22.500L65 0M69.500 24 79 1.500 88.500 24M72.800 16.500h12.400M97 24V2l16.500 20V0M136 1.250h-13.500v21.500H136M122.500 11.700h11.800"/></svg>';
 const logo = `<a class="logo" href="index.html" aria-label="${t("SAVANE, მთავარი გვერდი", "SAVANE, home page")}">${mark}${word}</a>`;
 /* მისამართები js/config.js-შია. სანამ ცარიელია, იკონი ჩანს, მაგრამ ბმული არ არის. */
@@ -23,7 +23,7 @@ const head = (title, d, page) => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${d}">
-<meta name="theme-color" content="#1B2238">
+<meta name="theme-color" content="#292D29">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${d}">
@@ -37,7 +37,7 @@ const head = (title, d, page) => `<!doctype html>
 <link rel="stylesheet" href="${R}css/site.css">`;
 
 const header = (plain) => `<a class="skip" href="#main">${t("გადასვლა შინაარსზე", "Skip to content")}</a>
-<header class="head${plain ? " head--plain" : ""}">
+<header data-head class="head${plain ? " head--plain" : ""}">
   <div class="wrap head__in">
     ${logo}
     <nav id="nav" class="nav" aria-label="${t("მთავარი მენიუ", "Main menu")}">
@@ -101,7 +101,7 @@ const bedsButtons = (suffix) => `<button type="button" data-beds="0" ${t("aria-p
 out("index.html", head(t("SAVANE | ახალი ბინები თბილისში უპროცენტო განვადებით", "SAVANE | New apartments in Tbilisi with interest free payments"), t("გადაიხადეთ 20%, დანარჩენი კი 30 თვეზე გაანაწილეთ ბანკისა და პროცენტის გარეშე. აირჩიეთ ბინა და ნახეთ ფასი, გეგმა და თვიური გადასახადი.", "Pay 20% now and spread the rest over 30 months, with no bank and no interest. Choose an apartment and see its price, floor plan and monthly payment."), "index.html") + `
 <link rel="preload" as="image" href="${R}assets/img/view-phone.webp" media="(max-width:699px)">
 <link rel="preload" as="image" href="${R}assets/img/view-1670.webp" media="(min-width:700px)">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"${R || "./"}assets/vendor/three/three.module.min.js","three/addons/controls/":"${R || "./"}assets/vendor/three/"}}</script>
 </head>
 <body>
 ${header()}
@@ -134,8 +134,9 @@ ${header()}
     <p class="count" data-count role="status"></p>
   </div>
   <div class="stage" data-stage>
+    <div class="wrap stage__f"><div class="floors" data-floors></div></div>
     <div data-pane="facade" class="scene"><div class="tower" data-tower></div></div>
-    <div data-pane="3d" class="viewer" hidden><div class="viewer__c" data-viewer-canvas></div><div class="viewer__l" data-viewer-labels></div><p class="viewer__n" data-viewer-note>${t("შენობა იტვირთება", "Loading the building")}</p><p class="viewer__h">${t("მოატრიალეთ შენობა და დააჭირეთ ფანჯარას", "Turn the building and tap a window")}</p></div>
+    <div data-pane="3d" class="viewer" hidden><div class="viewer__c" data-viewer-canvas></div><div class="viewer__l" data-viewer-labels></div><p class="viewer__n" data-viewer-note>${t("შენობა იტვირთება", "Loading the building")}</p><div class="viewer__z"><button type="button" data-cam="in" aria-label="${t("მიახლოება", "Zoom in")}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button><button type="button" data-cam="out" aria-label="${t("დაშორება", "Zoom out")}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><button type="button" data-cam="left" aria-label="${t("მარცხნივ მოტრიალება", "Turn left")}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><button type="button" data-cam="right" aria-label="${t("მარჯვნივ მოტრიალება", "Turn right")}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button><button type="button" data-cam="home" aria-label="${t("საწყისი ხედი", "Reset view")}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.500 9.500 10 4l6.500 5.500M5.500 8.500V16h9V8.500"/></svg></button></div><p class="viewer__h">${t("მოატრიალეთ შენობა და დააჭირეთ ფანჯარას", "Turn the building and tap a window")}</p></div>
     <div data-pane="list" class="wrap listing" hidden><ul class="rows rows--dark" data-list></ul></div>
     <div class="wrap stage__c"><aside class="card" data-card aria-live="polite"></aside></div>
   </div>

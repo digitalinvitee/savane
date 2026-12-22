@@ -12,7 +12,17 @@ node serve.js
 
 Then open http://localhost:5173.
 
-The 3D explorer must be served over http. If you open `index.html` straight from disk, the browser blocks the model file, and the explorer switches to its 2D building view with a short note. Three.js is loaded from jsDelivr (pinned to r160) through the import map in `index.html`, so the 3D view also needs a connection.
+The 3D view must be served over http. If you open `index.html` straight from disk, the browser blocks the module and the façade and list views remain usable. Three.js r160 is self-hosted in `assets/vendor/three/`.
+
+## How the live pages are built
+
+- `tools/build-pages.js` generates `index.html`, `bina.html` and their `en/` versions. Edit text there, then run `node tools/build-pages.js`. Do not edit the HTML by hand.
+- `css/site.css` holds the design system. The palette is at the top: stone, sand, olive, charcoal, bronze.
+- `js/app.js` runs both pages: filters, floor selector, façade, list, apartment card, calculator and form.
+- `js/tower3d.js` is the 3D building. On desktop it loads when the section is near the viewport and replaces the façade once ready. On phones, with data saver or with reduced motion it loads only when "3D" is pressed.
+- `tools/grade-assets.py` prepares `facade-*`, `glazing-*`, `sky-*` and `travertine-512` in `assets/img` from the original renders. Run it only when a source image changes.
+
+The sections below describe the previous version of the site and the files kept from it.
 
 ## Page structure
 

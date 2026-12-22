@@ -71,7 +71,7 @@
   var SLABS = [970, 862, 754, 647, 539, 431, 322, 213, 99];
   function facade(host, opts) {
     var pc = function (v, all) { return (v / all * 100).toFixed(3) + "%"; };
-    var html = '<div class="photo"><img src="' + IMG + 'tower-off-1000.webp" srcset="' + IMG + 'tower-off-1000.webp 1000w, ' + IMG + 'tower-off-1536.webp 1536w" sizes="(min-width:700px) 1100px, 125vw" width="1536" height="1132" alt=""' + (opts.mini ? ' loading="lazy"' : "") + ">";
+    var html = '<div class="photo"><img src="' + IMG + 'facade-off-1000.webp" srcset="' + IMG + 'facade-off-1000.webp 1000w, ' + IMG + 'facade-off-1536.webp 1536w" sizes="(min-width:700px) 1100px, 125vw" width="1536" height="1132" alt=""' + (opts.mini ? ' loading="lazy"' : "") + ">";
     D.FLOORS.slice().reverse().forEach(function (f) {
       var top = SLABS[f.floor], h = SLABS[f.floor - 1] - top;
       html += '<div role="group" aria-label="' + floorName(f.floor) + '"><span class="photo__n" aria-hidden="true" style="top:' + pc(top + h / 2, PHOTO[1]) + '">' + f.floor + "</span>" + f.units.map(function (u, i) {
@@ -101,10 +101,10 @@
 
   /* ---- მთავარი გვერდი ---- */
   function home() {
-    var st = { beds: 0, max: 0, unit: null, mode: "facade" };
+    var st = { beds: 0, max: 0, floor: 0, unit: null, mode: "facade" };
     var match = function (u) { return (!st.beds || u.bedrooms === st.beds) && (!st.max || u.price <= st.max); };
     var found = function () { return units.filter(function (u) { return free(u) && match(u); }); };
-    var tower = $("[data-tower]"), card = $("[data-card]"), api3d = null, requested = false;
+    var tower = $("[data-tower]"), card = $("[data-card]"), api3d = null, requested = false, entered = false, chosen = false;
 
     facade(tower, {});
     $$("[data-type]").forEach(function (box) {
@@ -126,7 +126,7 @@
     $("[data-ex-month]").setAttribute("data-usd", (low.price - down) / C.PLAN.MAX_MONTHS);
 
     function cardHTML(u) {
-      var head = '<p class="card__s is-' + u.availability + '">' + STATUS[u.availability] + '</p><h3 class="card__t">' + flat(u) + "</h3><p>" + ROOMS[u.bedrooms] + ", " + area(u.area) + "<br>" + floorName(u.floor) + ", " + VIEW[u.orientation] + "</p>";
+      var head = '<p class="card__s is-' + u.availability + '">' + STATUS[u.availability] + '</p><h3 class="card__t">' + flat(u) + "</h3><p>" + ROOMS[u.bedrooms] + ", " + area(u.area) + "<br>" + floorName(u.floor) + ", " + VIEW[u.orientation] + "</p>" + '<div class="card__plan">' + planHTML(u.bedrooms) + "</div>";
       if (!free(u)) {
         var alt = cheapest(units.filter(function (x) { return free(x) && x.bedrooms === u.bedrooms; }));
         return head + '<p class="card__alt">' + t("მსგავსი თავისუფალი ბინა: ", "A similar apartment is available: ") + '<button type="button" class="link" data-pick="' + alt.id + '">' + alt.id + ", " + area(alt.area) + "</button></p>";
@@ -135,20 +135,41 @@
       return head + '<p class="card__p" data-usd="' + u.price + '">' + money(u.price) + '</p><p class="card__m">' + t("ან ", "or ") + '<b data-usd="' + (u.price - d) / C.PLAN.MAX_MONTHS + '">' + money((u.price - d) / C.PLAN.MAX_MONTHS) + "</b>" + t(" თვეში, " + C.PLAN.MIN_DOWN + "% შენატანით", " a month with " + C.PLAN.MIN_DOWN + "% down") + '</p><a class="btn btn--lit" href="' + link(u) + '">' + t("ნახეთ ეს ბინა", "See this apartment") + '</a>';
     }
     function pick(id, user) {
+      if (user) { chosen = true; if (st.floor && byId(id).floor !== st.floor) { st.floor = 0; paintFloors(); } }
       st.unit = id;
       $$("[data-unit]", tower).forEach(function (w) { var on = w.getAttribute("data-unit") === id; w.classList.toggle("is-picked", on); w.setAttribute("aria-pressed", String(on)); });
       card.innerHTML = cardHTML(byId(id));
-      if (api3d) api3d.update(state3d());
+      card.classList.remove("is-new"); void card.offsetWidth; card.classList.add("is-new");
+      if (api3d) api3d.update(state3d(user));
       if (user && innerWidth < 900) {
         var r = card.getBoundingClientRect();
         if (r.bottom > innerHeight - 70) window.scrollBy({ top: r.bottom - innerHeight + 90, behavior: calm ? "auto" : "smooth" });
       }
     }
+    /* სართულის არჩევა: დანარჩენი შენობა ჩაბნელდება, კამერა კი სართულს უახლოვდება */
+    var floors = $("[data-floors]");
+    floors.innerHTML = D.FLOORS.slice().reverse().map(function (f) {
+      return '<button type="button" data-floor="' + f.floor + '" aria-pressed="false" aria-label="' + floorName(f.floor) + '"><b>' + f.floor + "</b><i>" + f.units.map(function (u) { return '<s class="is-' + u.availability + '" data-dot="' + u.id + '"></s>'; }).join("") + "</i></button>";
+    }).join("");
+    var hidden = function (u) { return !match(u) || (st.floor && u.floor !== st.floor); };
+    function paintFloors() {
+      $$("[data-floor]", floors).forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-floor") === st.floor)); });
+      $$("[data-dot]", floors).forEach(function (d) { d.classList.toggle("is-out", !match(byId(d.getAttribute("data-dot")))); });
+      $$("[data-unit]", tower).forEach(function (w) { w.classList.toggle("is-out", !!hidden(byId(w.getAttribute("data-unit")))); });
+    }
+    floors.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-floor]"); if (!b) return;
+      var f = +b.getAttribute("data-floor"); st.floor = st.floor === f ? 0 : f; chosen = true; paintFloors();
+      var here = units.filter(function (u) { return u.floor === f; }), now = byId(st.unit);
+      if (st.floor && !(now && now.floor === f)) pick((cheapest(here.filter(function (u) { return free(u) && match(u); })) || here[0]).id);
+      else if (api3d) api3d.update(state3d());
+    });
     function apply(scroll) {
+      st.floor = 0;
       var list = found(), n = list.length;
       $$("[data-beds]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-beds") === st.beds)); });
       $$("[data-budget]").forEach(function (s) { s.value = String(st.max); });
-      $$("[data-unit]", tower).forEach(function (w) { w.classList.toggle("is-out", !match(byId(w.getAttribute("data-unit")))); });
+      paintFloors();
       $("[data-go]").textContent = n ? t("ნახეთ " + n + " ბინა", "See " + homes(n)) : t("ნახეთ ყველა ბინა", "See all apartments");
       $("[data-count]").textContent = n ? t("თქვენთვის " + n + " თავისუფალი ბინა გვაქვს", "We have " + homes(n) + " available for you")
         : t("ამ ბიუჯეტში თავისუფალი ბინა ვერ მოიძებნა. სცადეთ მეტი ბიუჯეტი ან ნაკლები საძინებელი.", "No available apartment fits this budget. Try a higher budget or fewer bedrooms.");
@@ -170,7 +191,7 @@
       var b = e.target.closest("[data-beds]"), w = e.target.closest("[data-unit],[data-pick]"), m = e.target.closest("[data-mode]");
       if (b) { st.beds = +b.getAttribute("data-beds"); apply(); }
       if (w) pick(w.getAttribute("data-unit") || w.getAttribute("data-pick"), true);
-      if (m) mode(m.getAttribute("data-mode"));
+      if (m) { chosen = true; mode(m.getAttribute("data-mode")); }
     });
     /* ჩამონათვალი: კურსორის მიტანისას ყველა ასეთი ბინა თავის ფერად ინთება, დაჭერით კი ანთებული რჩება */
     var pinned = null, keys = $$("[data-glow]", $("[data-legend]"));
@@ -191,33 +212,50 @@
     });
     $("[data-go]").addEventListener("click", function () { if (!found().length) { st.beds = 0; st.max = 0; } apply(true); });
 
-    /* 3D იტვირთება მხოლოდ მაშინ, როცა ვიზიტორი მოითხოვს */
-    function state3d() { var u = byId(st.unit); return { unit: u ? u.id : null, glow: st.glow || null, out: units.filter(function (x) { return !match(x); }).map(function (x) { return x.id; }) }; }
+    /* 3D: კომპიუტერზე თავისით იტვირთება, როცა ვიზიტორი სექციას უახლოვდება, და ფასადს მზადყოფნისას ანაცვლებს.
+       ტელეფონზე, სუსტ მოწყობილობაზე და შემცირებული მოძრაობისას მხოლოდ მაშინ, როცა თვითონ მოითხოვს */
+    function state3d(fly) { var u = byId(st.unit); return { unit: u ? u.id : null, glow: st.glow || null, floor: st.floor, fly: !!fly, out: units.filter(function (x) { return !match(x); }).map(function (x) { return x.id; }) }; }
     function mode(m) {
       st.mode = m;
       $$("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === m)); });
       $$("[data-pane]").forEach(function (p) { p.hidden = p.getAttribute("data-pane") !== m; });
       $("[data-stage]").classList.toggle("is-list", m === "list"); $("[data-legend]").hidden = m === "list";
-      if (m !== "3d" || requested) return;
+      if (m === "3d") { boot(); enter(); }
+    }
+    function enter() { if (api3d && !entered && st.mode === "3d") { entered = true; api3d.enter(); } }
+    function boot() {
+      if (requested) return;
       requested = true;
-      var note = $("[data-viewer-note]");
+      var note = $("[data-viewer-note]"), view = $("[data-pane=\"3d\"]");
       window.SAVANE_BRIDGE = {
         img: IMG,
         getState: state3d,
         viewerStatus: function (s, v) {
-          note.hidden = s === "ready";
+          note.hidden = s === "ready"; view.classList.toggle("is-ready", s === "ready"); view.style.setProperty("--p", (v || 0) / 100);
           if (s === "loading") note.textContent = t("შენობა იტვირთება", "Loading the building") + (v ? " " + v + "%" : "");
+          if (s === "ready") { if (!chosen && st.mode === "facade") mode("3d"); enter(); }
           if (s === "error") note.textContent = t("3D ხედი ამ მოწყობილობაზე ვერ გაიხსნა. აირჩიეთ ბინა ფასადზე ან სიაში.", "The 3D view could not open on this device. Choose an apartment on the façade or in the list.");
         },
         register3D: function (a) { api3d = a; },
-        selectUnit: function (id) { pick(id, true); }
+        selectUnit: function (id) { pick(id, true); },
+        tag: function (id) { return id + "<b>" + area(byId(id).area) + "</b>"; }
       };
       var s = document.createElement("script");
       s.type = "module"; s.src = ROOT + "js/tower3d.js";
       s.onerror = function () { window.SAVANE_BRIDGE.viewerStatus("error"); };
       document.body.appendChild(s);
     }
+    var cam = { in: ["zoom", 0.78], out: ["zoom", 1.28], left: ["turn", -0.6], right: ["turn", 0.6], home: ["home"] };
+    $$("[data-cam]").forEach(function (b) { b.addEventListener("click", function () { var c = cam[b.getAttribute("data-cam")]; if (api3d) api3d[c[0]](c[1]); }); });
     apply();
+    function able() {
+      if (calm || innerWidth < 900 || (navigator.connection && navigator.connection.saveData)) return false;
+      try { return !!document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }); } catch (e) { return false; }
+    }
+    if ("IntersectionObserver" in window) {
+      var near = new IntersectionObserver(function (e) { if (!e[0].isIntersecting) return; near.disconnect(); if (able()) boot(); }, { rootMargin: "120px" }), watch = function () { near.observe($("[data-stage]")); };
+      if (document.readyState === "complete") watch(); else addEventListener("load", watch);
+    }
   }
 
   /* ---- ბინის გვერდი ---- */
@@ -325,8 +363,20 @@
     new IntersectionObserver(function (e) { seen.t = e[0].isIntersecting; sync(); }).observe(top);
   }
 
+  /* თავი გადახვევისას მყარ ფონს იღებს, სექციები კი ერთხელ, რბილად ჩნდება */
+  var bare = $("[data-head]"), solid = function () { bare.classList.toggle("is-solid", scrollY > 40); };
+  addEventListener("scroll", solid, { passive: true }); solid();
+
   $$("[data-lang]").forEach(function (l) { l.href = l.getAttribute("href") + location.search; });
   if ($("[data-tower]")) home();
   if ($("[data-unit-page]")) unitPage();
   paintMoney();
+  if (!calm && "IntersectionObserver" in window) {
+    var show = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); show.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+    $$("main h2, .night .lead, .type, .steps li, .bill, .incl__pic, .mats li, .life figure, .visit .lead, .form, .place figure, .calc__in, .near .rows").forEach(function (el) {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.classList.add("rv"); el.style.setProperty("--i", el.matches("li,.type,figure") ? i : 0); show.observe(el);
+    });
+  }
 })();
