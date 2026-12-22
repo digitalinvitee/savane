@@ -33,7 +33,7 @@ const head = (title, d, page) => `<!doctype html>
 <link rel="alternate" hreflang="ka" href="${SITE}${page}">
 <link rel="alternate" hreflang="en" href="${SITE}en/${page}">
 <link rel="icon" href="${R}assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="${R}assets/fonts/noto-serif-georgian.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${R}assets/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${R}assets/fonts/google-sans-georgian.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${R}css/site.css">`;
 
