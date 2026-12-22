@@ -162,14 +162,17 @@ ${header()}
 <section class="pay" id="gadaxda"><div class="wrap pay__in">
     <h2>${t("იყიდეთ ბანკისა და პროცენტის გარეშე", "Buy with no bank and no interest")}</h2>
     <ol class="steps">
-      <li><i class="gauge gauge--7" aria-hidden="true">${"<s></s>".repeat(7)}</i>${t("<h3>აირჩიეთ ბინა</h3><p>7 დღით უფასოდ შეგინახავთ. ამ დროში მშვიდად მოიფიქრებთ და ოჯახსაც მოეთათბირებით.</p>", "<h3>Choose an apartment</h3><p>We hold it for 7 days free of charge, so you have time to think it over and talk to your family.</p>")}</li>
-      <li><i class="gauge gauge--20" aria-hidden="true"><s></s></i>${t("<h3>გადაიხადეთ 20%</h3><p>შეგიძლიათ მეტიც. რაც მეტია პირველი შენატანი, მით ნაკლებს გადაიხდით ყოველთვიურად.</p>", "<h3>Pay 20%</h3><p>You can pay more if you like. The bigger the first payment, the smaller each monthly one.</p>")}</li>
-      <li><i class="gauge gauge--30" aria-hidden="true">${"<s></s>".repeat(30)}</i>${t("<h3>დანარჩენი 30 თვეზე გაანაწილეთ</h3><p>თანხა ყოველთვე ერთნაირია და აღარ გაიზრდება. თუ უფრო გრძელი ვადა გირჩევნიათ, იპოთეკითაც შეგიძლიათ იყიდოთ.</p>", "<h3>Spread the rest over 30 months</h3><p>The amount is the same every month and will not go up. If you prefer a longer term, you can also buy with a mortgage.</p>")}</li>
+      <li>${t("<h3>აირჩიეთ ბინა</h3><p>7 დღით უფასოდ შეგინახავთ. ამ დროში მშვიდად მოიფიქრებთ და ოჯახსაც მოეთათბირებით.</p>", "<h3>Choose an apartment</h3><p>We hold it for 7 days free of charge, so you have time to think it over and talk to your family.</p>")}</li>
+      <li>${t("<h3>გადაიხადეთ 20%</h3><p>შეგიძლიათ მეტიც. რაც მეტია პირველი შენატანი, მით ნაკლებს გადაიხდით ყოველთვიურად.</p>", "<h3>Pay 20%</h3><p>You can pay more if you like. The bigger the first payment, the smaller each monthly one.</p>")}</li>
+      <li>${t("<h3>დანარჩენი 30 თვეზე გაანაწილეთ</h3><p>თანხა ყოველთვე ერთნაირია და აღარ გაიზრდება. თუ უფრო გრძელი ვადა გირჩევნიათ, იპოთეკითაც შეგიძლიათ იყიდოთ.</p>", "<h3>Spread the rest over 30 months</h3><p>The amount is the same every month and will not go up. If you prefer a longer term, you can also buy with a mortgage.</p>")}</li>
     </ol>
   <div class="bill">
+    <div class="bill__plan" data-ex-plan></div>
+    <div class="bill__in">
     <p class="bill__t">${t("მაგალითად, <a", "For example, <a")} data-ex-unit href="index.html#binebi"></a></p>
     <dl><div>${t("<dt>ბინის ფასი</dt>", "<dt>Apartment price</dt>")}<dd data-ex-price></dd></div><div>${t("<dt>ახლა იხდით 20%</dt>", "<dt>You pay 20% now</dt>")}<dd data-ex-down></dd></div><div class="bill__big">${t("<dt>შემდეგ 30 თვე</dt>", "<dt>Then for 30 months</dt>")}<dd data-ex-month></dd></div></dl>
     <p>${t("სხვა თანხა გირჩევნიათ? გახსენით ნებისმიერი თავისუფალი ბინა და შენატანიც და ვადაც თქვენს ბიუჯეტს მოარგეთ.", "Prefer a different amount? Open any available apartment and set the first payment and the term to suit your budget.")}</p>
+    </div>
   </div>
 </div></section>
 
