@@ -344,8 +344,9 @@ button.win:focus-visible::after{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--olive)
 .steps h3{font:300 clamp(24px,2vw,29px)/1.25 var(--head);letter-spacing:-.015em;font-variant-numeric:lining-nums;text-wrap:balance}
 .steps p{margin-top:10px;max-width:30em;color:#50524A;text-wrap:pretty}
 .bill{display:grid;margin-top:clamp(48px,6vw,92px);border-radius:2px;overflow:hidden;background:var(--char);color:var(--paper)}
-.bill__plan{display:grid;place-items:center;background:#EDE3D9;color:var(--char);padding:clamp(28px,4vw,64px)}
+.bill__plan{display:grid;place-items:center;background:var(--paper);color:var(--char);padding:clamp(28px,4vw,64px)}
 .bill__plan .plan{width:min(100%,400px)}
+.bill__plan img{-webkit-mask:linear-gradient(90deg,transparent,#000 3.4%,#000 96.6%,transparent),linear-gradient(transparent,#000 1.6%,#000 97.6%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 3.4%,#000 96.6%,transparent),linear-gradient(transparent,#000 1.6%,#000 97.6%,transparent);mask-composite:intersect}
 .bill__in{display:flex;flex-direction:column;padding:clamp(28px,4.4vw,68px) clamp(24px,4.4vw,68px)}
 .bill__t{font-size:18px}
 .bill__t a{display:inline-block;padding:10px 0;text-underline-offset:6px;text-decoration-thickness:1px}
