@@ -99,6 +99,21 @@
     return '<li><a class="row" href="' + link(u) + '"><span class="row__n">' + u.id + '</span><span class="row__m">' + ROOMS[u.bedrooms] + "<small>" + floorName(u.floor) + ", " + VIEW[u.orientation] + '</small></span><span class="row__a">' + area(u.area) + '</span><span class="row__p" data-usd="' + u.price + '">' + money(u.price) + "</span></a></li>";
   }
 
+  /* მსგავსი ბინა: ფასადის ახლო კადრი, სადაც მხოლოდ მისი ფანჯარაა განათებული */
+  function homeHTML(u) {
+    return '<li><a class="home" href="' + link(u) + '"><span class="home__pic" data-near-pic="' + u.id + '" aria-hidden="true"></span><span class="row__n">' + u.id + '</span><span class="row__p" data-usd="' + u.price + '">' + money(u.price) + '</span><span class="row__m">' + ROOMS[u.bedrooms] + "<small>" + floorName(u.floor) + ", " + VIEW[u.orientation] + '</small></span><span class="row__a">' + area(u.area) + "</span></a></li>";
+  }
+  function closeUp(host, id) {
+    var W = 470, H = W * 3 / 4, i = 0, u = byId(id);
+    D.FLOORS.forEach(function (f) { f.units.forEach(function (x, k) { if (x.id === id) i = k; }); });
+    var x = (BAYS[i][0] + BAYS[i][1]) / 2 - W / 2, y = (SLABS[u.floor] + SLABS[u.floor - 1]) / 2 - H / 2;
+    facade(host, { mini: id });
+    var p = $(".photo", host);
+    p.style.width = PHOTO[0] / W * 100 + "%";
+    p.style.marginLeft = -Math.max(0, Math.min(PHOTO[0] - W, x)) / W * 100 + "%";
+    p.style.marginTop = -Math.max(0, Math.min(PHOTO[1] - H, y)) / W * 100 + "%";
+  }
+
   /* ---- მთავარი გვერდი ---- */
   function home() {
     var st = { beds: 0, max: 0, floor: 0, unit: null, mode: "facade" };
@@ -285,7 +300,8 @@
     var near = units.filter(function (x) { return x.id !== u.id && free(x); }).sort(function (a, b) {
       var s = function (x) { return (x.bedrooms === u.bedrooms ? 0 : 1e6) + Math.abs(x.price - u.price); }; return s(a) - s(b);
     }).slice(0, 3);
-    $("[data-u-near]").innerHTML = near.map(rowHTML).join("");
+    $("[data-u-near]").innerHTML = near.map(homeHTML).join("");
+    $$("[data-near-pic]").forEach(function (el) { closeUp(el, el.getAttribute("data-near-pic")); });
 
     $("[data-share]").addEventListener("click", function () {
       var b = this, data = { title: document.title, text: flat(u) + ", " + area(u.area) + ", " + money(u.price), url: location.href };
@@ -375,6 +391,27 @@
     links.forEach(function (a) { var s = document.getElementById(a.hash.slice(1)); if (s) at.observe(s); });
   }
 
+  /* ბინის ტიპები: დიდ ეკრანზე სახელი ხსნის აღწერას და ცვლის დიდ გეგმას, ტელეფონზე ყველაფერი გაშლილია */
+  var types = $$(".type"), wide = matchMedia("(min-width:900px)");
+  function pick(n) {
+    types.forEach(function (x, i) {
+      x.classList.toggle("is-on", i === n);
+      var b = $("h3 button", x); if (b) b.setAttribute("aria-expanded", String(i === n));
+    });
+  }
+  function fold() {
+    types.forEach(function (x, i) {
+      var h = $("h3", x), name = h.textContent;
+      h.textContent = "";
+      if (!wide.matches) { h.textContent = name; return; }
+      var b = document.createElement("button"); b.type = "button"; b.textContent = name;
+      b.addEventListener("click", function () { pick(i); });
+      h.appendChild(b);
+    });
+    pick(Math.max(0, types.findIndex(function (x) { return x.classList.contains("is-on"); })));
+  }
+  if (types.length) { fold(); wide.addEventListener("change", fold); }
+
   /* გადახდა: კადრი იშლება მაუსით ან შეხებით */
   var steps = $$(".steps li"), open = function (li) { steps.forEach(function (x) { x.classList.toggle("is-on", x === li); }); };
   steps.forEach(function (li) {
@@ -402,7 +439,7 @@
   paintMoney();
   if (!calm && "IntersectionObserver" in window) {
     var show = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); show.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
-    $$("main h2, .night .lead, .type, .pay__ex, .steps li, .incl__pic, .mats li, .life figure, .visit .lead, .form, .place figure, .calc__in, .near .rows").forEach(function (el) {
+    $$("main h2, .night .lead, .types__g, .pay__ex, .steps li, .incl__pic, .mats li, .life figure, .visit .lead, .form, .place figure, .calc__in, .homes li").forEach(function (el) {
       if (el.getBoundingClientRect().top < innerHeight) return;
       var i = Array.prototype.indexOf.call(el.parentNode.children, el);
       el.classList.add("rv"); el.style.setProperty("--i", el.matches("li,.type,figure") ? i : 0); show.observe(el);

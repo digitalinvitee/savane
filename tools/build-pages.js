@@ -99,9 +99,12 @@ const type = (beds, title, copy) => `<article class="type" data-type="${beds}">
       <div class="type__plan" data-type-plan></div>
       <div class="type__b">
         <h3>${title}</h3>
+        <div class="type__x"><div>
         <p>${copy}</p>
         <dl class="type__n"><div>${t("<dt>ფართი</dt><dd data-type-area>", "<dt>Area</dt><dd data-type-area>")}</dd></div><div>${t("<dt>საწყისი ფასი</dt>", "<dt>Prices from</dt>")}<dd data-usd="0" data-type-price></dd></div></dl>
-        <button type="button" class="btn btn--line" data-type-go${t(">ნახეთ ბინები</button>\n      </div>", ">See apartments</button>\n      </div>")}
+        <button type="button" class="btn btn--line" data-type-go${t(">ნახეთ ბინები</button>", ">See apartments</button>")}
+        </div></div>
+      </div>
     </article>`;
 /* ერთი ფოტო ოთხივე მასალით: --x და --y აჩვენებს, სად დევს ნიმუში */
 const AT = { glass: "--x:-21%;--y:-69%", oak: "--x:-62%;--y:-33%", marble: "--x:-36%;--y:-42%", travertine: "--x:-21%;--y:-31%" };
@@ -244,7 +247,7 @@ ${header(true)}
   <figure><img data-u-inside sizes="(min-width:900px) 60vw, 100vw" alt="${t("ამ ტიპის ბინის ინტერიერი", "Interior of this apartment type")}" loading="lazy"><figcaption>${t("ინტერიერის საილუსტრაციო ვიზუალი", "Illustrative image of the interior")}</figcaption></figure>
 </div></section>
 
-<section class="near"><div class="wrap"><h2>${t("ნახეთ მსგავსი ბინებიც", "See similar apartments")}</h2><ul class="rows" data-u-near></ul></div></section>
+<section class="near"><div class="wrap"><h2>${t("ნახეთ მსგავსი ბინებიც", "See similar apartments")}</h2><ul class="homes" data-u-near></ul></div></section>
 
 ${form(t("დაჯავშნეთ ბინა", "Reserve this apartment"), t("დაგვიტოვეთ ნომერი და ბინას 7 დღით შეგინახავთ. ამ დროში მას სხვა ვერავინ იყიდის.", "Leave your number and we will hold the apartment for 7 days. Nobody else can buy it in that time."), t("დაჯავშნეთ უფასოდ", "Reserve for free"), true)}
 </div>

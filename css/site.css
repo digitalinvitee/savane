@@ -310,8 +310,6 @@ button.win:focus-visible::after{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--olive)
 .plan{position:relative;container-type:inline-size}
 .plan img{width:100%;border-radius:2px}
 .type__plan .plan{overflow:hidden}
-.type__plan .plan img{transition:scale 1.2s var(--ease)}
-@media(hover:hover){.type:hover .plan img{scale:1.025}}
 .plan__room{position:absolute;translate:-50% -50%;font-size:clamp(11px,3.1cqw,16px);text-shadow:0 0 5px #E9D9C6,0 0 5px #E9D9C6;line-height:1.15;text-align:center;white-space:nowrap;color:#2A2420}
 .plan--3 .plan__room{font-size:clamp(11px,2.2cqw,15px)}
 @container (max-width:560px){.plan__room--minor{display:none}}
@@ -320,19 +318,31 @@ button.win:focus-visible::after{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--olive)
 @container (max-width:420px){.plan--3 s{display:none}.plan--3 u{display:inline}}
 .type__b{margin-top:26px}
 .type__b h3{font:300 32px/1.2 var(--head);letter-spacing:-.015em}
-.type__b>p{margin-top:12px;color:var(--ink-2);text-wrap:pretty}
+.type__x p{margin-top:12px;color:var(--ink-2);text-wrap:pretty}
 .type__n{margin-top:20px}
 .type__n div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
 .type__n dt{color:var(--ink-2)}
 .type__n dd{font-weight:600;white-space:nowrap}
 .type .btn{width:100%;margin-top:14px}
 @media(min-width:900px){
-  .types__g{grid-template-columns:819fr 1024fr 1180fr;gap:0 clamp(28px,3.4vw,56px)}
-  .type{display:grid;grid-template-rows:subgrid;grid-row:span 2}
-  .type__plan{align-self:end}
-  .type__b{display:flex;flex-direction:column}
-  .type__b>p:first-of-type{margin-bottom:22px}
-  .type__n{margin-top:auto}
+  /* მარცხნივ სამი სახელი, მარჯვნივ არჩეული ბინის დიდი გეგმა */
+  .types__g{position:relative;display:flex;flex-direction:column;justify-content:center;gap:0;min-height:clamp(560px,46vw,660px);padding-right:calc(56% + clamp(32px,4vw,72px))}
+  .type{border-top:1px solid var(--line)}
+  .type:last-child{border-bottom:1px solid var(--line)}
+  .type__b{margin:0}
+  .type__b h3{font-size:clamp(30px,3.1vw,46px);line-height:1.12}
+  .type__b h3 button{width:100%;padding:22px 0;border:0;background:none;font:inherit;letter-spacing:inherit;text-align:left;color:#7C7C71;transition:color .5s var(--ease)}
+  .type__b h3 button:hover,.type.is-on h3 button{color:var(--char)}
+  .type__x{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .7s var(--ease),opacity .4s,visibility .7s}
+  .type__x>div{overflow:hidden;min-height:0}
+  .type__x p{color:var(--ink-2);text-wrap:pretty;margin-bottom:22px}
+  .type__x .btn{margin-bottom:30px}
+  .type.is-on .type__x{grid-template-rows:1fr;visibility:visible;opacity:1}
+  .type__plan{position:absolute;right:0;top:0;bottom:0;width:56%;display:grid;place-items:center;opacity:0;scale:.97;visibility:hidden;transition:opacity .6s var(--ease),scale .9s var(--ease),visibility .6s}
+  .type.is-on .type__plan{opacity:1;scale:1;visibility:visible}
+  .type__plan .plan{width:100%}
+  .type__plan .plan--1{width:min(100%,560px)}
+  .type__plan .plan img{-webkit-mask:linear-gradient(90deg,transparent,#000 1.2% 98.8%,transparent);mask:linear-gradient(90deg,transparent,#000 1.2% 98.8%,transparent)}
 }
 
 /* გადახდა: სამი კადრი, ფასადი, ლობი და საკუთარი ბინა. თანხა თავად კადრზე წერია */
@@ -451,8 +461,10 @@ button.win:focus-visible::after{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--olive)
 .foot__in{display:grid;gap:14px}
 .foot .logo{color:var(--stone)}
 .foot__top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:32px;margin-bottom:18px;border-bottom:1px solid var(--line-d)}
-.foot__top .logo__m{width:40px;height:44px}
-.foot__top .logo__w{height:26px}
+.foot__top{flex-wrap:wrap;row-gap:40px}
+.foot__top .logo{flex:1 1 100%;margin:0}
+.foot__top .logo__m{display:none}
+.foot__top .logo__w{width:100%;height:auto}
 .foot p{max-width:46em}
 .foot p a{display:inline-block;padding:10px 0;text-underline-offset:5px}
 .social{display:flex;gap:10px}
@@ -490,22 +502,32 @@ button.win:focus-visible::after{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--olive)
   .unit__go{grid-template-columns:1fr 1fr}
   .unit__go .btn{padding-inline:12px}
 }
-.calc{background:var(--stone);padding-block:var(--gap)}
+.calc{background:var(--char);color:var(--paper);padding-block:var(--gap)}
 .calc__in{display:grid;gap:36px;margin-top:clamp(32px,4.4vw,56px)}
-.calc__c .seg{background:var(--paper)}
+.calc__c .seg{background:var(--char-2)}
+.calc__c .seg button[aria-pressed=true]{background:var(--stone);color:var(--char)}
+.calc__c .seg button[aria-pressed=false]:hover{background:rgba(232,227,217,.12)}
+.calc :focus-visible{outline-color:var(--stone)}
 .range{display:block;margin-top:32px}
 .range span{display:flex;justify-content:space-between;gap:12px;font-size:18px}
 .range b{font-weight:600}
 .range i{font-style:normal}
 .range input{appearance:none;width:100%;height:44px;margin:0;background:none;--p:0%}
-.range input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--char) var(--p),var(--sand) var(--p))}
-.range input::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--char) var(--p),var(--sand) var(--p))}
-.range input::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-13px;border-radius:50%;background:var(--olive);border:6px solid var(--paper);box-shadow:0 0 0 1px var(--olive)}
-.range input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--olive);border:6px solid var(--paper);box-shadow:0 0 0 1px var(--olive)}
-.calc__r{background:var(--paper);border-radius:2px;padding:clamp(24px,3.4vw,48px)}
-.calc__m{font:300 clamp(48px,6vw,84px)/1.05 var(--head);letter-spacing:-.03em;margin:4px 0 14px}
-.calc__r .btn{width:100%;margin-top:24px}
-@media(min-width:900px){.calc__in{grid-template-columns:1.15fr 1fr;gap:clamp(56px,7vw,120px);align-items:center}}
+.range input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--lamp) var(--p),#5B605A var(--p))}
+.range input::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--lamp) var(--p),#5B605A var(--p))}
+.range input::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-13px;border-radius:50%;background:var(--char);border:6px solid var(--stone);box-shadow:0 0 0 1px var(--char)}
+.range input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--char);border:6px solid var(--stone);box-shadow:0 0 0 1px var(--char)}
+.calc__r{border-top:1px solid var(--line-d);padding-top:28px}
+.calc__r p{color:var(--soft-d);max-width:30em}
+.calc__r .calc__m{color:var(--paper)}
+.calc__m{font:300 clamp(64px,9.6vw,148px)/1 var(--head);letter-spacing:-.045em;margin:6px 0 18px -.03em;white-space:nowrap}
+.calc__r .btn{width:100%;margin-top:28px;background:var(--stone);color:var(--char)}
+.calc__r .btn:hover{background:var(--paper)}
+@media(min-width:900px){
+  .calc__in{grid-template-columns:1fr 1.35fr;gap:clamp(56px,7vw,120px);align-items:center}
+  .calc__r{border:0;border-left:1px solid var(--line-d);padding:12px 0 12px clamp(40px,5vw,88px)}
+  .calc__r .btn{width:auto;min-width:300px}
+}
 .place{padding-block:var(--gap)}
 .place__in{display:grid;gap:44px}
 .place__in>*{min-width:0}
@@ -514,7 +536,14 @@ button.win:focus-visible::after{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--olive)
 .tower--mini{max-width:420px;margin-top:32px;overflow:hidden;border-radius:2px}
 @media(min-width:900px){.place__in{grid-template-columns:380px 1fr;gap:clamp(48px,6vw,104px);align-items:end}}
 .near{padding-bottom:var(--gap)}
-.near .rows{margin-top:36px}
+.homes{display:grid;gap:40px;margin-top:clamp(32px,4vw,56px)}
+.home{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;text-decoration:none}
+.home__pic{grid-column:1/3;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:2px;margin-bottom:16px;background:#8C8F87}
+.home__pic .photo{max-width:none;transform-origin:50% 50%}
+.home .row__n,.home .row__p,.home .row__m,.home .row__a{grid-area:auto}
+.home .row__a{text-align:right}
+.home:hover .row__n{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+@media(min-width:700px){.homes{grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,32px)}}
 .missing{padding-block:120px}
 .missing .lead{margin:18px 0 28px}
 
