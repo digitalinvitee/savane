@@ -375,6 +375,27 @@
     links.forEach(function (a) { var s = document.getElementById(a.hash.slice(1)); if (s) at.observe(s); });
   }
 
+  /* გადახდა: კადრი იშლება მაუსით ან შეხებით */
+  var steps = $$(".steps li"), open = function (li) { steps.forEach(function (x) { x.classList.toggle("is-on", x === li); }); };
+  steps.forEach(function (li) {
+    li.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") open(li); });
+    li.addEventListener("click", function () { open(li); });
+  });
+  if (steps.length) open(steps[steps.length - 1]);
+
+  /* მასალები: დიდი ფოტო წაკითხულ მასალას მიჰყვება */
+  var big = $("[data-board]"), mats = $$(".mats li"), focus = function (li) {
+    mats.forEach(function (x) { x.classList.toggle("is-on", x === li); });
+    ["--x", "--y"].forEach(function (k) { big.style.setProperty(k, li.style.getPropertyValue(k)); });
+  };
+  if (big) {
+    focus(mats[0]);
+    if ("IntersectionObserver" in window) {
+      var read = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) focus(e.target); }); }, { rootMargin: "-50% 0px -49% 0px" });
+      mats.forEach(function (li) { read.observe(li); });
+    }
+  }
+
   $$("[data-lang]").forEach(function (l) { l.href = l.getAttribute("href") + location.search; });
   if ($("[data-tower]")) home();
   if ($("[data-unit-page]")) unitPage();

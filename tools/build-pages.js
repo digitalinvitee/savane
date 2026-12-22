@@ -59,8 +59,8 @@ const SIZE = { living: [1600, 901], bedroom: [1600, 901], garden: [1671, 941], t
 const pic = (img, big, small, alt, sizes, widths) => `<img src="${R}assets/img/${img}-${small}.webp" srcset="${(widths || [small, big]).map((w) => `${R}assets/img/${img}-${w}.webp ${w}w`).join(", ")}" sizes="${sizes || "(min-width:900px) 60vw, 100vw"}" width="${SIZE[img][0]}" height="${SIZE[img][1]}" alt="${alt}" loading="lazy">`;
 
 /* გადახდის სამი კადრი: ფასადი, ლობი და ბინა. წყარო: assets/images */
-const PAY = [[757, 1024], [696, 941], [1120, 1303]];
-const payPic = (n) => `<img src="${R}assets/img/pay-${n}-l.webp" srcset="${R}assets/img/pay-${n}-s.webp 560w, ${R}assets/img/pay-${n}-l.webp ${PAY[n - 1][0]}w" sizes="(min-width:900px) 40vw, 100vw" width="${PAY[n - 1][0]}" height="${PAY[n - 1][1]}" alt="" loading="lazy">`;
+const PAY = [[1178, 1024], [1082, 941], [1122, 976]];
+const payPic = (n) => `<img src="${R}assets/img/pay-${n}-l.webp" srcset="${R}assets/img/pay-${n}-s.webp 700w, ${R}assets/img/pay-${n}-l.webp ${PAY[n - 1][0]}w" sizes="(min-width:900px) 46vw, 100vw" width="${PAY[n - 1][0]}" height="${PAY[n - 1][1]}" alt="" loading="lazy">`;
 
 const form = (title, text, btn, unit) => `<section class="visit" id="viziti">
   <div class="visit__pic">${pic(unit ? "lounge" : "bedroom", unit ? 1200 : 1600, unit ? 700 : 900, "", "(min-width:900px) 46vw, 100vw")}</div>
@@ -103,7 +103,10 @@ const type = (beds, title, copy) => `<article class="type" data-type="${beds}">
         <dl class="type__n"><div>${t("<dt>ფართი</dt><dd data-type-area>", "<dt>Area</dt><dd data-type-area>")}</dd></div><div>${t("<dt>საწყისი ფასი</dt>", "<dt>Prices from</dt>")}<dd data-usd="0" data-type-price></dd></div></dl>
         <button type="button" class="btn btn--line" data-type-go${t(">ნახეთ ბინები</button>\n      </div>", ">See apartments</button>\n      </div>")}
     </article>`;
-const mat = (img, title, copy) => `<li><img src="${R}assets/img/m-${img}-500.webp" width="500" height="500" alt="" loading="lazy"><h3>${title}</h3><p>${copy}</p></li>`;
+/* ერთი ფოტო ოთხივე მასალით: --x და --y აჩვენებს, სად დევს ნიმუში */
+const AT = { glass: "--x:-21%;--y:-69%", oak: "--x:-62%;--y:-33%", marble: "--x:-36%;--y:-42%", travertine: "--x:-21%;--y:-31%" };
+const board = (sizes) => `<img src="${R}assets/img/board-900.webp" srcset="${R}assets/img/board-900.webp 900w, ${R}assets/img/board-1670.webp 1670w" sizes="${sizes}" width="1670" height="942" alt="" loading="lazy">`;
+const mat = (img, title, copy) => `<li style="${AT[img]}"><span class="board">${board("120px")}</span><h3>${title}</h3><p>${copy}</p></li>`;
 const bedsButtons = (suffix) => `<button type="button" data-beds="0" ${t("aria-pressed=\"true\">ყველა</button>", "aria-pressed=\"true\">All</button>")}` + [1, 2, 3].map((n) => `<button type="button" data-beds="${n}" aria-pressed="false">${n}${suffix}</button>`).join("");
 
 out("index.html", head(t("SAVANE | ახალი ბინები თბილისში უპროცენტო განვადებით", "SAVANE | New apartments in Tbilisi with interest free payments"), t("გადაიხადეთ 20%, დანარჩენი კი 30 თვეზე გაანაწილეთ ბანკისა და პროცენტის გარეშე. აირჩიეთ ბინა და ნახეთ ფასი, გეგმა და თვიური გადასახადი.", "Pay 20% now and spread the rest over 30 months, with no bank and no interest. Choose an apartment and see its price, floor plan and monthly payment."), "index.html") + `
@@ -178,6 +181,8 @@ ${header()}
 <section class="incl"><div class="wrap">
   <div class="incl__pic">${pic("living", 1600, 900, t("მისაღები ოთახი იატაკიდან ჭერამდე ფანჯრებით და ხედით მთაწმინდაზე", "Living room with floor to ceiling windows and a view of Mtatsminda"), "100vw")}</div>
   <div class="incl__b">
+    <div class="board board--big" data-board>${board("(min-width:900px) 90vw, 10px")}</div>
+    <div>
     <h2>${t("რემონტი უკვე ფასშია", "Finished and ready to live in")}</h2>
     <ul class="mats">
       ${mat("glass", t("ფანჯრები ჭერამდე", "Floor to ceiling windows"), t("დღისით შუქის ანთება აღარ დაგჭირდებათ.", "You will not need to switch on a light during the day."))}
@@ -185,6 +190,7 @@ ${header()}
       ${mat("marble", t("ბუნებრივი მარმარილო", "Natural marble"), t("ყოველი ფილის ნახატი განსხვავებულია, ამიტომ თქვენი სამზარეულო სხვისას არ ემგვანება.", "Every slab has its own pattern, so your kitchen will look like nobody else's."))}
       ${mat("travertine", t("ქვის ფასადი", "Stone façade"), t("ტრავერტინი წლებთან ერთად ლამაზდება და გადაღებვა არ სჭირდება.", "Travertine grows more beautiful with age and never needs repainting."))}
     </ul>
+    </div>
   </div>
 </div></section>
 
