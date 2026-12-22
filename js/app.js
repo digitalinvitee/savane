@@ -120,7 +120,7 @@
     var st = { beds: 0, max: 0, floor: 0, unit: null, mode: "facade" };
     var match = function (u) { return (!st.beds || u.bedrooms === st.beds) && (!st.max || u.price <= st.max); };
     var found = function () { return units.filter(function (u) { return free(u) && match(u); }); };
-    var tower = $("[data-tower]"), card = $("[data-card]"), api3d = null, requested = false, entered = false, chosen = false;
+    var tower = $("[data-tower]"), card = $("[data-card]"), api3d = null, ready3d = null, requested = false, entered = false, chosen = false;
 
     facade(tower, {});
     $$("[data-type]").forEach(function (box) {
@@ -226,6 +226,84 @@
         keys.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b && !!pinned)); });
       });
     });
+    /* არჩეულ ბინაში შესვლა, როგორც ვიდეოში: შენობა, ფანჯარა, ბინა შიგნიდან და ბოლოს გეგმა, რომელიც ბინის გვერდს ხსნის.
+       თუ რამე დროულად ვერ ჩაიტვირთა ან ვიზიტორს მოძრაობა გამორთული აქვს, პირდაპირ ბინის გვერდი იხსნება */
+    var stage = $("[data-stage]"), film = null, filmKit = null;
+    var webgl = !calm && (function () { try { return !!document.createElement("canvas").getContext("webgl2"); } catch (e) { return false; } })();
+    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    function kit() {
+      if (!filmKit) { filmKit = import("./enter3d.js"); filmKit.catch(function () { filmKit = null; }); }
+      return filmKit;
+    }
+    /* შენობა ტელეფონზეც იტვირთება, მაგრამ მხოლოდ მაშინ, როცა ვიზიტორი ბინას ირჩევს */
+    var light3d = !(navigator.connection && navigator.connection.saveData);
+    function building() {
+      if (!webgl || !light3d) return Promise.resolve(false);
+      boot();
+      return new Promise(function (r) { (function look(n) { if (ready3d) r(true); else if (ready3d === false || n > 80) r(false); else setTimeout(look, 100, n + 1); })(0); });
+    }
+    function flyIn(id, near) {
+      var view = $("[data-pane=\"3d\"]"), r = view.getBoundingClientRect();
+      view.classList.add("is-wide");
+      film.wide = view.animate([{ clipPath: "inset(" + [r.top, innerWidth - r.right, innerHeight - r.bottom, r.left].map(function (v) { return Math.max(0, v) + "px"; }).join(" ") + ")" }, { clipPath: "inset(0px)" }], { duration: 800, easing: "cubic-bezier(.6,0,.2,1)" });
+      api3d.enterUnit(id, 2.9, near, { x: r.left + r.width / 2, y: r.top + r.height / 2, h: r.height });
+    }
+    function zoomIn(id, time, near) {
+      var win = $("[data-unit=\"" + id + "\"]", tower), photo = $(".photo", tower), w = win.getBoundingClientRect(), p = photo.getBoundingClientRect(), box = tower.parentNode.getBoundingClientRect();
+      var cx = w.left + w.width / 2, cy = w.top + w.height * 0.56, k = Math.max(box.width / w.width, box.height / w.height) * 1.15;
+      photo.style.transformOrigin = (cx - p.left) + "px " + (cy - p.top) + "px";
+      film.zoom = photo.animate([{ transform: "none" }, { transform: "translate(" + (box.left + box.width / 2 - cx) + "px," + (box.top + box.height / 2 - cy) + "px) scale(" + k + ")" }], { duration: time, easing: "cubic-bezier(.6,0,.75,.5)", fill: "forwards" });
+      setTimeout(near, time * 0.8);
+    }
+    function endFilm() {
+      if (!film) return;
+      var f = film; film = null;
+      if (f.scene) f.scene.stop();
+      if (f.zoom) f.zoom.cancel();
+      $("[data-pane=\"3d\"]").classList.remove("is-wide");
+      f.box.remove(); document.documentElement.classList.remove("is-film");
+      if (api3d) api3d.leaveUnit();
+    }
+    function enterHome(u, href) {
+      var box = document.createElement("div"), p = PLANS[u.bedrooms], me = { box: box };
+      var leave = function () { if (film === me && !me.gone) { me.gone = true; location.href = href; } };
+      film = me;
+      box.className = "film";
+      box.innerHTML = '<div class="film__c"></div><div class="film__p">' + planHTML(u.bedrooms, true) + '</div><button type="button" class="film__x" aria-label="' + t("გამოტოვება", "Skip") + '"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>';
+      document.body.appendChild(box);
+      $(".film__x", box).addEventListener("click", leave); $(".film__x", box).focus({ preventScroll: true });
+      box.addEventListener("wheel", function (e) { e.preventDefault(); }, { passive: false });
+      box.addEventListener("keydown", function (e) { if (e.key === "Escape") leave(); });
+      var next = document.createElement("link"); next.rel = "prefetch"; next.href = href; document.head.appendChild(next);
+      var maxW = innerWidth * (innerWidth < 900 ? 0.92 : 0.8), maxH = innerHeight * 0.8, k = Math.min(maxW / p.w, maxH / p.h), pw = p.w * k, ph = p.h * k;
+      var rect = { left: (innerWidth - pw) / 2, top: (innerHeight - ph) / 2, width: pw, height: ph }, plan = $(".film__p", box);
+      plan.style.cssText = "left:" + rect.left + "px;top:" + rect.top + "px;width:" + pw + "px";
+      document.documentElement.classList.add("is-film");
+      if (st.unit !== u.id) pick(u.id);
+      if (!light3d) { if (st.mode === "list") mode("facade"); } else if (st.mode !== "3d") mode("3d");
+      var shown = building();
+      stage.scrollIntoView({ block: innerWidth < 900 ? "center" : "start", behavior: "smooth" });
+      var ready = kit().then(function (m) { return m.prepare({ beds: u.bedrooms, img: IMG, host: $(".film__c", box), rect: rect }); });
+      ready.then(function (s) { if (film === me) me.scene = s; else s.stop(); }, leave);
+      Promise.all([shown, wait(750)]).then(function (v) {
+        if (film !== me) return;
+        if (!v[0] && st.mode !== "facade") mode("facade");
+        return new Promise(function (r) { if (v[0]) flyIn(u.id, r); else zoomIn(u.id, 1700, r); });
+      }).then(function () { return Promise.race([ready, wait(5000)]); }).then(function (s) {
+        if (film !== me) return;
+        if (!s) { leave(); return; }
+        box.classList.add("is-in");
+        return s.play(4600).then(function () { box.classList.add("is-plan"); return wait(950); }).then(leave);
+      }).catch(leave);
+    }
+    addEventListener("pageshow", function (e) { if (e.persisted) endFilm(); });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-card] a.btn,[data-list] a.row");
+      if (!a || !webgl || film || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); enterHome(byId(a.getAttribute("href").split("n=")[1]), a.href);
+    });
+    card.addEventListener("pointerover", function (e) { if (webgl && e.target.closest("a.btn")) { kit(); building(); } });
+
     $("[data-go]").addEventListener("click", function () { if (!found().length) { st.beds = 0; st.max = 0; } apply(true); });
 
     /* 3D: კომპიუტერზე თავისით იტვირთება, როცა ვიზიტორი სექციას უახლოვდება, და ფასადს მზადყოფნისას ანაცვლებს.
@@ -247,6 +325,7 @@
         img: IMG,
         getState: state3d,
         viewerStatus: function (s, v) {
+          if (s === "ready") ready3d = true; if (s === "error") ready3d = false;
           note.hidden = s === "ready"; view.classList.toggle("is-ready", s === "ready"); view.style.setProperty("--p", (v || 0) / 100);
           if (s === "loading") note.textContent = t("შენობა იტვირთება", "Loading the building") + (v ? " " + v + "%" : "");
           if (s === "ready") { if (!chosen && st.mode === "facade") mode("3d"); enter(); }

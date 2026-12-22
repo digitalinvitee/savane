@@ -258,7 +258,7 @@ async function start() {
     const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(target));
     Object.assign(pose, { th: s.theta, ph: s.phi, r: s.radius, x: target.x, y: target.y, z: target.z });
   }
-  function put() { target.set(pose.x, pose.y, pose.z); camera.position.setFromSphericalCoords(pose.r, pose.ph, pose.th).add(target); camera.lookAt(target); }
+  function put() { if (dive) return; target.set(pose.x, pose.y, pose.z); camera.position.setFromSphericalCoords(pose.r, pose.ph, pose.th).add(target); camera.lookAt(target); }
   const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
   function flyTo(to, time) {
     if (camera.position.lengthSq() > 1) read();
@@ -284,9 +284,37 @@ async function start() {
     const turn = THREE.MathUtils.clamp(wrap(pose.th - face), -0.5, 0.5);
     flyTo({ th: face + (Math.abs(turn) < 0.22 ? (turn < 0 ? -0.22 : 0.22) : turn), ph: 1.42, r: base * 0.6, x: b.p[0] * 0.75, y: THREE.MathUtils.clamp(b.p[1], 9, 25), z: b.p[2] * 0.75 }, 1.5);
   }
+  /* შესვლა ბინაში: კამერა ფანჯარას უახლოვდება და მინამდე მიდის. near გამოიძახება, როცა ფანჯარა კადრს ავსებს */
+  let dive = null;
+  function enterUnit(id, time, near, was) {
+    const i = units.findIndex((u) => u.id === id), back = camera.position.z < 0 ? 1 : 0, f = faces.find((x) => x.unit === i && x.si === back);
+    if (!f) { near(); return; }
+    const mid = f.side.at((f.a + f.b) / 2, Y(f.bottom) + 1.75, 0), n = f.side.n, at = (d, up) => new THREE.Vector3(mid[0], mid[1] + up, mid[2] + n[2] * d);
+    const w = host.clientWidth, h = host.clientHeight, off = camera.view ? camera.view.offsetX : 0;
+    renderer.setSize(w, h, false); camera.aspect = w / h;                 // კადრი მთელ ეკრანზე იშლება, შენობა კი თავის ადგილზე რჩება
+    fly = null; controls.enabled = false; frame.visible = hoverFrame.visible = false; lit[i] = goal[i] = 1; glowGoal[i] = 0.5;
+    dive = { t: 0, time, near, a: camera.position.clone(), b: at(24, 1.2), c: at(-0.35, 0), look: target.clone(), aim: at(-DEPTH - 3, -0.1), x: off + w / 2 - was.x, y: h / 2 - was.y, fov: Math.atan(Math.tan(Math.PI / 12) * h / was.h) * 360 / Math.PI };
+    wake(2);
+  }
+  function plunge(dt) {
+    const d = dive, w = host.clientWidth, h = host.clientHeight;
+    d.t = Math.min(1, d.t + dt / d.time);
+    const e = d.t * d.t * (1.7 - 0.7 * d.t), q = 1 - e, s = Math.min(1, d.t * 1.7), l = s * s * (3 - 2 * s);
+    camera.position.set(0, 0, 0).addScaledVector(d.a, q * q).addScaledVector(d.b, 2 * q * e).addScaledVector(d.c, e * e);
+    camera.lookAt(new THREE.Vector3().lerpVectors(d.look, d.aim, l));
+    camera.near = Math.min(2, Math.max(0.12, camera.position.distanceTo(d.aim) * 0.06)); camera.fov = d.fov + (48 - d.fov) * e;
+    camera.setViewOffset(w, h, d.x * (1 - l), d.y * (1 - l), w, h);
+    if (d.near && d.t > 0.86) { d.near(); d.near = null; }
+    return d.t < 1;
+  }
+  function leaveUnit() {
+    if (!dive) return;
+    dive = null; controls.enabled = true; camera.near = 2; camera.fov = 30; frame.visible = true;
+    Object.assign(pose, { ...HOME, r: base, x: 0, y: UP, z: 0 }); put(); resize(); light(); wake(3);
+  }
   function resize() {
     const w = host.clientWidth, h = host.clientHeight;
-    if (!w || !h) return;
+    if (!w || !h || dive) return;
     renderer.setSize(w, h, false);
     const card = w >= 900 ? 400 : 0, side = w >= 900 ? 60 : 0, free = (w - card - side) / h, tan = Math.tan(camera.fov * Math.PI / 360);
     camera.aspect = w / h;
@@ -326,14 +354,15 @@ async function start() {
   function loop(now) {
     const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now;
     let busy = settle(lit, goal, 34, dt * 4); busy = settle(dim, dimGoal, 34, dt * 5) || busy; busy = settle(glow, glowGoal, 32, dt * 8) || busy;
-    if (fly) {
+    if (dive) busy = plunge(Math.min(0.1, raw)) || busy;
+    else if (fly) {
       fly.t = Math.min(1, fly.t + dt / fly.time);
       const e = ease(fly.t); for (const k in fly.to) pose[k] = fly.from[k] + (fly.to[k] - fly.from[k]) * e;
       put(); busy = true; if (fly.t === 1) fly = null;
       /* სუსტ ვიდეობარათზე გარჩევადობა ერთხელ იკლებს, რომ მოძრაობა გლუვი დარჩეს */
       if (raw > 0.045 && raw < 1 && ratio > 1 && ++slow > 14) { ratio = 1; slow = 0; renderer.setPixelRatio(1); renderer.setSize(host.clientWidth, host.clientHeight, false); }
     }
-    if (controls.update()) busy = true;
+    if (!dive && controls.update()) busy = true;
     if (busy) dirty = 2;
     if (dirty > 0) { dirty--; groundU.uDist.value = Math.hypot(camera.position.x, camera.position.z); renderer.render(scene, camera); placeTag(); }
     if (visible && !document.hidden && (dirty > 0 || down || busy)) requestAnimationFrame(loop); else running = false;
@@ -375,7 +404,7 @@ async function start() {
   if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
   step();
   new ResizeObserver(resize).observe(host);
-  bridge.register3D({ update, zoom, turn, home, enter: () => { resize(); if (!calm) flyTo({ ...HOME, r: base }, 3.4); } });
+  bridge.register3D({ enterUnit, leaveUnit, update, zoom, turn, home, enter: () => { resize(); if (!calm) flyTo({ ...HOME, r: base }, 3.4); } });
   bridge.viewerStatus("ready");
 }
 
